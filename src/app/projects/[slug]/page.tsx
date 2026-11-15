@@ -139,6 +139,32 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                                                 <span key={tool} className="rounded-full border border-emerald-400/25 bg-[#102a26] px-3 py-1.5 text-sm font-medium !text-emerald-100">{tool}</span>
                                             ))}
                                         </div>
+
+                                        {project.stackBreakdown ? (
+                                            <div className="mt-6 grid gap-4 md:grid-cols-2">
+                                                {Object.entries(project.stackBreakdown).map(([category, values]) => (
+                                                    <div key={category} className="rounded-[1.25rem] border border-cyan-400/15 bg-[#0d1b2d] p-4">
+                                                        <p className="text-[10px] uppercase tracking-[0.28em] text-cyan-200">{category}</p>
+                                                        <div className="mt-3 flex flex-wrap gap-2">
+                                                            {values.map((value) => (
+                                                                <span key={value} className="rounded-full border border-slate-600/60 bg-slate-900/60 px-2.5 py-1 text-xs text-slate-200">{value}</span>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        ) : null}
+
+                                        {project.architectureNote ? (
+                                            <div className="mt-6 rounded-[1.25rem] border border-cyan-400/15 bg-[#0f1f2f] p-4">
+                                                <p className="text-[10px] uppercase tracking-[0.28em] text-cyan-200">Architecture note</p>
+                                                <p className="mt-3 text-base leading-7 text-slate-100">{project.architectureNote}</p>
+                                            </div>
+                                        ) : null}
+
+                                        {project.lastReviewed ? (
+                                            <p className="mt-4 text-sm text-slate-300">Last reviewed: {project.lastReviewed}</p>
+                                        ) : null}
                                     </section>
 
                                     <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d1f2d] p-5 sm:p-6">

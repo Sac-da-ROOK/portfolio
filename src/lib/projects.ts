@@ -28,6 +28,17 @@ export type ProjectData = {
     failure?: string;
     whatChanged?: string[];
     techStack: string[];
+    stackBreakdown?: {
+        frontend?: string[];
+        styling?: string[];
+        backend?: string[];
+        storage?: string[];
+        tooling?: string[];
+        testing?: string[];
+        hosting?: string[];
+    };
+    architectureNote?: string;
+    lastReviewed?: string;
     features: string[];
     challenges: string[];
     learnings: string[];
@@ -40,13 +51,13 @@ export const projects: ProjectData[] = [
     {
         slug: "ultimatetype",
         title: "UltimateType",
-        subtitle: "A refined typing platform with analytics and performance-driven training.",
+        subtitle: "A static typing practice app built around speed, clarity, and immediate feedback.",
         description:
-            "Built for speed and accuracy, UltimateType combines real-time metrics, progress tracking, and productive practice flows that help users improve faster.",
+            "The public UltimateType deployment is a static front-end typing app built with HTML, CSS, JavaScript, and Tailwind CSS via CDN. The live implementation reflects the browser-based app that is publicly available, not a React/TypeScript codebase.",
         details:
-            "Built a browser-based typing practice tool to measure speed, accuracy, and consistency across sessions. I focused on cleaner feedback loops, smarter timer behavior, and visible progress so repeated practice became more useful and easier to trust.",
+            "The deployed site is a browser-based typing practice app built using plain HTML, CSS, and JavaScript with Tailwind CDN styling. The app focuses on accurate live feedback, clean timing logic, and a minimal interface rather than a React application shell.",
         status: "Production",
-        tags: ["React", "TypeScript", "Vercel"],
+        tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
         href: "https://ultimate-type.vercel.app",
         repo: "https://github.com/Sac-da-ROOK",
         githubUrl: "https://github.com/Sac-da-ROOK",
@@ -58,7 +69,7 @@ export const projects: ProjectData[] = [
         ],
         featured: true,
         overview:
-            "UltimateType is a focused typing practice app designed to make improvement feel clear, measurable, and motivating. The project was built to help learners practice with intention rather than repetition alone.",
+            "UltimateType is a focused typing practice app designed to make improvement feel clear, measurable, and motivating. The live version publicly available on Vercel is a static web app built without a React front-end.",
         problem:
             "Many typing tools focus on arbitrary exercises without clear feedback, making it hard to track progress or build muscle memory with purpose.",
         why:
@@ -67,7 +78,19 @@ export const projects: ProjectData[] = [
             "I designed the app around a clean, distraction-free interface and a straightforward feedback loop: users type, review real-time metrics, and then build consistency over time through repeated practice.",
         result:
             "The project is a live typing-focused experience with a polished interface and a strong focus on practical improvement, making it useful as both a practice tool and a portfolio project.",
-        techStack: ["React", "TypeScript", "Tailwind CSS", "Vercel"],
+        techStack: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
+        stackBreakdown: {
+            frontend: ["HTML", "JavaScript"],
+            styling: ["Tailwind CSS via CDN"],
+            backend: ["None"],
+            storage: ["None publicly configured"],
+            tooling: ["Static frontend build"],
+            testing: ["Not publicly documented in the deployed source"],
+            hosting: ["Vercel static deployment"]
+        },
+        architectureNote:
+            "The public deployed implementation is a static browser app using plain HTML, CSS, and JavaScript with Tailwind styling. No React or TypeScript source is visible in the public project code that powers the live app.",
+        lastReviewed: "2026-11-14",
         features: [
             "Live speed and accuracy metrics for every input session.",
             "Structured drills with adaptive difficulty and session summaries.",
@@ -251,13 +274,13 @@ export const projects: ProjectData[] = [
     {
         slug: "personal-browser",
         title: "Personal Browser",
-        subtitle: "A personal browser concept focused on minimal clutter, speed, and a more intentional browsing flow.",
+        subtitle: "A desktop browser prototype built around an Electron shell and a React interface.",
         description:
-            "This browser-inspired project explores a cleaner way to surf the web by emphasizing focus, structure, and a calmer user experience.",
+            "The active Personal Browser implementation is a desktop browser prototype using Electron, React, TypeScript, and Tailwind CSS. It focuses on a calm, focused browsing interface and functioning desktop navigation patterns rather than advanced AI browsing features.",
         details:
-            "A browsing interface designed around focus, clarity, and less visual noise in everyday web use.",
-        status: "Concept",
-        tags: ["UI", "UX", "JavaScript"],
+            "This project is best understood as an Electron desktop application with a React/TypeScript interface and Tailwind-based styling. The working build centers on a focused browser shell, tab-like navigation, and a cleaner interface design; any AI assistance or advanced automation remains future work rather than the current shipped behavior.",
+        status: "Concept / Desktop prototype",
+        tags: ["Electron", "React", "TypeScript", "Tailwind CSS"],
         href: "",
         repo: "https://github.com/Sac-da-ROOK",
         githubUrl: "https://github.com/Sac-da-ROOK",
@@ -268,18 +291,30 @@ export const projects: ProjectData[] = [
             "/images/featured/ultimate-type-3.svg"
         ],
         overview:
-            "Personal Browser is a concept project centered on building a more focused and intentional browsing experience. The goal is to reduce extraneous noise and keep the interface feeling calm and intentional.",
+            "Personal Browser is a concept project centered on building a more focused and intentional browsing experience. The current working architecture is Electron-based with a React interface, not a basic HTML/CSS mockup or an AI-first browser system.",
         problem:
             "Modern browsing experiences are often visually cluttered, distracting, and difficult to use with focus.",
         why:
             "I wanted to experiment with how interface design can make digital habits feel more deliberate and comfortable.",
         approach:
-            "I focused on the interaction model, layout simplicity, and how the browser can present information in a way that feels calm and purposeful.",
+            "I focused on the interaction model, layout simplicity, and desktop browser shell design to make the app feel calm and purposeful while keeping the architecture practical.",
         result:
-            "The project explores a browser interface that is cleaner, more intentional, and better aligned with focused digital work.",
-        techStack: ["JavaScript", "HTML", "CSS", "UX Design"],
+            "The project explores a cleaner browser experience built around a desktop app shell, practical browsing workflows, and a more intentional interface model.",
+        techStack: ["Electron", "React", "TypeScript", "Tailwind CSS"],
+        stackBreakdown: {
+            frontend: ["Electron shell", "React", "TypeScript"],
+            styling: ["Tailwind CSS"],
+            backend: ["No dedicated backend in the current public build"],
+            storage: ["None publicly configured"],
+            tooling: ["Desktop app build tooling", "UI component tooling"],
+            testing: ["Not publicly documented as core to the current implementation"],
+            hosting: ["Desktop application, not web-hosted"]
+        },
+        architectureNote:
+            "This is a desktop application prototype, not a hosted web site. The current, working implementation is centered on Electron + React + TypeScript; AI features, automation, and more advanced browser capabilities remain planned ideas rather than part of the working build.",
+        lastReviewed: "2026-11-14",
         features: [
-            "Minimal layout that reduces UI clutter.",
+            "Minimal desktop layout that reduces UI clutter.",
             "Focused navigation patterns for quicker browsing.",
             "A calmer aesthetic designed for sustained attention.",
             "Exploration of better browser UX principles."

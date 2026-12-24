@@ -24,6 +24,7 @@ export default function Projects() {
                         repo={project.repo}
                         screenshot={project.screenshot}
                         gallery={project.gallery}
+                        cardScreenshots={project.cardScreenshots}
                         featured={project.featured}
                         delay={index * 90}
                     />

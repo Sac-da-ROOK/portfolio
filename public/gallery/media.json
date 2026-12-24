@@ -180,5 +180,29 @@
         "previewSrc": "/gallery/previews/national-science-bee-first-place.png",
         "caption": "My first-place certificate for the 7th-grade National Science Bee at the Northern Illinois Fall Regional Tournament on December 12, 2026.",
         "article": null
+    },
+    {
+        "src": "/gallery/ultimatetype-achievements.png",
+        "type": "photo",
+        "caption": "The achievements screen in my UltimateType app, where users can unlock milestones as they practice.",
+        "article": null
+    },
+    {
+        "src": "/gallery/ultimatetype-results.png",
+        "type": "photo",
+        "caption": "Reviewing my UltimateType results: 53 words per minute, 94% accuracy, and a timeline of my typing speed.",
+        "article": null
+    },
+    {
+        "src": "/gallery/ultimatetype-typing-test.png",
+        "type": "photo",
+        "caption": "A look at my UltimateType app during a timed typing test.",
+        "article": null
+    },
+    {
+        "src": "/gallery/ultimatetype-mascot.png",
+        "type": "photo",
+        "caption": "A close-up of my UltimateType mascot cheering users on as they practice.",
+        "article": null
     }
 ]

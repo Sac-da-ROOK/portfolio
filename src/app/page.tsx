@@ -112,6 +112,7 @@ export default function Home() {
                   repo={project.repo}
                   screenshot={project.screenshot}
                   gallery={project.gallery}
+                  cardScreenshots={project.cardScreenshots}
                   featured={project.featured}
                 />
               ))}

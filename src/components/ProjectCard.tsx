@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type ProjectCardProps = {
     title: string;
@@ -15,6 +16,7 @@ type ProjectCardProps = {
     repo: string;
     screenshot: string;
     gallery?: string[];
+    cardScreenshots?: { src: string; alt: string }[];
     featured?: boolean;
     delay?: number;
 };
@@ -28,25 +30,71 @@ export default function ProjectCard({
     detailPath,
     liveHref,
     repo,
+    cardScreenshots = [],
     screenshot,
     featured = false,
     delay = 0
 }: ProjectCardProps) {
     const [expanded, setExpanded] = useState(false);
+    const [imageIndex, setImageIndex] = useState(0);
+    const [carouselPaused, setCarouselPaused] = useState(false);
+    const prefersReducedMotion = usePrefersReducedMotion();
+    const imageCount = cardScreenshots.length;
+
+    useEffect(() => {
+        if (imageCount < 2 || carouselPaused || prefersReducedMotion) {
+            return;
+        }
+
+        const timer = window.setTimeout(() => {
+            setImageIndex((current) => (current + 1) % imageCount);
+        }, 15000);
+
+        return () => window.clearTimeout(timer);
+    }, [imageCount, imageIndex, carouselPaused, prefersReducedMotion]);
 
     return (
         <article className={`interactive-card group relative overflow-hidden rounded-[2rem] border border-cyan-200/25 bg-[linear-gradient(180deg,rgba(15,24,38,0.98),rgba(17,30,45,0.96))] text-slate-50 shadow-[0_18px_40px_rgba(14,116,144,0.12)] ui-transition hover:-translate-y-1 hover:border-cyan-200/40 ${featured ? "ring-1 ring-cyan-200/25" : ""}`} style={{ transitionDelay: `${delay}ms` }}>
             <div className="relative overflow-hidden rounded-t-[2rem] border-b border-cyan-200/10 bg-slate-800/80">
-                <div className="relative h-44 overflow-hidden sm:h-52" aria-hidden="true">
-                    <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.20),_rgba(15,23,42,0.90)_55%)]">
-                        <div className="flex flex-col items-center gap-3 text-cyan-100/80">
-                            <div className="h-14 w-14 rounded-full border border-cyan-200/30 bg-cyan-400/10" />
-                            <div className="h-2.5 w-28 rounded-full bg-cyan-200/15" />
-                            <div className="h-2.5 w-20 rounded-full bg-cyan-200/10" />
+                {imageCount > 0 ? (
+                    <div className="relative h-44 overflow-hidden bg-[#1a1a1d] sm:h-52" role="region" aria-roledescription="carousel" aria-label={`${title} screenshots`}>
+                        <Image
+                            src={cardScreenshots[imageIndex].src}
+                            alt={cardScreenshots[imageIndex].alt}
+                            fill
+                            sizes="(max-width: 1280px) 100vw, 33vw"
+                            className="object-contain"
+                        />
+                        {imageCount > 1 && (
+                            <>
+                                <button type="button" onClick={() => setImageIndex((current) => (current - 1 + imageCount) % imageCount)} aria-label={`Previous ${title} screenshot`} className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/80 text-xl text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                    <span aria-hidden="true">‹</span>
+                                </button>
+                                <button type="button" onClick={() => setImageIndex((current) => (current + 1) % imageCount)} aria-label={`Next ${title} screenshot`} className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-slate-950/80 text-xl text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                    <span aria-hidden="true">›</span>
+                                </button>
+                                <span className="absolute bottom-3 left-4 z-10 rounded-full bg-slate-950/80 px-3 py-1 text-xs text-white">{imageIndex + 1} / {imageCount}</span>
+                                {!prefersReducedMotion && (
+                                    <button type="button" onClick={() => setCarouselPaused((paused) => !paused)} className="absolute bottom-3 right-4 z-10 rounded-full bg-slate-950/80 px-3 py-1 text-xs text-white hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                                        {carouselPaused ? "Play" : "Pause"}
+                                        <span className="sr-only"> {title} carousel</span>
+                                    </button>
+                                )}
+                            </>
+                        )}
+                    </div>
+                ) : (
+                    <div className="relative h-44 overflow-hidden sm:h-52" aria-hidden="true">
+                        <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(34,211,238,0.20),_rgba(15,23,42,0.90)_55%)]">
+                            <div className="flex flex-col items-center gap-3 text-cyan-100/80">
+                                <div className="h-14 w-14 rounded-full border border-cyan-200/30 bg-cyan-400/10" />
+                                <div className="h-2.5 w-28 rounded-full bg-cyan-200/15" />
+                                <div className="h-2.5 w-20 rounded-full bg-cyan-200/10" />
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/90 to-transparent" />
+                )}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/90 to-transparent" />
                 <div className="absolute left-4 top-4 rounded-full border border-cyan-200/35 bg-sky-300/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-cyan-50 backdrop-blur-sm">
                     {status}
                 </div>

@@ -13,6 +13,7 @@ export type ProjectData = {
     githubUrl: string;
     screenshot: string;
     gallery: string[];
+    cardScreenshots?: { src: string; alt: string }[];
     featured?: boolean;
     overview: string;
     problem: string;
@@ -66,6 +67,12 @@ export const projects: ProjectData[] = [
             "/images/featured/ultimate-type-1.svg",
             "/images/featured/ultimate-type-2.svg",
             "/images/featured/ultimate-type-3.svg"
+        ],
+        cardScreenshots: [
+            { src: "/gallery/ultimatetype-achievements.png", alt: "UltimateType achievements screen" },
+            { src: "/gallery/ultimatetype-results.png", alt: "UltimateType typing test results and speed chart" },
+            { src: "/gallery/ultimatetype-typing-test.png", alt: "UltimateType typing test in progress" },
+            { src: "/gallery/ultimatetype-mascot.png", alt: "UltimateType mascot offering encouragement" }
         ],
         featured: true,
         overview:

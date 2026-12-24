@@ -184,7 +184,7 @@ export default function GalleryGrid({ items, activeFilter }: GalleryGridProps) {
                                         </div>
                                     ) : (
                                         <Image
-                                            src={item.type === "pdf" ? (item.previewSrc ?? "/gallery/certificate-preview.svg") : item.src}
+                                            src={item.type === "pdf" ? (item.previewSrc ?? "/gallery/previews/certificate-preview.svg") : item.src}
                                             alt={item.title}
                                             width={1200}
                                             height={1200}

@@ -69,7 +69,7 @@ const journeyEntries: JourneyEntry[] = [
         description: "Focused on stronger competition outcomes, deeper conceptual understanding, and consistent project execution.",
         technologies: ["Robotics", "Mathematics", "Scientific Thinking"],
         icon: "atom",
-        image: true
+        image: false
     },
     {
         year: "Next Step",

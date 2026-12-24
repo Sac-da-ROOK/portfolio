@@ -95,5 +95,77 @@
         "previewSrc": "/gallery/previews/image12.png",
         "caption": "A certificate of participation presented by Whitehat Jr. for successfully placing in the top 20% of their program.",
         "article": null
+    },
+    {
+        "src": "/gallery/photo-chess-award-ceremony.jpg",
+        "type": "photo",
+        "caption": "Celebrating my chess medal beside the tournament trophy table.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-playing-chess-tournament.jpg",
+        "type": "photo",
+        "caption": "Thinking through my next move during a face-to-face chess game.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-chess-trophy-with-family.jpg",
+        "type": "photo",
+        "caption": "Sharing a trophy with the tournament director and priest after the event.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-chess-event-selfie.jpg",
+        "type": "photo",
+        "caption": "A quick selfie at a chess gathering with my family after winning.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-holding-chess-trophy.jpg",
+        "type": "photo",
+        "caption": "Holding my chess trophy after the awards presentation.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-chess-trophy-with-dad.jpg",
+        "type": "photo",
+        "caption": "Celebrating an award at a state-level tournament and holding my chess trophy with my prestigious chess coach.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-posing-with-chess-trophy.jpg",
+        "type": "photo",
+        "caption": "Proudly posing with my trophy from the 2024 Illinois K-8 Chess Championships.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-chess-medal-and-lego.jpg",
+        "type": "photo",
+        "caption": "Showing off my chess medal while checking out a LEGO display, combining two of my favorite hobbies.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-at-chess-club.jpg",
+        "type": "photo",
+        "caption": "Holding my medal after winning and taking a photo with the tournament director.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-with-chess-coach.jpg",
+        "type": "photo",
+        "caption": "A photo with my dad after a tournament while wearing my medal.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-sharing-chess-medals.jpg",
+        "type": "photo",
+        "caption": "Me and my cousin celebrating our chess medals together after a tournament.",
+        "article": null
+    },
+    {
+        "src": "/gallery/photo-family-chess-award.jpg",
+        "type": "photo",
+        "caption": "Me posing with my family in celebration of my chess award!",
+        "article": null
     }
 ]

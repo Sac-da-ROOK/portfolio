@@ -15,74 +15,25 @@ notes:
 
 # Welcome to My Lab Journal
 
-Hi! I'm Aarush Srivastava, and welcome to my portfolio and Lab Journal.
+Hi! I'm Aarush Srivastava. This portfolio and Lab Journal bring together my interests in programming, chess, mathematics, science, STEM competitions, and building things. I want the journal to show more than a finished result: it can also record the questions, decisions, tests, and lessons behind the work.
 
-This website is a place where I bring together the things I'm interested in, the projects I'm building, the competitions I'm participating in, and the things I'm learning along the way.
+My programming interests include Python and web development, and this portfolio is itself a project. Chess provides opportunities to study games and prepare for tournaments. Science and mathematics offer questions to investigate and problems to work through. A journal can connect these interests by making the process visible.
 
-## What You'll Find Here
+## How to document a project
 
-My portfolio is centered around STEM, computer science, chess, mathematics, science, and building things.
+Start each entry with one specific question or goal. For example, a website entry might ask whether a navigation menu remains usable on a narrow screen. A science entry might ask how one material affects a measurement. A chess entry might examine a decision made in one position.
 
-### 💻 Computer Science & Programming
+Then record enough context for someone to follow the work:
 
-I enjoy programming and building projects that solve problems or make something interesting. I've worked with technologies including Python, JavaScript, TypeScript, React, Next.js, and other web-development tools.
+1. **Setup:** List the starting conditions, tools, and constraints.
+2. **Process:** Describe the steps and why a particular approach was chosen.
+3. **Evidence:** Record observations, measurements, examples, or test results.
+4. **Review:** Compare the evidence with the original goal and identify a next step.
 
-This portfolio itself is one of my projects. I'm constantly experimenting with new ideas and improving the things I've already built.
+For the navigation example, a useful test would be to check keyboard access and readability at a narrow viewport. Record what was actually observed rather than claiming a result before testing it.
 
-### ♟️ Chess
+## Avoid common journal mistakes
 
-Chess is another major part of what I do.
+Changing several experimental variables at once makes it hard to know what caused a result. Reporting only successes hides useful information about failed attempts. Vague notes such as “it worked better” are less helpful than describing the condition tested and the observed behavior. Keep future ideas distinct from completed work, and include limitations when evidence is incomplete.
 
-I play in tournaments, study openings and tactics, and work on improving my game. My portfolio includes my chess information and ratings, while the Lab Journal can be used to document tournaments, lessons, preparation, and experiences from competitions.
-
-### 🧪 Science & STEM
-
-I'm also interested in science and STEM competitions. I enjoy learning how things work, investigating questions, and connecting what I learn in school to projects and real-world problems.
-
-The Lab Journal gives me a place to document experiments, science projects, observations, and things I discover.
-
-### 📐 Mathematics & Learning
-
-Math is another important part of my academic journey. I enjoy challenging myself with advanced mathematics and using what I learn to solve problems.
-
-I'll use the Lab Journal to record interesting problems, lessons, challenges, and things that help me understand a topic better.
-
-## My Projects
-
-This portfolio isn't just a collection of information about me. It's also a record of what I build.
-
-Some projects are websites, some are programming projects, and others are experiments with new ideas and technologies.
-
-I want this site to show not only the finished result, but also the process behind it: what I tried, what worked, what didn't, and what I learned.
-
-## Why I Made the Lab Journal
-
-The Lab Journal is meant to be more than a blog.
-
-I wanted a place where I could keep track of my progress over time and look back at how my ideas and skills develop.
-
-Entries can cover:
-
-- Projects
-- Programming
-- Science
-- Mathematics
-- Chess
-- Competitions
-- Experiments
-- Things I'm learning
-- Challenges and lessons learned
-
-Each entry is another snapshot of my journey.
-
-## What's Next
-
-I'm still learning, building, competing, and coming up with new ideas.
-
-That means this portfolio will keep changing too.
-
-I'll continue adding projects, improving existing features, documenting competitions, and publishing new Lab Journal entries as I learn more.
-
-Thanks for visiting my portfolio and checking out my Lab Journal.
-
-**This is just the beginning. 🚀**
+The takeaway is simple: a journal is both a record and a learning tool. A clear question, reproducible process, honest review, and specific next action make an entry useful when returning to the project later.

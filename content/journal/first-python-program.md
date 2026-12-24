@@ -20,86 +20,27 @@ notes:
 
 # The First Python Program I Ever Made
 
-Every programmer has a first program.
+My first Python programs used small pieces: displaying text, accepting input, performing calculations, and making decisions. Writing and running instructions made programming feel like something I could create rather than just read about. A small exercise like the one below provides a way to practice those same building blocks; it is an example, not a reconstruction of my first program.
 
-It might be something extremely simple, but there's something cool about looking back at it later and realizing that it was the beginning of everything that came after it.
+## Build a simple number adder
 
-For me, that first experience with Python was when programming started to feel less like something I was reading about and more like something I could actually create.
+Start by describing the behavior: ask for two whole numbers, add them, and display the result. Save these instructions in a file named `number_adder.py`:
 
-## Starting With Something Simple
+```python
+first = int(input("First number: "))
+second = int(input("Second number: "))
+total = first + second
+print("Sum:", total)
+```
 
-My first programs weren't complicated.
+Run the file with `python number_adder.py`. The `input()` calls return text, so `int()` converts it before addition. Without conversion, `"2" + "3"` would produce `"23"`, not `5`.
 
-They involved basic things like displaying text, getting input from a user, doing calculations, and making decisions based on what someone entered.
+## Test and review
 
-At the time, even those small programs felt pretty interesting.
+Before running, predict the output for `2` and `3`. Then try `0` and `7`, and `-4` and `2`. Compare each result with a calculation on paper. Entering `hello` produces a `ValueError`: the program currently expects integers. That is a useful limitation to record, not proof that the arithmetic is wrong.
 
-I could write something into a file, run it, and suddenly the computer would respond to something I had created.
+Decide what to do next. For a first exercise, an error may be acceptable if the prompts clearly request whole numbers. For a program intended for other people, add error handling and a helpful retry message, then test invalid input again.
 
-That made programming feel much more real.
+## Takeaway
 
-## Learning That Computers Follow Instructions
-
-One of the first things I noticed was how literal computers are.
-
-If I wanted the computer to do something, I had to tell it exactly what to do.
-
-There wasn't much room for guessing.
-
-If I made a small mistake in my instructions, Python might give me an error.
-
-If my instructions were valid but my logic was wrong, the program could run while still producing the wrong result.
-
-That taught me that programming isn't just about knowing commands.
-
-It's about giving precise instructions.
-
-## The First Time Something Actually Worked
-
-There's a different feeling when a program you've written finally works.
-
-Even if the program is tiny, you know that you created it.
-
-You thought about the problem, wrote the instructions, ran the program, found mistakes, and eventually got the result you wanted.
-
-That feeling made me want to build more.
-
-A small program might not seem impressive compared with a huge website or complicated application, but every larger project is built from smaller ideas like these.
-
-## From Small Programs to Bigger Projects
-
-Eventually, simple exercises weren't enough.
-
-I wanted to make programs that actually did something useful or interesting.
-
-That meant combining concepts.
-
-Instead of only using one variable or one loop, I could use several pieces of Python together.
-
-That's when programming started becoming less about individual commands and more about solving problems.
-
-## Looking Back
-
-If I looked at one of my earliest Python programs now, I would probably find plenty of things I'd change.
-
-I'd probably organize it differently.
-
-I might simplify some of the logic.
-
-I might use techniques I didn't know when I first wrote it.
-
-But that's actually the point.
-
-A first program isn't supposed to be perfect.
-
-It's supposed to be **the first step**.
-
-### Reflection
-
-My first Python program wasn't a huge project, but it gave me something more important: proof that I could create something with code.
-
-Since then, I've learned more Python, worked on bigger projects, and encountered much harder problems.
-
-But every one of those projects started with the same basic idea:
-
-**Write some code, run it, learn from what happens, and try again.**
+Computers follow instructions literally: a syntax error can stop execution, while a logic error can produce a plausible but incorrect answer. Keep the first version small, use clear names, test normal and boundary cases, and change one thing at a time. A first program does not need to be impressive; it is a starting point for the cycle of writing, running, reviewing, and improving.

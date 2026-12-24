@@ -18,46 +18,14 @@ notes:
 
 ---
 
-**🔭 Why the Moon Has Phases**
+The Sun illuminates roughly half of the Moon at any time. As the Moon orbits Earth, an observer sees different portions of that illuminated half. The changing appearance is the cycle of lunar phases, which repeats from one new Moon to the next in about 29.5 days.
 
-Why the Moon Has Phases is one of those ideas that feels simple at first, but gets more interesting the deeper you think about it.
+At new Moon, the Moon lies approximately between Earth and the Sun, so its sunlit side faces mostly away from us. As the Moon moves along its orbit, a growing, or waxing, crescent appears. At first quarter, about half of the Moon's visible disk is illuminated.
 
-When I first started learning about this, I expected a short explanation. What I found instead was that the idea connects to a lot of different parts of science, engineering, and how people learn.
+Around full Moon, Earth lies approximately between the Sun and Moon, and most of the sunlit side faces Earth. Afterward the visible illuminated fraction decreases through the waning phases, including last quarter, before the next new Moon.
 
-That is what makes it worth writing about. The more I studied it, the more I realized that the topic isn't just a fact to memorize. It is a system with patterns, tradeoffs, and real-world consequences.
+A lamp and ball can model the geometry. Place the lamp in a darkened room to represent the Sun, hold the ball at arm's length as the Moon, and turn while watching which portion of the ball is illuminated. Keep your head from blocking the lamp: that shadow would model an eclipse, not an ordinary phase.
 
-**Why This Topic Matters**
+Because the Moon also moves around Earth while Earth orbits the Sun, the phase cycle is longer than the Moon's orbit relative to distant stars. The Sun-Earth-Moon alignment must be regained for one new Moon to follow another.
 
-One reason this idea matters is that it helps explain how the world works in a way that feels connected instead of disconnected. It shows up in experiments, design choices, software, and the way people solve problems.
-
-I think this is one of the best parts of STEM: even a single concept can connect to observation, reasoning, and the process of building understanding over time.
-
-**What I Learned**
-
-The first thing I learned was that there is usually more than one layer to a good explanation. On the surface, a topic may look straightforward, but once you look closely, you start seeing the variables, the constraints, and the reasons why the system behaves the way it does.
-
-That process is what makes learning feel real to me. Instead of just accepting a definition, I start asking why the pattern exists, what causes it, and how it changes in a different situation.
-
-**How It Connects to Real Work**
-
-This idea also connects to the way I work on projects in science, coding, and robotics. Whether I am testing a hypothesis, debugging code, or improving a robot design, I keep coming back to the same idea: good solutions are built from understanding the system, not just copying a pattern.
-
-This is why I like topics like this so much. They help me think more clearly about how to approach problems, not just what the answer is.
-
-**What Surprised Me**
-
-What surprised me most was how much the topic changed when I looked at it from a different perspective. The same concept that sounded simple in a textbook could become much deeper when I connected it to experiments, real projects, or my own mistakes.
-
-That is part of why I keep a lab journal. I do not just want final answers. I want to see how my understanding grows over time and how my thinking changes after I test an idea.
-
-**Why I Keep Thinking About It**
-
-The best ideas in STEM are the ones that keep giving you more questions. They make you curious, and curiosity is what drives the real learning process.
-
-That is why a topic like this stays interesting even after you think you understand it. There is always another layer, another example, or another way to test the idea.
-
-**Reflection**
-
-The biggest lesson for me is that understanding a topic is not the same thing as memorizing a definition. Real understanding comes from seeing patterns, connecting ideas, and being willing to revisit a concept after making mistakes or learning more.
-
-This is the kind of idea I want to keep returning to, because every time I think about it again, I notice something new. And that is what makes learning feel alive.
+Earth's shadow causes a lunar eclipse when alignment is sufficiently close at full Moon. It does not produce the usual monthly phases. The Moon's tilted orbit means most full Moons pass above or below Earth's shadow, so eclipses do not happen every month.

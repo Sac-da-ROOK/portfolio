@@ -17,47 +17,14 @@ notes:
   - Learning
 
 ---
-
 **🤖 Why Robots Sometimes Overcorrect**
 
-Why Robots Sometimes Overcorrect is one of those ideas that feels simple at first, but gets more interesting the deeper you think about it.
+A robot overcorrects when it responds too strongly to an error and moves past the desired result. A line follower that steers sharply toward a line may cross it, then steer sharply back, producing a zigzag. A motor position controller may rush toward a target and overshoot. The visible oscillation can come from excessive correction, delayed measurements, mechanical momentum, noise, or several of these at once.
 
-When I first started learning about this, I expected a short explanation. What I found instead was that the idea connects to a lot of different parts of science, engineering, and how people learn.
+In feedback control, the system measures error and changes its output. If correction is too aggressive, the robot's motion continues after the sensor has already detected that it is near the target. Processing, communication, and motor response add delay, so the command is based on an older state. High speed and a heavy mechanism can increase momentum, making overshoot larger. Noisy sensor values can also cause rapid fluctuations in the command.
 
-That is what makes it worth writing about. The more I studied it, the more I realized that the topic isn't just a fact to memorize. It is a system with patterns, tradeoffs, and real-world consequences.
+### Troubleshoot in a controlled order
 
-**Why This Topic Matters**
+Reduce speed or output limits first, then repeat a consistent test. Log target, measurement, error, and control output over time. Check that sensor calibration and direction are correct, and inspect for mechanical play or binding. If oscillation remains, make small controller adjustments and change one parameter at a time. Filtering can reduce noise, but excessive filtering adds delay; a smoother signal is not automatically better. Add gradual steering or a deadband only when measurement and task justify it.
 
-One reason this idea matters is that it helps explain how the world works in a way that feels connected instead of disconnected. It shows up in experiments, design choices, software, and the way people solve problems.
-
-I think this is one of the best parts of STEM: even a single concept can connect to observation, reasoning, and the process of building understanding over time.
-
-**What I Learned**
-
-The first thing I learned was that there is usually more than one layer to a good explanation. On the surface, a topic may look straightforward, but once you look closely, you start seeing the variables, the constraints, and the reasons why the system behaves the way it does.
-
-That process is what makes learning feel real to me. Instead of just accepting a definition, I start asking why the pattern exists, what causes it, and how it changes in a different situation.
-
-**How It Connects to Real Work**
-
-This idea also connects to the way I work on projects in science, coding, and robotics. Whether I am testing a hypothesis, debugging code, or improving a robot design, I keep coming back to the same idea: good solutions are built from understanding the system, not just copying a pattern.
-
-This is why I like topics like this so much. They help me think more clearly about how to approach problems, not just what the answer is.
-
-**What Surprised Me**
-
-What surprised me most was how much the topic changed when I looked at it from a different perspective. The same concept that sounded simple in a textbook could become much deeper when I connected it to experiments, real projects, or my own mistakes.
-
-That is part of why I keep a lab journal. I do not just want final answers. I want to see how my understanding grows over time and how my thinking changes after I test an idea.
-
-**Why I Keep Thinking About It**
-
-The best ideas in STEM are the ones that keep giving you more questions. They make you curious, and curiosity is what drives the real learning process.
-
-That is why a topic like this stays interesting even after you think you understand it. There is always another layer, another example, or another way to test the idea.
-
-**Reflection**
-
-The biggest lesson for me is that understanding a topic is not the same thing as memorizing a definition. Real understanding comes from seeing patterns, connecting ideas, and being willing to revisit a concept after making mistakes or learning more.
-
-This is the kind of idea I want to keep returning to, because every time I think about it again, I notice something new. And that is what makes learning feel alive.
+Do not treat every wobble as a software problem. A loose sensor mount, wheel mismatch, changing traction, or inadequate frame stiffness can create the same symptom. Test across expected speeds and surfaces after each adjustment. A stable system should respond quickly enough for the task without crossing repeatedly past its target. The objective is controlled correction, not the largest possible reaction to every measured error.

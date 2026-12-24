@@ -17,47 +17,14 @@ notes:
   - Learning
 
 ---
-
 **🤖 Torque vs. Speed in Robotics**
 
-Torque vs. Speed in Robotics is one of those ideas that feels simple at first, but gets more interesting the deeper you think about it.
+Torque is a twisting effect that can turn a shaft; rotational speed describes how quickly that shaft turns. A robot mechanism needs an appropriate combination of both. High speed is useful when a wheel or arm must move quickly, while high torque helps overcome resistance or accelerate a load. In a motor, available torque generally decreases as speed rises under load, so a design must consider the motor's full torque-speed behavior rather than choosing a single headline number.
 
-When I first started learning about this, I expected a short explanation. What I found instead was that the idea connects to a lot of different parts of science, engineering, and how people learn.
+A gearbox changes the relationship between motor and output. A reduction ratio lowers output speed and increases output torque approximately by the ratio, minus losses from friction and inefficiency. For example, a higher reduction can help a small wheel start under load, but the robot will travel more slowly. Increasing wheel radius raises ground speed for a given rotational speed, but also requires more torque at the wheel to produce the same pushing force.
 
-That is what makes it worth writing about. The more I studied it, the more I realized that the topic isn't just a fact to memorize. It is a system with patterns, tradeoffs, and real-world consequences.
+### Choose by working backward
 
-**Why This Topic Matters**
+Estimate the actual task: required travel speed, acceleration, load, wheel size, and surface. Convert desired output speed through the transmission ratio to a motor speed, then check whether the motor can provide needed torque without exceeding driver, current, or thermal limits. Test the complete assembly under a representative load. If it stalls, check binding and load before assuming the motor itself is inadequate.
 
-One reason this idea matters is that it helps explain how the world works in a way that feels connected instead of disconnected. It shows up in experiments, design choices, software, and the way people solve problems.
-
-I think this is one of the best parts of STEM: even a single concept can connect to observation, reasoning, and the process of building understanding over time.
-
-**What I Learned**
-
-The first thing I learned was that there is usually more than one layer to a good explanation. On the surface, a topic may look straightforward, but once you look closely, you start seeing the variables, the constraints, and the reasons why the system behaves the way it does.
-
-That process is what makes learning feel real to me. Instead of just accepting a definition, I start asking why the pattern exists, what causes it, and how it changes in a different situation.
-
-**How It Connects to Real Work**
-
-This idea also connects to the way I work on projects in science, coding, and robotics. Whether I am testing a hypothesis, debugging code, or improving a robot design, I keep coming back to the same idea: good solutions are built from understanding the system, not just copying a pattern.
-
-This is why I like topics like this so much. They help me think more clearly about how to approach problems, not just what the answer is.
-
-**What Surprised Me**
-
-What surprised me most was how much the topic changed when I looked at it from a different perspective. The same concept that sounded simple in a textbook could become much deeper when I connected it to experiments, real projects, or my own mistakes.
-
-That is part of why I keep a lab journal. I do not just want final answers. I want to see how my understanding grows over time and how my thinking changes after I test an idea.
-
-**Why I Keep Thinking About It**
-
-The best ideas in STEM are the ones that keep giving you more questions. They make you curious, and curiosity is what drives the real learning process.
-
-That is why a topic like this stays interesting even after you think you understand it. There is always another layer, another example, or another way to test the idea.
-
-**Reflection**
-
-The biggest lesson for me is that understanding a topic is not the same thing as memorizing a definition. Real understanding comes from seeing patterns, connecting ideas, and being willing to revisit a concept after making mistakes or learning more.
-
-This is the kind of idea I want to keep returning to, because every time I think about it again, I notice something new. And that is what makes learning feel alive.
+Common mistakes include equating more speed with better performance, ignoring efficiency losses, and using stall torque as a normal operating target. A stalled or heavily loaded motor can draw high current and overheat. Actual performance also depends on battery voltage, traction, and alignment. Select a torque-speed balance for the real operating range, then validate it with careful, repeatable tests.

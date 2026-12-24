@@ -18,108 +18,14 @@ notes:
 
 ---
 
-# What Makes a Good Science Experiment?
+A good experiment turns a focused question into a comparison capable of distinguishing a prediction from alternatives. It defines what is changed, what is measured, and which conditions are held constant. A suitable control supplies a baseline for interpreting the outcome.
 
-A science experiment isn't just about mixing things together and seeing what happens.
+Suppose the question is whether a fertilizer affects bean growth. Randomly assign several plants to fertilizer and no-fertilizer groups. Use the same seed variety, pot size, soil, light, and watering schedule. Measure each plant before treatment and at regular intervals afterward.
 
-A good experiment is designed to answer a specific question while making the results as reliable as possible.
+Replication matters because seedlings differ naturally. One plant per group cannot reveal that variability. Recording the change for each individual and comparing group averages and spread gives a more useful picture than selecting the tallest plant from each treatment.
 
-That means scientists have to think carefully about what they change, what they measure, and what they keep the same.
+Controls should match the question. If a treatment requires spraying leaves, a control sprayed with plain water may be more informative than a group that receives no spray at all. Blinding measurements where feasible can also reduce the influence of expectations on a subjective assessment.
 
-## Start With a Good Question
+Before collecting data, decide how growth will be calculated and how missing measurements will be handled. A written plan reduces the temptation to change the outcome or discard inconvenient plants after seeing which comparison looks most impressive. State any deviations from that plan when reporting the results.
 
-Every experiment should begin with a question.
-
-For example:
-
-**Does the amount of sunlight affect how quickly a plant grows?**
-
-This question can be tested because sunlight can be changed and plant growth can be measured.
-
-A question that cannot be measured or tested would be much harder to investigate scientifically.
-
-## Change One Main Variable
-
-A good experiment usually changes one main factor while keeping other important conditions the same.
-
-For the plant experiment, the amount of sunlight could be changed.
-
-The type of plant, amount of water, soil, container, and other conditions should be kept as similar as possible.
-
-This makes it easier to determine whether sunlight caused a difference in growth.
-
-## Measure the Results
-
-Scientists need some way to measure what happens.
-
-In the plant experiment, I could measure the height of each plant every few days.
-
-I could also record the number of leaves.
-
-The measurements create data that can be compared.
-
-Without data, it would be much harder to determine whether the results actually support the hypothesis.
-
-## Use a Control Group
-
-A control group gives scientists something to compare the experimental group with.
-
-For example, one group of plants could receive normal sunlight while another group receives a different amount.
-
-The normal-sunlight group could serve as a comparison.
-
-Control groups are useful because they help scientists understand what happens without the experimental change.
-
-## Repeat the Experiment
-
-One experiment doesn't always give a perfect answer.
-
-There can be random differences between samples.
-
-A plant might grow differently because of something that wasn't part of the experiment.
-
-Repeating the experiment with multiple samples can make the results more useful.
-
-Scientists can then look for patterns instead of relying on one unusual result.
-
-## Record Everything
-
-Keeping good records is another important part of an experiment.
-
-A science journal can include:
-
-- The question
-- The hypothesis
-- The variables
-- Materials
-- Procedure
-- Measurements
-- Observations
-- Results
-- Conclusion
-
-Writing everything down makes it easier to understand what happened and repeat the experiment later.
-
-## Unexpected Results Are Still Useful
-
-Sometimes an experiment doesn't produce the result you expected.
-
-That doesn't automatically mean the experiment failed.
-
-Unexpected results can lead to new questions.
-
-Maybe something in the procedure affected the results.
-
-Maybe the original hypothesis was incorrect.
-
-Either way, the data can still teach you something.
-
-### Reflection
-
-I used to think a science experiment was mostly about getting the expected answer.
-
-Now I understand that a good experiment is really about asking a testable question and collecting useful evidence.
-
-The experiment doesn't have to go exactly as planned to be valuable.
-
-**A good science experiment isn't about proving that you're right. It's about finding out what the evidence actually shows.**
+Even a well-designed experiment has limits. A height difference may not measure health, and a result for one species in one soil may not generalize. Report the procedure, raw observations, exclusions, uncertainty, and any departures from the plan so others can evaluate and repeat the work.

@@ -17,47 +17,42 @@ notes:
   - Learning
 
 ---
-
 **💻 Building a Website From Scratch: What I Learned**
 
-Building a Website From Scratch: What I Learned is one of those ideas that feels simple at first, but gets more interesting the deeper you think about it.
+HTML gives a page structure, CSS controls presentation, and JavaScript provides behavior.
 
-When I first started learning about this, I expected a short explanation. What I found instead was that the idea connects to a lot of different parts of science, engineering, and how people learn.
+**How It Works**
 
-That is what makes it worth writing about. The more I studied it, the more I realized that the topic isn't just a fact to memorize. It is a system with patterns, tradeoffs, and real-world consequences.
+A useful order is to plan content, mark it up semantically, add responsive CSS, then implement one interaction.
 
-**Why This Topic Matters**
+**Example**
 
-One reason this idea matters is that it helps explain how the world works in a way that feels connected instead of disconnected. It shows up in experiments, design choices, software, and the way people solve problems.
+For a navigation menu, test ordinary links first; JavaScript can add a small-screen toggle without making links depend on it.
 
-I think this is one of the best parts of STEM: even a single concept can connect to observation, reasoning, and the process of building understanding over time.
+**Common Errors and Limitations**
 
-**What I Learned**
+Broken relative paths, invalid nesting, selector mistakes, and scripts that run before elements exist are common causes. Use the console, Network panel, and validator.
 
-The first thing I learned was that there is usually more than one layer to a good explanation. On the surface, a topic may look straightforward, but once you look closely, you start seeing the variables, the constraints, and the reasons why the system behaves the way it does.
+**Takeaway**
 
-That process is what makes learning feel real to me. Instead of just accepting a definition, I start asking why the pattern exists, what causes it, and how it changes in a different situation.
+Understanding Building a Website From Scratch: What I Learned starts with a clear definition, a concrete step-by-step example, and careful testing of boundaries. Use small examples to verify behavior, distinguish the symptom from the cause, and keep the explanation connected to the actual system.
 
-**How It Connects to Real Work**
+**Planning and Building From the Browser Outward**
 
-This idea also connects to the way I work on projects in science, coding, and robotics. Whether I am testing a hypothesis, debugging code, or improving a robot design, I keep coming back to the same idea: good solutions are built from understanding the system, not just copying a pattern.
+Begin with a content outline instead of a layout grid. For a portfolio, write the intended headline and paragraph, place a project link, and identify the main navigation. Convert that structure into semantic HTML: header, main, section, article, nav, and footer. Use heading levels to describe the document; CSS should not be used to fake the meaning of a heading.
 
-This is why I like topics like this so much. They help me think more clearly about how to approach problems, not just what the answer is.
+Create the smallest local project: one HTML file, one stylesheet, and one script if needed. Open the page in the browser and inspect how its natural layout behaves before adding decorations. Add CSS only for the visual rules that solve a real problem, such as text contrast or a readable grid. Keep asset paths relative and document the folder structure.
 
-**What Surprised Me**
+**A Browser-Tested Workflow**
 
-What surprised me most was how much the topic changed when I looked at it from a different perspective. The same concept that sounded simple in a textbook could become much deeper when I connected it to experiments, real projects, or my own mistakes.
+1. Use the HTML validator or browser parser to catch mismatched tags.
+2. Test the page at 320 pixels, a laptop width, and with 200% zoom.
+3. Navigate every control with the keyboard and confirm that focus remains visible.
+4. Disable JavaScript temporarily; important links and content should still work.
+5. Use the Network panel to find missing files, slow assets, or unintended requests.
 
-That is part of why I keep a lab journal. I do not just want final answers. I want to see how my understanding grows over time and how my thinking changes after I test an idea.
+The limitation is that a visual result can look complete while accessibility or source structure is poor. Favor semantic elements and simple CSS over a complicated component for a static page.
 
-**Why I Keep Thinking About It**
+**Takeaway**
 
-The best ideas in STEM are the ones that keep giving you more questions. They make you curious, and curiosity is what drives the real learning process.
-
-That is why a topic like this stays interesting even after you think you understand it. There is always another layer, another example, or another way to test the idea.
-
-**Reflection**
-
-The biggest lesson for me is that understanding a topic is not the same thing as memorizing a definition. Real understanding comes from seeing patterns, connecting ideas, and being willing to revisit a concept after making mistakes or learning more.
-
-This is the kind of idea I want to keep returning to, because every time I think about it again, I notice something new. And that is what makes learning feel alive.
+Building from scratch is successful when content, structure, presentation, and behavior are independently understandable. Each extra tool should earn its place by solving a demonstrated problem.

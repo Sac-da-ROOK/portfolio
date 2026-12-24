@@ -20,44 +20,20 @@ notes:
 
 **📚 How I Keep Track of Projects**
 
-How I Keep Track of Projects is one of those ideas that feels simple at first, but gets more interesting the deeper you think about it.
+A project becomes hard to resume when its tasks, decisions, and deadlines live in different places. A lightweight tracker solves that problem by making the current state visible; it does not need a complicated app.
 
-When I first started learning about this, I expected a short explanation. What I found instead was that the idea connects to a lot of different parts of science, engineering, and how people learn.
+## Build a useful project list
 
-That is what makes it worth writing about. The more I studied it, the more I realized that the topic isn't just a fact to memorize. It is a system with patterns, tradeoffs, and real-world consequences.
+Give each active project one entry containing its goal, deadline if there is one, current status, and next physical action. Add a link to the relevant folder or notebook. For a group project, record who owns each action so that “someone will do it” does not become a hidden dependency.
 
-**Why This Topic Matters**
+A simple board can use four columns: **Backlog**, **Next**, **Doing**, and **Done**. Keep only a few items in Doing. Break broad tasks into actions that can actually be checked off: “test the distance sensor at three ranges” is clearer than “finish robot.” A blocked item should say what it is waiting for and when to follow up.
 
-One reason this idea matters is that it helps explain how the world works in a way that feels connected instead of disconnected. It shows up in experiments, design choices, software, and the way people solve problems.
+For example, a science-fair tracker might list “compare two soil types” as its goal. The next tasks could be obtaining identical pots, writing a watering schedule, and recording the initial measurements. A shared document can hold the data; the tracker only needs a link to it.
 
-I think this is one of the best parts of STEM: even a single concept can connect to observation, reasoning, and the process of building understanding over time.
+## Review instead of collecting lists
 
-**What I Learned**
+Once or twice a week, look at upcoming dates, move completed items, and choose the next action for each active project. Archive finished work rather than deleting the decisions or results that could help later. If an idea has no time or purpose yet, leave it in Backlog instead of treating it as an obligation.
 
-The first thing I learned was that there is usually more than one layer to a good explanation. On the surface, a topic may look straightforward, but once you look closely, you start seeing the variables, the constraints, and the reasons why the system behaves the way it does.
+An overstuffed board is a warning, not proof of productivity. If every project is marked urgent, compare deadlines and consequences, pause a lower-priority item, and tell collaborators about the change.
 
-That process is what makes learning feel real to me. Instead of just accepting a definition, I start asking why the pattern exists, what causes it, and how it changes in a different situation.
-
-**How It Connects to Real Work**
-
-This idea also connects to the way I work on projects in science, coding, and robotics. Whether I am testing a hypothesis, debugging code, or improving a robot design, I keep coming back to the same idea: good solutions are built from understanding the system, not just copying a pattern.
-
-This is why I like topics like this so much. They help me think more clearly about how to approach problems, not just what the answer is.
-
-**What Surprised Me**
-
-What surprised me most was how much the topic changed when I looked at it from a different perspective. The same concept that sounded simple in a textbook could become much deeper when I connected it to experiments, real projects, or my own mistakes.
-
-That is part of why I keep a lab journal. I do not just want final answers. I want to see how my understanding grows over time and how my thinking changes after I test an idea.
-
-**Why I Keep Thinking About It**
-
-The best ideas in STEM are the ones that keep giving you more questions. They make you curious, and curiosity is what drives the real learning process.
-
-That is why a topic like this stays interesting even after you think you understand it. There is always another layer, another example, or another way to test the idea.
-
-**Reflection**
-
-The biggest lesson for me is that understanding a topic is not the same thing as memorizing a definition. Real understanding comes from seeing patterns, connecting ideas, and being willing to revisit a concept after making mistakes or learning more.
-
-This is the kind of idea I want to keep returning to, because every time I think about it again, I notice something new. And that is what makes learning feel alive.
+Before stopping work, ask: What changed? What is blocked? What could I do first when I return? A tracker earns its place when those answers are easy to find.

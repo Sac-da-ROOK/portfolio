@@ -18,98 +18,14 @@ notes:
 
 ---
 
-# Predator vs. Prey: A Balance of Nature
+A predator obtains energy by eating prey, but the two are roles rather than fixed categories: one animal can be prey for a larger predator. Predation influences survival and reproduction, while food, disease, weather, competition, and habitat also affect population sizes.
 
-Predators and prey are two important parts of many ecosystems.
+Imagine rabbits becoming more abundant after a season of plentiful vegetation. Foxes may find more food and raise more young. If predator numbers subsequently rise, predation can contribute to a decline in rabbits; fewer rabbits can then limit fox reproduction. Delays in these responses can produce population fluctuations.
 
-A predator hunts another animal for food, while the animal being hunted is called the prey.
+That sequence is a simplified model, not a guarantee of neat cycles. Foxes may switch to mice, rabbits may move into sheltered habitat, or a disease may affect either population. Food availability for rabbits could change at the same time as predation pressure.
 
-These relationships might seem simple, but they can have a huge effect on an entire ecosystem.
+Ecologists estimate abundance repeatedly using methods appropriate to each species, such as camera traps or population surveys. They compare trends with rainfall, vegetation, disease, and other possible influences. A decline in prey after predators increase is suggestive but does not, by itself, establish how much of the decline predation caused.
 
-## How Predator and Prey Populations Connect
+Habitat can change the strength of a feeding relationship. Dense vegetation may give rabbits places to hide, reducing capture rates even when foxes are present. Removing vegetation could therefore affect both prey survival and predator hunting success.
 
-Predator and prey populations are connected to each other.
-
-If there are many prey animals, predators usually have more food available.
-
-This can allow the predator population to increase.
-
-But if there are too many predators, they may eat more prey than the ecosystem can replace.
-
-The prey population can then decrease.
-
-With fewer prey available, the predator population may eventually decrease too.
-
-This can create a cycle between the two populations.
-
-## Why Predators Are Important
-
-Predators help control prey populations.
-
-Without predators, some prey populations could grow very quickly.
-
-A large prey population could then consume too many plants or other resources.
-
-This can put pressure on other organisms in the food web.
-
-Predators can therefore affect parts of an ecosystem far beyond the animals they directly hunt.
-
-## What Happens When Predators Disappear?
-
-When an important predator disappears, the effects can spread through the ecosystem.
-
-For example, if a predator that eats herbivores disappears, the herbivore population could increase.
-
-The larger herbivore population might eat more vegetation.
-
-With less vegetation, other animals that depend on those plants could also be affected.
-
-This type of chain reaction is called a **trophic cascade**.
-
-## A Real Example
-
-Sea otters provide an interesting example.
-
-Sea otters eat sea urchins.
-
-When sea otter populations became very small, sea urchin populations could increase.
-
-The sea urchins then ate more kelp.
-
-Kelp forests provide food and shelter for many organisms, so losing large amounts of kelp affected other parts of the ecosystem too.
-
-This shows how the removal of one predator can affect organisms much farther down the food web.
-
-## Balance Does Not Mean Everything Stays the Same
-
-An ecosystem is not perfectly balanced all the time.
-
-Populations naturally increase and decrease.
-
-Weather, food availability, disease, competition, and other factors can change population sizes.
-
-The important part is that these changes are connected.
-
-A change in one population can create changes in others.
-
-## Why Food Webs Matter
-
-Predator-prey relationships are only one part of a larger food web.
-
-A predator may eat several different prey species.
-
-A prey species may also be eaten by several different predators.
-
-Because of these connections, ecosystems can be complicated.
-
-Changing one population can sometimes affect many others.
-
-### Reflection
-
-Learning about predator and prey relationships made me realize that predators aren't just animals that hunt other animals.
-
-They can help control populations and influence the rest of an ecosystem.
-
-The biggest thing I learned is that nature is connected through many different relationships.
-
-**A change between one predator and its prey can sometimes create changes throughout an entire food web.**
+Predators are not inherently harmful to ecosystems, and prey are not passive. Camouflage, speed, group behavior, and refuge can reduce the risk of capture. The idea of a permanent, perfect “balance” is misleading: populations respond dynamically to several interacting pressures.

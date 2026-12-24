@@ -191,7 +191,7 @@ const goals = [
 
 export default function LearningSection() {
     return (
-        <Section id="learning" aria-labelledby="learning-heading">
+        <Section id="learning" compactVerticalSpacing aria-labelledby="learning-heading">
             <div className="max-w-3xl">
                 <p className="section-kicker">Learning</p>
                 <h2 id="learning-heading" className="section-title">Books, notes, courses, and active learning goals.</h2>

@@ -40,7 +40,7 @@ const activities = [
 
 export default function ActivitiesLeadership() {
     return (
-        <Section id="activities" aria-labelledby="activities-heading">
+        <Section id="activities" compactVerticalSpacing aria-labelledby="activities-heading">
             <div className="max-w-3xl">
                 <p className="section-kicker">Activities & Leadership</p>
                 <h2 id="activities-heading" className="section-title">Participation that builds responsibility, confidence, and better thinking.</h2>

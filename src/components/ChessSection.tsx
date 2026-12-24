@@ -47,7 +47,7 @@ const gameAnalysisSteps = [
 
 export default function ChessSection() {
     return (
-        <Section id="chess" aria-labelledby="chess-heading">
+        <Section id="chess" compactVerticalSpacing aria-labelledby="chess-heading">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
                 <div>
                     <p className="section-kicker">Chess</p>
@@ -81,7 +81,7 @@ export default function ChessSection() {
                 </article>
             </div>
 
-            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 {chessEvidence.map((item) => (
                     <article key={item.title} className="interactive-card glass-card-soft rounded-2xl p-5 ui-transition hover:-translate-y-1 hover:border-cyan-400/30">
                         <p className="text-[11px] uppercase tracking-[0.25em] text-cyan-200">Chess</p>

@@ -9,7 +9,7 @@ const socials = [
 
 export default function ContactSection() {
     return (
-        <Section id="contact" aria-labelledby="contact-heading">
+        <Section id="contact" compactVerticalSpacing aria-labelledby="contact-heading">
             <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-start">
                 <div className="interactive-card glass-card relative overflow-hidden rounded-[2.5rem] p-6 sm:p-8 lg:p-10 ui-transition hover:border-cyan-400/30">
                     <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cyan-400/10 to-transparent" />

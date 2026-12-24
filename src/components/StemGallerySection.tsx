@@ -10,7 +10,7 @@ const galleryCategories = [
 
 export default function StemGallerySection() {
     return (
-        <Section id="stem-gallery" aria-labelledby="stem-gallery-heading">
+        <Section id="stem-gallery" compactVerticalSpacing aria-labelledby="stem-gallery-heading">
             <div className="max-w-3xl">
                 <p className="section-kicker">STEM Gallery</p>
                 <h2 id="stem-gallery-heading" className="section-title">A record of experiments, demos, and project progress.</h2>

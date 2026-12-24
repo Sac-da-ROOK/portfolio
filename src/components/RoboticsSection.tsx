@@ -11,7 +11,7 @@ const engineeringCycle = [
 
 export default function RoboticsSection() {
     return (
-        <Section id="robotics" aria-labelledby="robotics-heading">
+        <Section id="robotics" compactVerticalSpacing aria-labelledby="robotics-heading">
             <div className="max-w-3xl">
                 <p className="section-kicker">Robotics</p>
                 <h2 id="robotics-heading" className="section-title">Robotics work is in progress and will be documented as real engineering builds.</h2>

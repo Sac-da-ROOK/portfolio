@@ -36,7 +36,7 @@ const posts = [
 
 export default function BlogSection() {
     return (
-        <Section id="blog" aria-labelledby="blog-heading">
+        <Section id="blog" compactVerticalSpacing aria-labelledby="blog-heading">
             <div className="max-w-3xl">
                 <p className="section-kicker">Learning Journal</p>
                 <h2 id="blog-heading" className="section-title">Thoughtful reflections from projects, experiments, and the learning process.</h2>

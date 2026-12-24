@@ -188,6 +188,7 @@ type LabJournalExplorerProps = {
 const competitionPreparationCategory = "Competition Preparation Articles";
 const competitionPreparationSlugs = new Set([
     "how-i-make-a-study-plan",
+    "how-i-prepare-for-math-competitions",
     "how-i-prepare-for-a-science-competition",
     "what-happens-before-competition-day",
     "how-i-review-after-a-competition",

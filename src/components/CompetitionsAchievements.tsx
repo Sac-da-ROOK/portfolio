@@ -21,15 +21,26 @@ const achievements: VerifiedAchievement[] = [
         reflection: "The most valuable part of this experience was not only the result, but the discipline behind it: consistent preparation, careful review, and the ability to stay composed under pressure. That mindset matters as much as the score itself."
     },
     {
-        title: "IAC Regionals 2025 (Buzzer Tournament)",
+        title: "IAC Regionals 2026 (Buzzer Tournament)",
         category: "Science",
         metrics: [
-            { label: "Place", value: "3rd in IL" },
+            { label: "Place", value: "1st in IL" },
             { label: "Qualified for", value: "Nationals + Internationals" },
             { label: "Preparation", value: "9 Months" }
         ],
         lesson: "Taking the risk to buzz is often the difference between a missed opportunity and a meaningful one.",
         reflection: "This competition taught me that real progress often comes from being willing to act when the moment is uncertain. The experience sharpened my confidence, reinforced my science thinking, and showed me how important it is to trust what I know while staying ready to adapt."
+    },
+    {
+        title: "IAC Regionals 2026 (Written Assessment)",
+        category: "Math, Biology",
+        metrics: [
+            { label: "Place", value: "Not Applicable" },
+            { label: "Qualified for", value: "Nationals" },
+            { label: "Preparation", value: "9 Months" }
+        ],
+        lesson: "Thorough preparation and careful reasoning are often the difference between knowing an answer and successfully applying that knowledge.",
+        reflection: "This competition taught me that success comes from being able to apply what I know under pressure. The experience strengthened my critical thinking, reinforced my preparation, and showed me the importance of staying focused, analyzing questions carefully, and trusting my knowledge."
     }
 ];
 

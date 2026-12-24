@@ -204,5 +204,53 @@
         "type": "photo",
         "caption": "A close-up of my UltimateType mascot cheering users on as they practice.",
         "article": null
+    },
+    {
+        "src": "/gallery/omnimath-past-responses.png",
+        "type": "photo",
+        "caption": "My OmniMath app's past responses panel helps learners review correct answers and mistakes.",
+        "article": null
+    },
+    {
+        "src": "/gallery/omnimath-streak-accuracy.png",
+        "type": "photo",
+        "caption": "A close-up of the streak and accuracy display I included in OmniMath to make progress easy to follow.",
+        "article": null
+    },
+    {
+        "src": "/gallery/omnimath-practice.png",
+        "type": "photo",
+        "caption": "A look at my OmniMath practice screen, featuring a middle-school order-of-operations problem.",
+        "article": null
+    },
+    {
+        "src": "/gallery/omnimath-difficulty.png",
+        "type": "photo",
+        "caption": "OmniMath's difficulty slider and operation choices let learners customize their math practice.",
+        "article": null
+    },
+    {
+        "src": "/gallery/math-sprint-practice.png",
+        "type": "photo",
+        "caption": "A timed multiplication round in my MathSprint Arena app, with controls for difficulty, topics, and time limits.",
+        "article": null
+    },
+    {
+        "src": "/gallery/math-sprint-leaderboard.png",
+        "type": "photo",
+        "caption": "My MathSprint Arena leaderboard and recent runs section before a first score is recorded.",
+        "article": null
+    },
+    {
+        "src": "/gallery/math-sprint-achievements.png",
+        "type": "photo",
+        "caption": "The achievement badges I included in MathSprint Arena to give players extra challenges to work toward.",
+        "article": null
+    },
+    {
+        "src": "/gallery/math-sprint-results.png",
+        "type": "photo",
+        "caption": "Reviewing a MathSprint Arena multiplication run with 224 points, 63% accuracy, and 19 questions.",
+        "article": null
     }
 ]

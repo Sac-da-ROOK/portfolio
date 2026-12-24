@@ -139,6 +139,12 @@ export const projects: ProjectData[] = [
             "/images/featured/global-route-navigator-2.svg",
             "/images/featured/math-sprint-arena-1.svg"
         ],
+        cardScreenshots: [
+            { src: "/gallery/omnimath-past-responses.png", alt: "OmniMath past responses with correct and incorrect answers" },
+            { src: "/gallery/omnimath-streak-accuracy.png", alt: "OmniMath streak and accuracy display" },
+            { src: "/gallery/omnimath-practice.png", alt: "OmniMath math practice screen" },
+            { src: "/gallery/omnimath-difficulty.png", alt: "OmniMath difficulty and operation controls" }
+        ],
         featured: true,
         overview:
             "OmniMath is a math learning project created to make abstract ideas easier to understand through guided structure and interactive practice. The goal is to make problem-solving feel more approachable and less intimidating.",
@@ -191,6 +197,12 @@ export const projects: ProjectData[] = [
             "/images/featured/math-sprint-arena-2.svg",
             "/images/featured/math-sprint-arena-1.svg",
             "/images/featured/math-sprint-arena-3.svg"
+        ],
+        cardScreenshots: [
+            { src: "/gallery/math-sprint-practice.png", alt: "MathSprint Arena timed multiplication practice" },
+            { src: "/gallery/math-sprint-leaderboard.png", alt: "MathSprint Arena leaderboard and recent runs" },
+            { src: "/gallery/math-sprint-achievements.png", alt: "MathSprint Arena achievements and unlockable badges" },
+            { src: "/gallery/math-sprint-results.png", alt: "MathSprint Arena results and leaderboard score" }
         ],
         featured: true,
         overview:

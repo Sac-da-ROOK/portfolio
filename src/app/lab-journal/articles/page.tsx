@@ -15,7 +15,7 @@ export default async function LabJournalArticlesPage({
 }) {
     const entries = await getPublishedJournalEntries();
     const params = await searchParams;
-    const isCompetitionPreparation = params?.topic === "competition-preparation";
+    const initialTopic = typeof params?.topic === "string" ? params.topic : undefined;
 
     return (
         <main id="main-content" className="min-h-screen">
@@ -53,9 +53,9 @@ export default async function LabJournalArticlesPage({
 
                     <div className="mt-10">
                         <LabJournalExplorer
-                            key={isCompetitionPreparation ? "competition-preparation" : "all"}
+                            key={initialTopic ?? "all"}
                             entries={entries}
-                            initialCompetitionPreparation={isCompetitionPreparation}
+                            initialTopic={initialTopic}
                         />
                     </div>
                 </div>

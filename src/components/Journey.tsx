@@ -45,7 +45,7 @@ const journeyEntries: JourneyEntry[] = [
         description: "Expanded across STEM events and improved experimental thinking, documentation, and analysis.",
         technologies: ["Science Olympiad", "Experiment Design", "Research Notes"],
         icon: "school",
-        image: true
+        blogHref: "/lab-journal/articles?topic=science-olympiad"
     },
     {
         year: "2025",
@@ -53,7 +53,7 @@ const journeyEntries: JourneyEntry[] = [
         description: "Used tournament play and post-game analysis to strengthen planning, discipline, and decision quality.",
         technologies: ["Tournament Play", "Endgame Study", "Game Analysis"],
         icon: "gamepad",
-        image: true
+        blogHref: "/lab-journal/articles?topic=chess-strategy"
     },
     {
         year: "2026",

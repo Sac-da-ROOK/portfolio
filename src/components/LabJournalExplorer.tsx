@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { createEntryHref } from "@/lib/journal-reader";
 import { formatJournalMeta, getReadingTime, isNewJournalEntry, renderMarkdownToHtml, type JournalEntry } from "@/lib/journal";
+import { journalTopics } from "@/lib/journal-topics";
 
 const articleToMarkdown = (entry: JournalEntry) => {
     const metadata = [
@@ -182,37 +183,31 @@ const shareSelectedEntries = async (entries: JournalEntry[]) => {
 type LabJournalExplorerProps = {
     entries: JournalEntry[];
     featuredOnly?: boolean;
-    initialCompetitionPreparation?: boolean;
+    initialTopic?: string;
 };
 
-const competitionPreparationCategory = "Competition Preparation Articles";
-const competitionPreparationSlugs = new Set([
-    "how-i-make-a-study-plan",
-    "how-i-prepare-for-math-competitions",
-    "how-i-prepare-for-a-science-competition",
-    "what-happens-before-competition-day",
-    "how-i-review-after-a-competition",
-]);
-
-export default function LabJournalExplorer({ entries, featuredOnly = false, initialCompetitionPreparation = false }: LabJournalExplorerProps) {
+export default function LabJournalExplorer({ entries, featuredOnly = false, initialTopic }: LabJournalExplorerProps) {
     const [query, setQuery] = useState("");
-    const [activeCategory, setActiveCategory] = useState(initialCompetitionPreparation ? competitionPreparationCategory : "All");
+    const [activeCategory, setActiveCategory] = useState(
+        () => journalTopics.find((topic) => topic.id === initialTopic)?.label ?? "All"
+    );
     const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
 
     const recentEntries = entries.slice(0, 3);
 
     const categories = useMemo(() => {
         const uniqueCategories = Array.from(new Set(entries.map((entry) => entry.category).filter(Boolean)));
-        return ["All", competitionPreparationCategory, ...uniqueCategories];
+        return ["All", ...journalTopics.map((topic) => topic.label), ...uniqueCategories];
     }, [entries]);
 
     const filteredEntries = useMemo(() => {
         const normalizedQuery = query.trim().toLowerCase();
 
         return entries.filter((entry) => {
+            const topic = journalTopics.find((item) => item.label === activeCategory);
             const matchesCategory = activeCategory === "All"
-                || (activeCategory === competitionPreparationCategory
-                    ? competitionPreparationSlugs.has(entry.slug)
+                || (topic
+                    ? topic.slugs.has(entry.slug)
                     : entry.category === activeCategory);
             if (!matchesCategory) {
                 return false;
@@ -245,8 +240,9 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
     const selectCategory = (category: string) => {
         setActiveCategory(category);
         const url = new URL(window.location.href);
-        if (category === competitionPreparationCategory) {
-            url.searchParams.set("topic", "competition-preparation");
+        const topic = journalTopics.find((item) => item.label === category);
+        if (topic) {
+            url.searchParams.set("topic", topic.id);
         } else {
             url.searchParams.delete("topic");
         }

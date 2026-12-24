@@ -46,7 +46,7 @@ export default function Home() {
             <div className="mt-8 grid gap-5 lg:grid-cols-3">
               {[
                 {
-                  title: "IMSA / admissions reader",
+                  title: "Admissions reader",
                   description: "See my current academic focus, competition work, and long-term STEM growth in one place.",
                   actions: [
                     { label: "View Academics", href: "/academics" },
@@ -54,7 +54,7 @@ export default function Home() {
                   ]
                 },
                 {
-                  title: "STEM mentor or teacher",
+                  title: "STEM mentor/teacher",
                   description: "Browse my project process, research thinking, and journal reflections for how I learn and iterate.",
                   actions: [
                     { label: "Explore Projects", href: "/projects" },
@@ -62,7 +62,7 @@ export default function Home() {
                   ]
                 },
                 {
-                  title: "Developer / collaborator",
+                  title: "Developer/collaborator",
                   description: "Jump straight to software, engineering, and evidence-based project work that demonstrates technical thinking.",
                   actions: [
                     { label: "See Code Work", href: "/projects" },

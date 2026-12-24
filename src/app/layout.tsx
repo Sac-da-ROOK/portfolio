@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
 import SeoStructuredData from "@/components/SeoStructuredData";
 import PerformanceMonitor from "@/components/PerformanceMonitor";
@@ -9,12 +8,6 @@ import ScrollProgressBar from "@/components/ScrollProgressBar";
 import BackToTopButton from "@/components/BackToTopButton";
 import InteractiveCursor from "@/components/InteractiveCursor";
 import AmbientBackground from "@/components/AmbientBackground";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://aarushsrivastava.dev";
 
@@ -107,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col overflow-x-hidden">
         <PerformanceMonitor />

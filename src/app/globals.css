@@ -3,6 +3,8 @@
 :root {
   --background: #fffdf2;
   --foreground: #1f2937;
+  --font-geist-sans: Arial;
+  --font-geist-mono: monospace;
   --surface-1: rgba(255, 255, 255, 0.88);
   --surface-2: rgba(255, 251, 214, 0.82);
   --stroke-soft: rgba(31, 41, 55, 0.36);

@@ -11,6 +11,7 @@ type JourneyEntry = {
     technologies: string[];
     icon: string;
     image?: boolean;
+    blogHref?: string;
 };
 
 const journeyEntries: JourneyEntry[] = [
@@ -28,7 +29,7 @@ const journeyEntries: JourneyEntry[] = [
         description: "Built stronger study systems for mathematics and science competitions with focused review cycles.",
         technologies: ["AMC 8", "MathCounts", "Science Prep"],
         icon: "math",
-        image: true
+        blogHref: "/lab-journal/articles?topic=competition-preparation"
     },
     {
         year: "2024",
@@ -279,7 +280,14 @@ export default function Journey() {
                                                     ))}
                                                 </div>
 
-                                                {entry.image ? (
+                                                {entry.blogHref ? (
+                                                    <Link
+                                                        href={entry.blogHref}
+                                                        className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-amber-300 px-6 py-3 text-sm font-semibold text-slate-900 ui-transition hover:-translate-y-0.5 hover:bg-amber-200"
+                                                    >
+                                                        See Relevant Blog Posts
+                                                    </Link>
+                                                ) : entry.image ? (
                                                     <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950/70 p-4 shadow-inner shadow-black/20">
                                                         <div className="flex h-28 items-center justify-center rounded-3xl border border-dashed border-slate-700 bg-slate-900/80 text-sm uppercase tracking-[0.3em] text-slate-500">
                                                             image preview

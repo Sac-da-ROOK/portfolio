@@ -8,8 +8,14 @@ export const metadata = {
     description: "Browse the complete library of published Lab Journal articles and manage article actions.",
 };
 
-export default async function LabJournalArticlesPage() {
+export default async function LabJournalArticlesPage({
+    searchParams,
+}: {
+    searchParams?: Promise<{ topic?: string | string[] }>;
+}) {
     const entries = await getPublishedJournalEntries();
+    const params = await searchParams;
+    const isCompetitionPreparation = params?.topic === "competition-preparation";
 
     return (
         <main id="main-content" className="min-h-screen">
@@ -46,7 +52,11 @@ export default async function LabJournalArticlesPage() {
                     </div>
 
                     <div className="mt-10">
-                        <LabJournalExplorer entries={entries} />
+                        <LabJournalExplorer
+                            key={isCompetitionPreparation ? "competition-preparation" : "all"}
+                            entries={entries}
+                            initialCompetitionPreparation={isCompetitionPreparation}
+                        />
                     </div>
                 </div>
             </section>

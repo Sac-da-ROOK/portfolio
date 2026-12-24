@@ -182,25 +182,37 @@ const shareSelectedEntries = async (entries: JournalEntry[]) => {
 type LabJournalExplorerProps = {
     entries: JournalEntry[];
     featuredOnly?: boolean;
+    initialCompetitionPreparation?: boolean;
 };
 
-export default function LabJournalExplorer({ entries, featuredOnly = false }: LabJournalExplorerProps) {
+const competitionPreparationCategory = "Competition Preparation Articles";
+const competitionPreparationSlugs = new Set([
+    "how-i-make-a-study-plan",
+    "how-i-prepare-for-a-science-competition",
+    "what-happens-before-competition-day",
+    "how-i-review-after-a-competition",
+]);
+
+export default function LabJournalExplorer({ entries, featuredOnly = false, initialCompetitionPreparation = false }: LabJournalExplorerProps) {
     const [query, setQuery] = useState("");
-    const [activeCategory, setActiveCategory] = useState("All");
+    const [activeCategory, setActiveCategory] = useState(initialCompetitionPreparation ? competitionPreparationCategory : "All");
     const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
 
     const recentEntries = entries.slice(0, 3);
 
     const categories = useMemo(() => {
         const uniqueCategories = Array.from(new Set(entries.map((entry) => entry.category).filter(Boolean)));
-        return ["All", ...uniqueCategories];
+        return ["All", competitionPreparationCategory, ...uniqueCategories];
     }, [entries]);
 
     const filteredEntries = useMemo(() => {
         const normalizedQuery = query.trim().toLowerCase();
 
         return entries.filter((entry) => {
-            const matchesCategory = activeCategory === "All" || entry.category === activeCategory;
+            const matchesCategory = activeCategory === "All"
+                || (activeCategory === competitionPreparationCategory
+                    ? competitionPreparationSlugs.has(entry.slug)
+                    : entry.category === activeCategory);
             if (!matchesCategory) {
                 return false;
             }
@@ -228,6 +240,17 @@ export default function LabJournalExplorer({ entries, featuredOnly = false }: La
     };
 
     const clearSelection = () => setSelectedSlugs([]);
+
+    const selectCategory = (category: string) => {
+        setActiveCategory(category);
+        const url = new URL(window.location.href);
+        if (category === competitionPreparationCategory) {
+            url.searchParams.set("topic", "competition-preparation");
+        } else {
+            url.searchParams.delete("topic");
+        }
+        window.history.replaceState(null, "", url);
+    };
 
     if (featuredOnly) {
         return (
@@ -320,9 +343,10 @@ export default function LabJournalExplorer({ entries, featuredOnly = false }: La
                                 <button
                                     key={category}
                                     type="button"
-                                    onClick={() => setActiveCategory(category)}
+                                    onClick={() => selectCategory(category)}
+                                    aria-pressed={activeCategory === category}
                                     className={`rounded-full border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition ${activeCategory === category
-                                        ? "border-slate-900 bg-slate-900 text-white"
+                                        ? "border-slate-900 bg-slate-900 text-amber-100"
                                         : "border-slate-900/15 bg-white text-slate-700 hover:border-slate-900/25"
                                         }`}
                                 >

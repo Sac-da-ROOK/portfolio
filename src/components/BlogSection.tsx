@@ -3,34 +3,46 @@ import Section from "@/components/Section";
 
 const posts = [
     {
+        title: "Breaking 1000: A Chess Milestone Worth Celebrating ♟️",
+        type: "Chess",
+        excerpt: "Reaching 1019 USCF through consistency, preparation, and persistence—and setting the next goal of 1200.",
+        href: "/lab-journal/breaking-1000-a-chess-milestone-worth-celebrating"
+    },
+    {
         title: "What I Learned Building My First Robot",
         type: "Robotics",
-        excerpt: "A practical reflection on design failures, debugging loops, and how the first version taught me what actually mattered."
+        excerpt: "A practical reflection on design failures, debugging loops, and how the first version taught me what actually mattered.",
+        href: "/lab-journal"
     },
     {
         title: "Three Mistakes I Made Preparing for a Math Competition",
         type: "Math",
-        excerpt: "A look at how rushing, under-practicing, and skipping review can quietly shape a competition outcome."
+        excerpt: "A look at how rushing, under-practicing, and skipping review can quietly shape a competition outcome.",
+        href: "/lab-journal"
     },
     {
         title: "What Chess Taught Me About Decision Making",
         type: "Chess",
-        excerpt: "How tournament games taught me to weigh risk, process, and patience instead of reacting too quickly."
+        excerpt: "How tournament games taught me to weigh risk, process, and patience instead of reacting too quickly.",
+        href: "/lab-journal"
     },
     {
         title: "My First Python Data Analysis Project",
         type: "Computer Science",
-        excerpt: "Turning raw data into questions, graphs, and patterns that help explain what the numbers are actually saying."
+        excerpt: "Turning raw data into questions, graphs, and patterns that help explain what the numbers are actually saying.",
+        href: "/lab-journal"
     },
     {
         title: "Understanding Cell Membranes Through an Experiment",
         type: "Biology",
-        excerpt: "An explanation of how a simple experiment can reveal how structure changes behavior in living systems."
+        excerpt: "An explanation of how a simple experiment can reveal how structure changes behavior in living systems.",
+        href: "/lab-journal"
     },
     {
         title: "Why My Robot Failed — and What I Changed",
         type: "Engineering",
-        excerpt: "A late-stage debugging story about sensors, assumptions, and learning to test faster and more carefully."
+        excerpt: "A late-stage debugging story about sensors, assumptions, and learning to test faster and more carefully.",
+        href: "/lab-journal"
     }
 ];
 
@@ -55,7 +67,11 @@ export default function BlogSection() {
                 {posts.map((post) => (
                     <article key={post.title} className="interactive-card glass-card rounded-3xl p-6 ui-transition hover:-translate-y-1 hover:border-cyan-400/30">
                         <p className="text-[11px] uppercase tracking-[0.27em] text-cyan-200">{post.type}</p>
-                        <h3 className="mt-3 text-xl font-semibold text-white">{post.title}</h3>
+                        <h3 className="mt-3 text-xl font-semibold text-white">
+                            <Link href={post.href} className="ui-transition hover:text-cyan-200">
+                                {post.title}
+                            </Link>
+                        </h3>
                         <p className="mt-4 text-sm leading-7 text-slate-300">{post.excerpt}</p>
                         <p className="mt-6 text-xs uppercase tracking-[0.24em] text-slate-500">Journal idea</p>
                     </article>

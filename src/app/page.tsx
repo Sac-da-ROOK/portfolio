@@ -137,13 +137,13 @@ export default function Home() {
             <RoboticsSection />
           </AnimatedSection>
           <AnimatedSection delay={150}>
-            <LearningSection />
+            <StemGallerySection />
           </AnimatedSection>
           <AnimatedSection delay={180}>
             <ActivitiesLeadership />
           </AnimatedSection>
           <AnimatedSection delay={200}>
-            <StemGallerySection />
+            <LearningSection />
           </AnimatedSection>
           <AnimatedSection delay={220}>
             <section className="section-shell px-6 py-3 sm:px-8 sm:py-4 lg:px-12 lg:py-6">

@@ -40,18 +40,18 @@ export default function About() {
                 </div>
 
                 <div className="interactive-card glass-card rounded-3xl p-8 ui-transition hover:-translate-y-1 hover:border-cyan-400/30">
-                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Evidence system</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.3em] text-teal-800">Evidence system</p>
                     <div className="mt-6 space-y-3">
                         {evidenceFramework.map((step) => (
-                            <div key={step.label} className="glass-card-soft rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 ui-transition hover:border-cyan-400/30">
-                                <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-cyan-200">{step.label}</span>
-                                <span className="mt-2 block leading-7 text-slate-100">{step.text}</span>
+                            <div key={step.label} className="glass-card-soft rounded-2xl px-4 py-3 text-sm font-medium text-teal-900 ui-transition hover:border-cyan-400/30">
+                                <span className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-teal-800">{step.label}</span>
+                                <span className="mt-2 block leading-7">{step.text}</span>
                             </div>
                         ))}
                     </div>
 
                     <div className="mt-6">
-                        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-slate-400">Current areas</p>
+                        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-teal-800">Current areas</p>
                         <div className="mt-3 space-y-3">
                             {interests.map((interest) => (
                                 interest === "Computer Science" ? (
@@ -60,12 +60,12 @@ export default function About() {
                                         href="https://github.com/Sac-da-ROOK"
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="glass-card-soft block rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 ui-transition hover:border-cyan-400/30"
+                                        className="glass-card-soft block rounded-2xl px-4 py-3 text-sm font-medium text-teal-900 ui-transition hover:border-cyan-400/30"
                                     >
                                         Computer Science — project evidence and code work
                                     </a>
                                 ) : (
-                                    <div key={interest} className="glass-card-soft rounded-2xl px-4 py-3 text-sm font-medium text-slate-200 ui-transition hover:border-cyan-400/30">
+                                    <div key={interest} className="glass-card-soft rounded-2xl px-4 py-3 text-sm font-medium text-teal-900 ui-transition hover:border-cyan-400/30">
                                         {interest}
                                     </div>
                                 )

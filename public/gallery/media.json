@@ -167,5 +167,18 @@
         "type": "photo",
         "caption": "Me posing with my family in celebration of my chess award!",
         "article": null
+    },
+    {
+        "src": "/gallery/photo-academic-competitions-medal.jpg",
+        "type": "photo",
+        "caption": "Proudly posing with my medal at an International Academic Competitions event.",
+        "article": null
+    },
+    {
+        "src": "/gallery/national-science-bee-first-place.pdf",
+        "type": "pdf",
+        "previewSrc": "/gallery/certificate-preview.svg",
+        "caption": "My first-place certificate for the 7th-grade National Science Bee at the Northern Illinois Fall Regional Tournament on December 12, 2026.",
+        "article": null
     }
 ]

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -203,12 +204,20 @@ export default function Journey() {
     return (
         <section id="journey" ref={sectionRef} className="section-shell px-6 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-16" aria-labelledby="journey-heading">
             <div className="mx-auto max-w-6xl">
-                <div className="max-w-2xl">
-                    <p className="section-kicker text-amber-200">Journey Timeline</p>
-                    <h2 id="journey-heading" className="section-title">A STEM journey shaped by competitions, projects, and reflection.</h2>
-                    <p className="section-lead">
-                        This timeline highlights milestones that shaped my growth across math, science, robotics, chess, and long-term learning. Each step informs how I prepare, perform, and improve.
-                    </p>
+                <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+                    <div className="max-w-2xl">
+                        <p className="section-kicker text-amber-200">Journey Timeline</p>
+                        <h2 id="journey-heading" className="section-title">A STEM journey shaped by competitions, projects, and reflection.</h2>
+                        <p className="section-lead">
+                            This timeline highlights milestones that shaped my growth across math, science, robotics, chess, and long-term learning. Each step informs how I prepare, perform, and improve.
+                        </p>
+                    </div>
+                    <Link
+                        href="/gallery"
+                        className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border-2 border-slate-900/20 bg-amber-300 px-6 py-3 text-sm font-semibold text-slate-900 ui-transition hover:-translate-y-0.5 hover:bg-amber-200"
+                    >
+                        See My Gallery
+                    </Link>
                 </div>
 
                 <div className="relative mt-8 sm:mt-10">

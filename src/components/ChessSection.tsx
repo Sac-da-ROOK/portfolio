@@ -2,6 +2,7 @@ import Section from "@/components/Section";
 import CurrentChessRating from "@/components/CurrentChessRating";
 import ChessRatingGraphic, { ChessProfileGraphic } from "@/components/ChessRatingGraphic";
 import ChessRatingHistory from "@/components/ChessRatingHistory";
+import ChessSelectedGames from "@/components/ChessSelectedGames";
 import ChessTournaments from "@/components/ChessTournaments";
 import { US_CHESS_PROFILE_URL } from "@/lib/chess";
 
@@ -25,7 +26,7 @@ const chessEvidence = [
     },
     {
         title: "Selected Games",
-        description: "Representative games highlight tournament patterns, opening ideas, and positional understanding, with annotations explaining key plans, mistakes, and lessons.",
+        description: "Representative games in the form of Chess.com game collections that highlight tournament patterns, opening ideas, and positional understanding, with annotations explaining key plans, mistakes, and lessons.",
     },
 ];
 
@@ -83,6 +84,7 @@ export default function ChessSection() {
                         {item.title === "Current Verified Rating" ? <ChessRatingGraphic /> : null}
                         {item.title === "Rating History" ? <ChessRatingHistory /> : null}
                         {item.title === "Tournament History" ? <ChessTournaments /> : null}
+                        {item.title === "Selected Games" ? <ChessSelectedGames /> : null}
                         {item.href ? <ChessProfileGraphic href={item.href} /> : null}
                     </article>
                 ))}

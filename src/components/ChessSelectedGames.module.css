@@ -1,0 +1,60 @@
+.center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.listPanel {
+    width: min(35rem, calc(100% - 3rem));
+    overflow: hidden;
+    border: 1px solid rgba(15, 118, 110, 0.3);
+    border-radius: 0.75rem;
+    background: rgba(240, 253, 250, 0.96);
+    color: #134e4a;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
+    pointer-events: auto;
+}
+
+.header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid rgba(15, 118, 110, 0.22);
+    color: #115e59;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.list li + li {
+    border-top: 1px solid rgba(15, 118, 110, 0.22);
+}
+
+.list a {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.65rem 0.8rem;
+    color: #134e4a;
+    font-size: 0.875rem;
+}
+
+.list a:hover,
+.list a:focus-visible {
+    background: #ccfbf1;
+    color: #134e4a;
+    text-decoration: underline;
+}
+

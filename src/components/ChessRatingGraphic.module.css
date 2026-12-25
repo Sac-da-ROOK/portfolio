@@ -17,6 +17,10 @@
     linear-gradient(145deg, #f0fdfa, #ecfdf5 55%, #fef3c7);
 }
 
+.selectedGames {
+  min-height: 300px;
+}
+
 .halo {
   position: absolute;
   inset: 20% 12%;

@@ -10,7 +10,7 @@ type Position = { x: number; y: number };
 const startingPositions = () => pieces.map(({ x, y }) => ({ x, y }));
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
-function ChessGraphic({ label, children, errorMessage }: { label: string; children: ReactNode; errorMessage?: string }) {
+function ChessGraphic({ label, children, errorMessage, className }: { label: string; children: ReactNode; errorMessage?: string; className?: string }) {
     const instructionsId = useId();
     const [positions, setPositions] = useState<Position[]>(startingPositions);
     const [dragging, setDragging] = useState<number | null>(null);
@@ -73,7 +73,7 @@ function ChessGraphic({ label, children, errorMessage }: { label: string; childr
 
     return (
         <div className="mt-4">
-            <div ref={areaRef} className={styles.graphic} role="group" aria-label={label}>
+            <div ref={areaRef} className={`${styles.graphic} ${className ?? ""}`} role="group" aria-label={label}>
                 <div className={styles.halo} aria-hidden="true" />
                 {children}
                 {pieces.map((piece, index) => (
@@ -149,6 +149,14 @@ export function ChessProfileGraphic({ href }: { href: string }) {
             <a href={href} target="_blank" rel="noopener noreferrer" className={`${styles.rating} ${styles.profileLink} ${styles.profileText}`}>
                 See my profile
             </a>
+        </ChessGraphic>
+    );
+}
+
+export function ChessSelectedGamesGraphic({ children }: { children: ReactNode }) {
+    return (
+        <ChessGraphic label="Interactive selected games graphic" className={styles.selectedGames}>
+            {children}
         </ChessGraphic>
     );
 }

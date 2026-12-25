@@ -25,19 +25,7 @@ const chessEvidence = [
     },
     {
         title: "Selected Games",
-        description: "A few representative games help show tournament patterns, opening ideas, and improving positional understanding.",
-    },
-    {
-        title: "Annotated Games",
-        description: "Reviewing key positions helps turn results into learning by explaining what was planned, what went wrong, and why.",
-    },
-    {
-        title: "Chess Goals",
-        description: "The next step is more structured opening preparation, stronger endgames, and sharper post-game review.",
-    },
-    {
-        title: "Lessons Learned",
-        description: "Chess teaches patience, discipline, and the value of learning from difficult positions instead of reacting impulsively.",
+        description: "Representative games highlight tournament patterns, opening ideas, and positional understanding, with annotations explaining key plans, mistakes, and lessons.",
     },
 ];
 
@@ -88,7 +76,7 @@ export default function ChessSection() {
 
             <div className="mt-4 grid gap-4 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-4">
                 {chessEvidence.map((item) => (
-                    <article key={item.title} className="interactive-card glass-card-soft rounded-2xl p-5 ui-transition hover:-translate-y-1 hover:border-cyan-400/30">
+                    <article key={item.title} className={`interactive-card glass-card-soft rounded-2xl p-5 ui-transition hover:-translate-y-1 hover:border-cyan-400/30 ${item.title === "Selected Games" ? "md:col-span-2 xl:col-span-4" : ""}`}>
                         <p className="text-[11px] uppercase tracking-[0.25em] text-cyan-200">Chess</p>
                         <h3 className="mt-2 text-lg font-semibold text-white">{item.title}</h3>
                         <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>

@@ -1,4 +1,5 @@
 import { buildChessRatingHistory, type ChessHistoryPoint } from "@/lib/chess-history";
+import type { ChessTournament } from "@/lib/chess-tournaments";
 
 const US_CHESS_API_BASE = "https://ratings-api.uschess.org/api/v1";
 const US_CHESS_MEMBER_ID = "31082517";
@@ -77,16 +78,22 @@ export async function fetchMatchesPlayedCount(): Promise<number> {
 
 type UsChessMemberSectionsResponse = {
     items: Array<{
+        id: string;
+        sectionNumber: number;
         sectionName: string;
         event: {
             id: string;
             name: string;
             startDate: string;
             endDate: string;
+            stateCode?: string;
         };
         ratingRecords: Array<{
-            preRating: number;
+            preRating?: number;
             postRating: number;
+            preRatingDecimal?: number;
+            postRatingDecimal?: number;
+            postProvisionalGameCount?: number;
             ratingSource: string;
         }>;
     }>;
@@ -99,7 +106,7 @@ export type ChessRatingResult =
     | {
         status: "ok";
         rating: number;
-        previousRating: number;
+        previousRating?: number;
         eventId: string;
         eventName: string;
         eventUrl: string;
@@ -176,7 +183,7 @@ export async function fetchLatestChessRating(): Promise<ChessRatingResult> {
     }
 }
 
-export async function fetchChessRatingHistory(): Promise<ChessHistoryPoint[]> {
+async function fetchChessSections(): Promise<UsChessMemberSectionsResponse["items"]> {
     const sections: UsChessMemberSectionsResponse["items"] = [];
     let offset = 0;
 
@@ -192,7 +199,45 @@ export async function fetchChessRatingHistory(): Promise<ChessHistoryPoint[]> {
         offset += page.pageSize;
     }
 
-    return buildChessRatingHistory(sections);
+    return sections;
+}
+
+export async function fetchChessRatingHistory(): Promise<ChessHistoryPoint[]> {
+    return buildChessRatingHistory(await fetchChessSections());
+}
+
+export async function fetchChessTournaments(): Promise<ChessTournament[]> {
+    const sections = await fetchChessSections();
+    return sections.map((section) => {
+        if (typeof section.id !== "string" || !section.id ||
+            typeof section.sectionName !== "string" || !Number.isInteger(section.sectionNumber) ||
+            !section.event || !/^\d+$/.test(section.event.id) ||
+            typeof section.event.name !== "string" || !section.event.name ||
+            typeof section.event.endDate !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(section.event.endDate) ||
+            !Array.isArray(section.ratingRecords)) {
+            throw new Error("US Chess returned an invalid tournament record.");
+        }
+        for (const rating of section.ratingRecords) {
+            if (!rating || typeof rating.ratingSource !== "string" ||
+                !Number.isFinite(rating.postRating) ||
+                (rating.preRating !== undefined && !Number.isFinite(rating.preRating)) ||
+                (rating.preRatingDecimal !== undefined && !Number.isFinite(rating.preRatingDecimal)) ||
+                (rating.postRatingDecimal !== undefined && !Number.isFinite(rating.postRatingDecimal)) ||
+                (rating.postProvisionalGameCount !== undefined && !Number.isInteger(rating.postProvisionalGameCount))) {
+                throw new Error("US Chess returned an invalid tournament rating.");
+            }
+        }
+        return {
+            id: section.id,
+            eventId: section.event.id,
+            name: section.event.name,
+            date: section.event.endDate,
+            state: section.event.stateCode ?? null,
+            sectionNumber: section.sectionNumber,
+            sectionName: section.sectionName,
+            ratings: section.ratingRecords,
+        };
+    });
 }
 
 export { RATING_REVALIDATE_SECONDS, US_CHESS_MEMBER_ID, profileUrl as US_CHESS_PROFILE_URL };

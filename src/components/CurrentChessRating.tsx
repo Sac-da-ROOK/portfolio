@@ -121,7 +121,7 @@ export default function CurrentChessRating({ variant }: CurrentChessRatingProps)
 
                 <p className="mt-4 text-sm leading-7 text-slate-300">
                     {data?.status === "ok"
-                        ? `Latest completed event: ${data.eventName}. Regular rating updated from ${data.previousRating} to ${data.rating}.`
+                        ? `Latest completed event: ${data.eventName}. Regular rating ${data.previousRating === undefined ? `is ${data.rating}` : `updated from ${data.previousRating} to ${data.rating}`}.`
                         : error ?? "Latest regular rating unavailable."}
                 </p>
 

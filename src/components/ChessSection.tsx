@@ -2,6 +2,7 @@ import Section from "@/components/Section";
 import CurrentChessRating from "@/components/CurrentChessRating";
 import ChessRatingGraphic, { ChessProfileGraphic } from "@/components/ChessRatingGraphic";
 import ChessRatingHistory from "@/components/ChessRatingHistory";
+import ChessTournaments from "@/components/ChessTournaments";
 import { US_CHESS_PROFILE_URL } from "@/lib/chess";
 
 const chessEvidence = [
@@ -93,6 +94,7 @@ export default function ChessSection() {
                         <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
                         {item.title === "Current Verified Rating" ? <ChessRatingGraphic /> : null}
                         {item.title === "Rating History" ? <ChessRatingHistory /> : null}
+                        {item.title === "Tournament History" ? <ChessTournaments /> : null}
                         {item.href ? <ChessProfileGraphic href={item.href} /> : null}
                     </article>
                 ))}

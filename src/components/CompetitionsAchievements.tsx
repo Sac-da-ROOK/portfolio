@@ -75,8 +75,8 @@ export default function CompetitionsAchievements() {
                         </div>
 
                         <div className="mt-5 rounded-2xl border border-emerald-400/20 bg-emerald-500/5 p-4">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-emerald-200">Biggest lesson</p>
-                            <p className="mt-3 text-sm leading-7 text-slate-200">{achievement.lesson}</p>
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-emerald-800">Biggest lesson</p>
+                            <p className="mt-3 text-sm leading-7 text-slate-800">{achievement.lesson}</p>
                         </div>
 
                         <p className="mt-5 text-sm leading-7 text-slate-300">{achievement.reflection}</p>

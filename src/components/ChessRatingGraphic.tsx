@@ -1,25 +1,17 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { useChessRating } from "@/hooks/useChessRating";
+import { chessGraphicPieces as pieces } from "@/lib/chess-graphic";
 import styles from "./ChessRatingGraphic.module.css";
 
 type Position = { x: number; y: number };
 
-const pieces = [
-    { name: "rook", symbol: "♜", x: 16, y: 17 },
-    { name: "knight", symbol: "♞", x: 50, y: 13 },
-    { name: "bishop", symbol: "♝", x: 84, y: 17 },
-    { name: "queen", symbol: "♛", x: 16, y: 83 },
-    { name: "king", symbol: "♚", x: 50, y: 87 },
-    { name: "pawn", symbol: "♟", x: 84, y: 83 },
-];
-
 const startingPositions = () => pieces.map(({ x, y }) => ({ x, y }));
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
-export default function ChessRatingGraphic() {
-    const { data, error, isLoading } = useChessRating();
+function ChessGraphic({ label, children, errorMessage }: { label: string; children: ReactNode; errorMessage?: string }) {
+    const instructionsId = useId();
     const [positions, setPositions] = useState<Position[]>(startingPositions);
     const [dragging, setDragging] = useState<number | null>(null);
     const [announcement, setAnnouncement] = useState("");
@@ -81,24 +73,15 @@ export default function ChessRatingGraphic() {
 
     return (
         <div className="mt-4">
-            <div ref={areaRef} className={styles.graphic} role="group" aria-label="Interactive US Chess rating">
+            <div ref={areaRef} className={styles.graphic} role="group" aria-label={label}>
                 <div className={styles.halo} aria-hidden="true" />
-                <div className={styles.rating} aria-live="polite">
-                    <p className={styles.label}>US Chess Federation rating</p>
-                    {isLoading ? (
-                        <p className={styles.status}>Loading rating...</p>
-                    ) : data?.status === "ok" ? (
-                        <p className={styles.number}>{data.rating}</p>
-                    ) : (
-                        <p className={styles.status}>Rating unavailable</p>
-                    )}
-                </div>
+                {children}
                 {pieces.map((piece, index) => (
                     <button
                         key={piece.name}
                         type="button"
                         aria-label={`Move ${piece.name}`}
-                        aria-describedby="chess-rating-instructions"
+                        aria-describedby={instructionsId}
                         onPointerDown={(event) => startDrag(event, index)}
                         onPointerMove={moveDrag}
                         onPointerUp={endDrag}
@@ -117,12 +100,10 @@ export default function ChessRatingGraphic() {
                     </button>
                 ))}
             </div>
-            {!isLoading && data?.status !== "ok" ? (
-                <p className="mt-2 text-xs text-slate-700">{error ?? "Latest regular rating unavailable."}</p>
-            ) : null}
+            {errorMessage ? <p className="mt-2 text-xs text-slate-700">{errorMessage}</p> : null}
             <p className="sr-only" aria-live="polite">{announcement}</p>
             <div className="mt-2 flex items-center justify-between gap-2">
-                <p id="chess-rating-instructions" className="text-xs leading-4 text-slate-700">
+                <p id={instructionsId} className="text-xs leading-4 text-slate-700">
                     Drag pieces or select a piece and use arrow keys.
                 </p>
                 <button
@@ -137,5 +118,37 @@ export default function ChessRatingGraphic() {
                 </button>
             </div>
         </div>
+    );
+}
+
+export default function ChessRatingGraphic() {
+    const { data, error, isLoading } = useChessRating();
+
+    return (
+        <ChessGraphic
+            label="Interactive US Chess rating"
+            errorMessage={!isLoading && data?.status !== "ok" ? error ?? "Latest regular rating unavailable." : undefined}
+        >
+            <div className={styles.rating} aria-live="polite">
+                <p className={styles.label}>US Chess Federation rating</p>
+                {isLoading ? (
+                    <p className={styles.status}>Loading rating...</p>
+                ) : data?.status === "ok" ? (
+                    <p className={styles.number}>{data.rating}</p>
+                ) : (
+                    <p className={styles.status}>Rating unavailable</p>
+                )}
+            </div>
+        </ChessGraphic>
+    );
+}
+
+export function ChessProfileGraphic({ href }: { href: string }) {
+    return (
+        <ChessGraphic label="Interactive US Chess profile">
+            <a href={href} target="_blank" rel="noopener noreferrer" className={`${styles.rating} ${styles.profileLink} ${styles.profileText}`}>
+                See my profile
+            </a>
+        </ChessGraphic>
     );
 }

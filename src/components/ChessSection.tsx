@@ -1,6 +1,7 @@
 import Section from "@/components/Section";
 import CurrentChessRating from "@/components/CurrentChessRating";
-import ChessRatingGraphic from "@/components/ChessRatingGraphic";
+import ChessRatingGraphic, { ChessProfileGraphic } from "@/components/ChessRatingGraphic";
+import ChessRatingHistory from "@/components/ChessRatingHistory";
 import { US_CHESS_PROFILE_URL } from "@/lib/chess";
 
 const chessEvidence = [
@@ -91,16 +92,8 @@ export default function ChessSection() {
                         <h3 className="mt-2 text-lg font-semibold text-white">{item.title}</h3>
                         <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
                         {item.title === "Current Verified Rating" ? <ChessRatingGraphic /> : null}
-                        {item.href ? (
-                            <a
-                                href={item.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-amber-300 px-5 py-2 text-sm font-semibold text-slate-900 ui-transition hover:-translate-y-0.5 hover:bg-amber-200"
-                            >
-                                See my profile
-                            </a>
-                        ) : null}
+                        {item.title === "Rating History" ? <ChessRatingHistory /> : null}
+                        {item.href ? <ChessProfileGraphic href={item.href} /> : null}
                     </article>
                 ))}
             </div>

@@ -1,3 +1,5 @@
+import { buildChessRatingHistory, type ChessHistoryPoint } from "@/lib/chess-history";
+
 const US_CHESS_API_BASE = "https://ratings-api.uschess.org/api/v1";
 const US_CHESS_MEMBER_ID = "31082517";
 const RATING_REVALIDATE_SECONDS = 21600;
@@ -88,6 +90,9 @@ type UsChessMemberSectionsResponse = {
             ratingSource: string;
         }>;
     }>;
+    offset: number;
+    pageSize: number;
+    hasNextPage: boolean;
 };
 
 export type ChessRatingResult =
@@ -169,6 +174,25 @@ export async function fetchLatestChessRating(): Promise<ChessRatingResult> {
     } catch (error) {
         return unavailable(error instanceof Error ? error.message : "Unable to load the current US Chess rating.");
     }
+}
+
+export async function fetchChessRatingHistory(): Promise<ChessHistoryPoint[]> {
+    const sections: UsChessMemberSectionsResponse["items"] = [];
+    let offset = 0;
+
+    while (true) {
+        const page = await fetchUsChessJson<UsChessMemberSectionsResponse>(`/members/${US_CHESS_MEMBER_ID}/sections?Offset=${offset}&Size=100`);
+        if (!Array.isArray(page.items) || typeof page.hasNextPage !== "boolean" ||
+            !Number.isInteger(page.pageSize) || page.pageSize <= 0 || page.offset !== offset) {
+            throw new Error("US Chess returned invalid rating history pagination.");
+        }
+        sections.push(...page.items);
+        if (!page.hasNextPage) break;
+        if (page.items.length === 0) throw new Error("US Chess returned an empty rating history page.");
+        offset += page.pageSize;
+    }
+
+    return buildChessRatingHistory(sections);
 }
 
 export { RATING_REVALIDATE_SECONDS, US_CHESS_MEMBER_ID, profileUrl as US_CHESS_PROFILE_URL };

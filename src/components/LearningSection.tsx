@@ -204,7 +204,7 @@ export default function LearningSection() {
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300">Currently Exploring</p>
-                        <h3 className="mt-2 text-2xl font-semibold text-blue-500">Fall 2026</h3>
+                        <h3 className="mt-2 text-2xl font-semibold text-blue-500">Winter 2026 - Spring 2027</h3>
                     </div>
                 </div>
 

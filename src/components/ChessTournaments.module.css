@@ -1,10 +1,15 @@
 .preview { margin-top: 1rem; }
-.previewList { max-height: 8rem; overflow-y: auto; margin: 0; padding: 0; list-style: none; }
-.previewList li + li { border-top: 1px solid #d6d3bf; }
-.previewList a { display: block; padding: 0.4rem 0; color: #155e75; font-size: 0.8rem; line-height: 1.25rem; }
-.previewList a:hover { text-decoration: underline; }
-.expand { width: 100%; margin-top: 0.7rem; border: 1px solid #075985; border-radius: 0.6rem; padding: 0.55rem 0.4rem; color: #075985; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
-.expand:hover { background: #e0f2fe; }
+.previewPanel { display: flex; flex-direction: column; aspect-ratio: 360 / 210; overflow: hidden; border: 1px solid #475569; border-radius: 0.75rem 0.75rem 0 0; background: #16191b; }
+.previewHeader { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; padding: 0.45rem 0.55rem; border-bottom: 1px solid #353a3d; }
+.previewHeader .player { font-size: 0.7rem; }
+.previewHeader .memberId { font-size: 0.65rem; }
+.previewTitle { color: #e2e8f0; font-size: 0.7rem; font-weight: 600; line-height: 1rem; text-align: right; white-space: nowrap; }
+.previewList { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; scrollbar-color: #075985 #16191b; scrollbar-width: thin; }
+.previewList li + li { border-top: 1px solid #353a3d; }
+.previewList a { display: block; padding: 0.5rem 0.65rem; color: #e2e8f0; font-size: 0.8rem; line-height: 1.25rem; }
+.previewList a:hover, .previewList a:focus-visible { background: #0b3150; color: #7dd3fc; text-decoration: underline; }
+.expand { display: block; width: 100%; border: 1px solid #475569; border-top: 0; border-radius: 0 0 0.75rem 0.75rem; padding: 0.55rem 0.4rem; background: #16191b; color: #e2e8f0; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.expand:hover { border-color: #078de2; background: #0b3150; }
 .status { margin-top: 1rem; color: #334155; font-size: 0.875rem; }
 
 .dialog {
@@ -24,8 +29,10 @@
 .dialog::backdrop { background: rgba(0, 0, 0, 0.75); }
 .dialogContent { display: flex; flex-direction: column; height: 100%; padding: 1.25rem; }
 .header { display: flex; justify-content: space-between; align-items: flex-start; }
-.player { color: #e5e7eb; font-size: 0.9rem; }
-.memberId { color: #cbd5e1; font-family: monospace; font-size: 0.75rem; }
+.profile { display: block; width: fit-content; }
+.profile:hover .player, .profile:focus-visible .player { color: #7dd3fc; text-decoration: underline; }
+.player { display: block; color: #e5e7eb; font-size: 0.9rem; }
+.memberId { display: block; color: #cbd5e1; font-family: monospace; font-size: 0.75rem; }
 .close { width: 2rem; height: 2rem; color: #e2e8f0; font-size: 1.8rem; line-height: 1; cursor: pointer; }
 .close:hover { color: #38bdf8; }
 .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: 0.75rem 0; }

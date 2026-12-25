@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { US_CHESS_MEMBER_ID, US_CHESS_PROFILE_URL } from "@/lib/chess";
 import { filterChessTournaments, type ChessTournament, type ChessTournamentRating } from "@/lib/chess-tournaments";
 import styles from "./ChessTournaments.module.css";
 
@@ -19,6 +20,15 @@ function localDate(date: Date) {
 
 function eventUrl(eventId: string) {
     return `https://ratings.uschess.org/event/${encodeURIComponent(eventId)}`;
+}
+
+function PlayerProfile() {
+    return (
+        <a className={styles.profile} href={US_CHESS_PROFILE_URL} target="_blank" rel="noopener noreferrer" aria-label="View Aarush Srivastava's US Chess profile">
+            <span className={styles.player}>Aarush <strong>SRIVASTAVA</strong> <span className={styles.state}>IL</span></span>
+            <span className={styles.memberId}>ID: {US_CHESS_MEMBER_ID}</span>
+        </a>
+    );
 }
 
 function Rating({ rating, decimal }: { rating: ChessTournamentRating; decimal: boolean }) {
@@ -90,10 +100,7 @@ function TournamentDialog({ tournaments, dialogRef }: {
         >
             <div className={styles.dialogContent}>
                 <header className={styles.header}>
-                    <div>
-                        <p className={styles.player}>Aarush <strong>SRIVASTAVA</strong> <span className={styles.state}>IL</span></p>
-                        <p className={styles.memberId}>ID: 31082517</p>
-                    </div>
+                    <PlayerProfile />
                     <button className={styles.close} type="button" aria-label="Close tournament history" onClick={() => dialogRef.current?.close()}>×</button>
                 </header>
                 <div className={styles.toolbar}>
@@ -186,12 +193,19 @@ export default function ChessTournaments() {
 
     return (
         <div className={styles.preview}>
-            <ul className={styles.previewList} aria-label="Tournament names">
-                {result.tournaments.map((tournament) => (
-                    <li key={tournament.id}><a href={eventUrl(tournament.eventId)} target="_blank" rel="noopener noreferrer">{tournament.name}</a></li>
-                ))}
-            </ul>
+            <div className={styles.previewPanel}>
+                <div className={styles.previewHeader}>
+                    <PlayerProfile />
+                    <span className={styles.previewTitle}>Total {result.tournaments.length} tournaments</span>
+                </div>
+                <ul className={styles.previewList} aria-label="Tournament names">
+                    {result.tournaments.map((tournament) => (
+                        <li key={tournament.id}><a href={eventUrl(tournament.eventId)} target="_blank" rel="noopener noreferrer">{tournament.name}</a></li>
+                    ))}
+                </ul>
+            </div>
             <button type="button" className={styles.expand} onClick={() => dialogRef.current?.showModal()}>View full tournament history</button>
+            <p className="mt-2 text-center text-xs leading-5 text-slate-700">Scroll to browse; click on a tournament for details.</p>
             <TournamentDialog tournaments={result.tournaments} dialogRef={dialogRef} />
         </div>
     );

@@ -12,6 +12,7 @@ type JourneyEntry = {
     icon: string;
     image?: boolean;
     blogHref?: string;
+    blogLabel?: string;
 };
 
 const journeyEntries: JourneyEntry[] = [
@@ -61,7 +62,8 @@ const journeyEntries: JourneyEntry[] = [
         description: "Consolidated projects, achievements, learning logs, and reflections into one structured STEM platform.",
         technologies: ["Projects", "Competitions", "Learning Journal"],
         icon: "launch",
-        image: true
+        blogHref: "/lab-journal/building-my-digital-identity-the-story-behind-my-portfolio",
+        blogLabel: "Read about the portfolio's history"
     },
     {
         year: "Present",
@@ -285,7 +287,7 @@ export default function Journey() {
                                                         href={entry.blogHref}
                                                         className="mt-5 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-amber-300 px-6 py-3 text-sm font-semibold text-slate-900 ui-transition hover:-translate-y-0.5 hover:bg-amber-200"
                                                     >
-                                                        See Relevant Blog Posts
+                                                        {entry.blogLabel ?? "See Relevant Blog Posts"}
                                                     </Link>
                                                 ) : entry.image ? (
                                                     <div className="mt-5 overflow-hidden rounded-[1.5rem] border border-white/10 bg-slate-950/70 p-4 shadow-inner shadow-black/20">

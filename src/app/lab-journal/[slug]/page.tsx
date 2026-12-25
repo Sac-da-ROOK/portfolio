@@ -47,17 +47,6 @@ export default async function LabJournalArticlePage({ params }: ArticlePageProps
     return (
         <main className="min-h-screen bg-[radial-gradient(circle_at_top_left,_rgba(250,204,21,0.16),_transparent_30%),linear-gradient(180deg,#fffef7_0%,#fff9db_100%)]">
             <Navbar />
-            <div className="mx-auto max-w-6xl px-4 pb-8 pt-24 sm:px-6 lg:px-8">
-                <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-700">
-                    <div className="flex flex-wrap items-center gap-2">
-                        <a href="/" className="transition hover:text-slate-900">Home</a>
-                        <span aria-hidden="true">/</span>
-                        <a href="/lab-journal" className="transition hover:text-slate-900">Journal</a>
-                        <span aria-hidden="true">/</span>
-                        <span className="text-slate-900">{entry.title}</span>
-                    </div>
-                </nav>
-            </div>
             <AnimatedSection delay={20} className="px-0">
                 <JournalReader entries={entries} entryTitle={entry.slug} />
             </AnimatedSection>

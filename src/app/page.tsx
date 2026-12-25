@@ -40,7 +40,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl">
             <div className="max-w-3xl">
               <p className="section-kicker">Choose your path</p>
-              <h2 className="section-title">Three ways to explore my work.</h2>
+              <h2 className="section-title">Choose from 3 curated paths or explore on your own.</h2>
             </div>
 
             <div className="mt-8 grid gap-5 lg:grid-cols-3">

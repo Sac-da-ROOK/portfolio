@@ -1,10 +1,13 @@
 import Section from "@/components/Section";
 import CurrentChessRating from "@/components/CurrentChessRating";
+import ChessRatingGraphic from "@/components/ChessRatingGraphic";
+import { US_CHESS_PROFILE_URL } from "@/lib/chess";
 
 const chessEvidence = [
     {
         title: "US Chess Profile",
         description: "Tracked through official US Chess records, including current rating status and recent tournament activity.",
+        href: US_CHESS_PROFILE_URL,
     },
     {
         title: "Current Verified Rating",
@@ -71,7 +74,7 @@ export default function ChessSection() {
                                 <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-emerald-400 text-xs font-bold text-slate-950">
                                     {index + 1}
                                 </div>
-                                <span className="text-sm text-slate-200">{step}</span>
+                                <span className="text-sm text-slate-800">{step}</span>
                             </div>
                         ))}
                     </div>
@@ -81,12 +84,23 @@ export default function ChessSection() {
                 </article>
             </div>
 
-            <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="mt-4 grid gap-4 md:auto-rows-fr md:grid-cols-2 xl:grid-cols-4">
                 {chessEvidence.map((item) => (
                     <article key={item.title} className="interactive-card glass-card-soft rounded-2xl p-5 ui-transition hover:-translate-y-1 hover:border-cyan-400/30">
                         <p className="text-[11px] uppercase tracking-[0.25em] text-cyan-200">Chess</p>
                         <h3 className="mt-2 text-lg font-semibold text-white">{item.title}</h3>
                         <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
+                        {item.title === "Current Verified Rating" ? <ChessRatingGraphic /> : null}
+                        {item.href ? (
+                            <a
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-amber-300 px-5 py-2 text-sm font-semibold text-slate-900 ui-transition hover:-translate-y-0.5 hover:bg-amber-200"
+                            >
+                                See my profile
+                            </a>
+                        ) : null}
                     </article>
                 ))}
             </div>

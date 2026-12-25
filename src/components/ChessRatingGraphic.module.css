@@ -1,0 +1,115 @@
+@font-face {
+  font-family: "Orbitron";
+  src: url("/fonts/orbitron/Orbitron.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+.graphic {
+  position: relative;
+  min-height: 160px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 118, 110, 0.3);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(circle at center, rgba(153, 246, 228, 0.7), transparent 58%),
+    linear-gradient(145deg, #f0fdfa, #ecfdf5 55%, #fef3c7);
+}
+
+.halo {
+  position: absolute;
+  inset: 20% 12%;
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgba(13, 148, 136, 0.05), 0 0 0 24px rgba(13, 148, 136, 0.04);
+  pointer-events: none;
+}
+
+.rating {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #134e4a;
+  text-align: center;
+  pointer-events: none;
+}
+
+.label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.number {
+  margin-top: 0.35rem;
+  font-family: "Orbitron", monospace;
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 3px 12px rgba(13, 148, 136, 0.18);
+}
+
+.status {
+  max-width: 10rem;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.piece {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(15, 118, 110, 0.3);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  color: #134e4a;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.16);
+  cursor: grab;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+  user-select: none;
+}
+
+.piece:hover,
+.piece:focus-visible {
+  border-color: #0f766e;
+  background: #fff;
+}
+
+.dragging {
+  z-index: 2;
+  cursor: grabbing;
+}
+
+.floating {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1;
+  animation: float 3.5s ease-in-out infinite;
+}
+
+.dragging .floating {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating {
+    animation: none;
+  }
+}

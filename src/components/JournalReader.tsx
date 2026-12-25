@@ -7,6 +7,7 @@ import JournalArticleInteractions from "@/components/JournalArticleInteractions"
 import JournalComments from "@/components/JournalComments";
 import { formatJournalMeta, isNewJournalEntry, renderMarkdownToHtml, type JournalEntry } from "@/lib/journal";
 import { createEntryHref } from "@/lib/journal-reader";
+import { HOME_SCROLL_RESTORE_KEY } from "@/lib/home-scroll";
 
 type JournalReaderProps = {
     entries: JournalEntry[];
@@ -35,10 +36,20 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
     return (
         <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-28">
             <div className="sticky top-4 z-20 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-full border border-slate-900/15 bg-white/85 px-4 py-3 shadow-[6px_6px_0_rgba(15,23,42,0.08)] backdrop-blur">
-                <Link href="/lab-journal" className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-amber-100 px-4 py-2 text-sm font-semibold text-slate-900 hover:-translate-y-0.5">
-                    <span aria-hidden="true">←</span>
-                    Return to Lab Journal
-                </Link>
+                <div className="flex flex-wrap items-center gap-2">
+                    <Link href="/lab-journal" className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-amber-100 px-4 py-2 text-sm font-semibold text-slate-900 hover:-translate-y-0.5">
+                        <span aria-hidden="true">←</span>
+                        Return to Lab Journal
+                    </Link>
+                    <Link
+                        href="/"
+                        scroll={false}
+                        onNavigate={() => window.sessionStorage.setItem(HOME_SCROLL_RESTORE_KEY, "true")}
+                        className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-amber-100 px-4 py-2 text-sm font-semibold text-slate-900 hover:-translate-y-0.5"
+                    >
+                        Return to home
+                    </Link>
+                </div>
 
                 <div className="flex items-center gap-2">
                     <Link

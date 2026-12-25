@@ -8,6 +8,7 @@ import ChessSection from "@/components/ChessSection";
 import CompetitionsAchievements from "@/components/CompetitionsAchievements";
 import LearningSection from "@/components/LearningSection";
 import Hero from "@/components/Hero";
+import HomeScrollTracker from "@/components/HomeScrollTracker";
 import Navbar from "@/components/Navbar";
 import ProjectCard from "@/components/ProjectCard";
 import RoboticsSection from "@/components/RoboticsSection";
@@ -33,6 +34,7 @@ const Skills = dynamic(() => import("@/components/Skills"), {
 export default function Home() {
   return (
     <main id="main-content">
+      <HomeScrollTracker />
       <Navbar />
       <div>
         <Hero />

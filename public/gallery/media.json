@@ -175,6 +175,12 @@
         "article": null
     },
     {
+        "src": "/gallery/photo-competition-portrait.png",
+        "type": "photo",
+        "caption": "Me getting my picture taken at a competition",
+        "article": null
+    },
+    {
         "src": "/gallery/national-science-bee-first-place.pdf",
         "type": "pdf",
         "previewSrc": "/gallery/previews/national-science-bee-first-place.png",

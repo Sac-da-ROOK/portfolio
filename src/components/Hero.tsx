@@ -85,9 +85,9 @@ export default async function Hero() {
                         <p className="text-xs uppercase tracking-[0.22em] text-slate-600">Profile</p>
                         <div className="relative mt-3 h-56 overflow-hidden rounded-2xl border-2 border-slate-900/20 bg-amber-50 sm:h-64 lg:h-72">
                             <img
-                                src="/images/profile/aarush-headshot.png"
+                                src="/gallery/photo-competition-portrait.png"
                                 alt="Portrait of Aarush Srivastava"
-                                className="h-full w-full object-cover object-[50%_18%]"
+                                className="h-full w-full object-cover object-top"
                                 loading="eager"
                                 decoding="async"
                             />

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-02"
+time: "09:22"
 ---
 
 **🏆 How I Study When I Have Limited Time**

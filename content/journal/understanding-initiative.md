@@ -2,14 +2,14 @@
 title: "Understanding Initiative"
 description: "How threats and tempo allow one player to control the direction of a chess game."
 category: "Chess"
-date: "2026-12-24"
-time: "12:49"
 format: "Article"
 accent: "from-lime-100 to-emerald-100"
 published: true
 notes:
   - Initiative
   - Strategy
+date: "2026-02-15"
+time: "11:46"
 ---
 
 # Understanding Initiative

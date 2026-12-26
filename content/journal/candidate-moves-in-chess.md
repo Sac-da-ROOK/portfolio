@@ -2,14 +2,14 @@
 title: "Candidate Moves in Chess"
 description: "A practical process for identifying the few moves worth calculating in a position."
 category: "Chess"
-date: "2026-12-24"
-time: "12:29"
 format: "Article"
 accent: "from-teal-200 to-emerald-100"
 published: true
 notes:
   - Calculation
   - Analysis
+date: "2026-01-20"
+time: "19:53"
 ---
 
 # Candidate Moves in Chess

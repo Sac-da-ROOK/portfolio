@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-04"
+time: "20:36"
 ---
 
 **🏆 How I Prepare for Science Bee Questions**

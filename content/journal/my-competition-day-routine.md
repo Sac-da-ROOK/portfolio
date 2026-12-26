@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-29"
+time: "17:29"
 ---
 
 **🏆 My Competition-Day Routine**

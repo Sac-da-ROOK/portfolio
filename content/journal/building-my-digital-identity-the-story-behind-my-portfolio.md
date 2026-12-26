@@ -2,8 +2,6 @@
 title: "Building My Digital Identity: The Story Behind My Portfolio"
 description: "The vision, thought process, and journey behind creating my personal portfolio."
 category: "Coding & Computer Science"
-date: "2026-12-25"
-time: "15:01"
 format: "Article"
 accent: "from-amber-200 to-yellow-100"
 published: true
@@ -11,6 +9,8 @@ notes:
   - Portfolio
   - Web Design
   - Learning
+date: "2026-03-14"
+time: "11:26"
 ---
 
 ### The vision, thought process, and journey behind creating aarushsrivastava.me

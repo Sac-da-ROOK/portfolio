@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-11"
+time: "11:28"
 ---
 
 **🏆 How I Memorize Scientists and Discoveries**

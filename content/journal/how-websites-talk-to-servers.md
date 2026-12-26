@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-13"
+time: "14:22"
 ---
 **💻 How Websites Talk to Servers**
 

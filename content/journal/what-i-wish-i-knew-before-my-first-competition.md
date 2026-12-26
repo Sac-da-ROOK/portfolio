@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-19"
+time: "08:18"
 ---
 
 **🏆 What I Wish I Knew Before My First Competition**

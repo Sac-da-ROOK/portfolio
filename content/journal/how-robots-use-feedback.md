@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-04"
+time: "13:49"
 ---
 **🤖 How Robots Use Feedback**
 

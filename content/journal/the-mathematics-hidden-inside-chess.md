@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-14"
+time: "16:33"
 ---
 
 **♟️ The Mathematics Hidden Inside Chess**

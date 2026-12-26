@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-17"
+time: "11:55"
 ---
 **🤖 Why Robots Sometimes Overcorrect**
 

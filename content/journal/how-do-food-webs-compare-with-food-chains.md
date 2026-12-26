@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-23"
+time: "13:40"
 ---
 
 A food chain shows one route through which energy moves: grass is eaten by a grasshopper, which is eaten by a frog, which may be eaten by a snake. The arrow points from the organism being eaten toward the consumer, because it represents a transfer of energy and matter.

@@ -2,14 +2,14 @@
 title: "How to Play with Less Time"
 description: "Practical rules for making reliable decisions when the chess clock becomes short."
 category: "Chess"
-date: "2026-12-24"
-time: "12:44"
 format: "Article"
 accent: "from-red-100 to-orange-100"
 published: true
 notes:
   - Time Pressure
   - Tournament Play
+date: "2026-02-08"
+time: "13:54"
 ---
 
 # How to Play with Less Time

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-16"
+time: "14:15"
 ---
 
 Astronomers measure expansion by comparing distances to galaxies with the wavelengths of their light. Many spectral lines appear shifted toward longer, redder wavelengths. For sufficiently distant galaxies, the overall pattern is that larger distances generally correspond to larger redshifts, consistent with expanding cosmic space.

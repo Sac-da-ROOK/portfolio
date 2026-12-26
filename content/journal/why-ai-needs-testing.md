@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-16"
+time: "18:38"
 ---
 **🧠 Why AI Needs Testing**
 

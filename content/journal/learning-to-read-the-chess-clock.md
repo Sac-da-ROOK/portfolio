@@ -2,14 +2,14 @@
 title: "Learning to Read the Chess Clock"
 description: "Using time, increments, and scorekeeping to make better decisions during rated games."
 category: "Chess"
-date: "2026-12-24"
-time: "12:19"
 format: "Article"
 accent: "from-amber-200 to-yellow-100"
 published: true
 notes:
   - Time Management
   - Tournament Play
+date: "2026-01-06"
+time: "16:07"
 ---
 
 # Learning to Read the Chess Clock

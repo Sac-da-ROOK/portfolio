@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-23"
+time: "13:18"
 ---
 **🧠 What I Think Students Should Learn About AI**
 

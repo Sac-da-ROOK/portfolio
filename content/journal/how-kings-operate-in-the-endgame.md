@@ -2,14 +2,14 @@
 title: "How Kings Operate in the Endgame"
 description: "Using opposition, activity, and king support to convert pawn advantages."
 category: "Chess"
-date: "2026-12-24"
-time: "12:40"
 format: "Article"
 accent: "from-emerald-100 to-lime-100"
 published: true
 notes:
   - King
   - Endgame
+date: "2026-02-03"
+time: "16:30"
 ---
 
 # How Kings Operate in the Endgame

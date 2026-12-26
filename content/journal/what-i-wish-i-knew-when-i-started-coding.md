@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-04"
+time: "20:05"
 ---
 
 **📚 What I Wish I Knew When I Started Coding**

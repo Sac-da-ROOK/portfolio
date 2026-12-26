@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-18"
+time: "15:59"
 ---
 **🤖 How I Prepare for Robotics Competitions**
 

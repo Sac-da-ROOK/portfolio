@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-02"
+time: "14:34"
 ---
 **🧠 How Chatbots Work**
 

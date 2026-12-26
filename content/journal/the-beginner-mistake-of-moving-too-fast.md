@@ -2,14 +2,14 @@
 title: "The Beginner Mistake of Moving Too Fast"
 description: "Why a short pause before moving can prevent tactical losses in tournament games."
 category: "Chess"
-date: "2026-12-24"
-time: "12:55"
 format: "Article"
 accent: "from-yellow-100 to-lime-100"
 published: true
 notes:
   - Mistakes
   - Tournament Play
+date: "2026-02-25"
+time: "10:50"
 ---
 
 # The Beginner Mistake of Moving Too Fast

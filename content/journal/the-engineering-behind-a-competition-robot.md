@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-02"
+time: "19:28"
 ---
 **🤖 The Engineering Behind a Competition Robot**
 

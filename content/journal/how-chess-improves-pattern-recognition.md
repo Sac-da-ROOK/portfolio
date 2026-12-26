@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-25"
+time: "10:05"
 ---
 
 **♟️ How Chess Improves Pattern Recognition**

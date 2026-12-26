@@ -2,14 +2,14 @@
 title: "Reaching a Winning Endgame"
 description: "How to simplify a favorable middle game without removing the reason you are winning."
 category: "Chess"
-date: "2026-12-24"
-time: "12:56"
 format: "Article"
 accent: "from-green-100 to-emerald-100"
 published: true
 notes:
   - Endgame
   - Conversion
+date: "2026-02-26"
+time: "19:25"
 ---
 
 # Reaching a Winning Endgame

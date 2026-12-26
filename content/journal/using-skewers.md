@@ -2,14 +2,14 @@
 title: "Using Skewers"
 description: "How to attack a valuable piece first and win material behind it."
 category: "Chess"
-date: "2026-12-24"
-time: "12:25"
 format: "Article"
 accent: "from-orange-200 to-rose-100"
 published: true
 notes:
   - Tactics
   - Skewer
+date: "2026-01-15"
+time: "15:00"
 ---
 
 # Using Skewers

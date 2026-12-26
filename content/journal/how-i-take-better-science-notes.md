@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-18"
+time: "13:13"
 ---
 
 Science notes become more useful when they separate what was observed from what might explain it. A clear entry records a question, date, materials, procedure, measurements with units, and conditions. An interpretation belongs in a separate section so a later reader can distinguish evidence from a hypothesis.

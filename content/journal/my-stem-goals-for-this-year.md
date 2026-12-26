@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-06"
+time: "14:23"
 ---
 
 **📚 My STEM Goals for This Year**

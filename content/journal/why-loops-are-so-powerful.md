@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-22"
+time: "19:43"
 ---
 
 # Why Loops Are So Powerful

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-26"
+time: "08:41"
 ---
 
 Correlation is an association between variables: as one changes, the other tends to change in a predictable direction. Causation is stronger: changing one factor actually changes the other. The direction of a correlation can be positive or negative, and its strength does not by itself identify a mechanism.

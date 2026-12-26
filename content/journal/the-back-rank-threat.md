@@ -2,14 +2,14 @@
 title: "The Back-Rank Threat"
 description: "How to attack, defend, and recognize mating patterns near the back rank."
 category: "Chess"
-date: "2026-12-24"
-time: "12:26"
 format: "Article"
 accent: "from-slate-300 to-zinc-100"
 published: true
 notes:
   - Mating Patterns
   - Defense
+date: "2026-01-16"
+time: "17:25"
 ---
 
 # The Back-Rank Threat

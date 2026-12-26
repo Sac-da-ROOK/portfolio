@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-08"
+time: "16:41"
 ---
 
 Biodiversity includes variation within species, among species, and among ecosystems. These levels matter because populations and communities depend on many interacting organisms and on genetic differences that influence how individuals respond to changing conditions.

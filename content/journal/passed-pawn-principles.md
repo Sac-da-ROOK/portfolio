@@ -2,14 +2,14 @@
 title: "Passed Pawn Principles"
 description: "Why passed pawns create threats and how to push them at the correct moment."
 category: "Chess"
-date: "2026-12-24"
-time: "12:22"
 format: "Article"
 accent: "from-violet-200 to-fuchsia-100"
 published: true
 notes:
   - Endgame
   - Passed Pawns
+date: "2026-01-11"
+time: "13:46"
 ---
 
 # Passed Pawn Principles

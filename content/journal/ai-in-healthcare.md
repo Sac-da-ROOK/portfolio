@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-13"
+time: "12:22"
 ---
 **🧠 AI in Healthcare**
 

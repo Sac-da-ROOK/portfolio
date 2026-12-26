@@ -2,14 +2,14 @@
 title: "Setting the Next Chess Rating Goal"
 description: "How to turn a rating target into a measured practice schedule and review process."
 category: "Chess"
-date: "2026-12-24"
-time: "13:04"
 format: "Article"
 accent: "from-amber-100 to-cyan-100"
 published: true
 notes:
   - Rating
   - Goals
+date: "2026-03-12"
+time: "10:27"
 ---
 
 # Setting the Next Chess Rating Goal

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-24"
+time: "08:58"
 ---
 **💻 How Git Actually Works**
 

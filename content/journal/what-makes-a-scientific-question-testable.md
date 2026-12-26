@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-14"
+time: "09:05"
 ---
 
 A scientific question is testable when observations could distinguish among possible answers. It identifies something that can be observed or measured and specifies conditions under which a prediction might fail. A testable question does not have to be simple, inexpensive, or answerable immediately.

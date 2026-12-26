@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-15"
+time: "11:39"
 ---
 
 **?? Why Asking "Why?" Is So Powerful**

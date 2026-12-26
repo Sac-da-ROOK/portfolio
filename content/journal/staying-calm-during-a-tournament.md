@@ -2,14 +2,14 @@
 title: "Staying Calm During a Tournament"
 description: "Simple routines that help me recover between chess rounds and remain focused."
 category: "Chess"
-date: "2026-12-24"
-time: "12:45"
 format: "Article"
 accent: "from-sky-100 to-cyan-100"
 published: true
 notes:
   - Tournament Play
   - Mental Game
+date: "2026-02-09"
+time: "13:50"
 ---
 
 # Staying Calm During a Tournament

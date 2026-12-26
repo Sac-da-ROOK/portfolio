@@ -2,14 +2,14 @@
 title: "Preparing for Opponents in Rated Events"
 description: "A practical approach to using an opponent's games without relying on a single opening surprise."
 category: "Chess"
-date: "2026-12-24"
-time: "13:00"
 format: "Article"
 accent: "from-red-100 to-yellow-100"
 published: true
 notes:
   - Preparation
   - Tournament Play
+date: "2026-03-05"
+time: "09:35"
 ---
 
 # Preparing for Opponents in Rated Events

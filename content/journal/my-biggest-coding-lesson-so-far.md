@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-11"
+time: "17:30"
 ---
 **💻 My Biggest Coding Lesson So Far**
 

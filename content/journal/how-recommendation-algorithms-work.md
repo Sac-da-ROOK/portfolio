@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-29"
+time: "19:02"
 ---
 **🧠 How Recommendation Algorithms Work**
 

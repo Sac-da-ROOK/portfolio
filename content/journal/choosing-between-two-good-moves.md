@@ -2,14 +2,14 @@
 title: "Choosing Between Two Good Chess Moves"
 description: "How to compare candidate moves through plans, threats, and practical consequences."
 category: "Chess"
-date: "2026-12-24"
-time: "12:59"
 format: "Article"
 accent: "from-purple-100 to-pink-100"
 published: true
 notes:
   - Decision Making
   - Calculation
+date: "2026-03-03"
+time: "09:55"
 ---
 
 # Choosing Between Two Good Chess Moves

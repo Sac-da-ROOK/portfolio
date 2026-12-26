@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-30"
+time: "16:04"
 ---
 **🤖 Torque vs. Speed in Robotics**
 

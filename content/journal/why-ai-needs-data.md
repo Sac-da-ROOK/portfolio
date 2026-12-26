@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-17"
+time: "09:55"
 ---
 **🧠 Why AI Needs Data**
 

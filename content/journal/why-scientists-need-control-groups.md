@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-30"
+time: "17:03"
 ---
 
 A control group provides a comparison for a treatment group. Its purpose is to help separate the effect of the factor being studied from changes that would have occurred anyway or from other differences between groups.

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-05"
+time: "12:51"
 ---
 
 Magnetic fields arise from moving electric charge and from quantum properties of particles, including electron spin. In some materials, many atomic magnetic moments can align. This collective alignment allows an ordinary bar magnet to produce a field strong enough to deflect a compass.

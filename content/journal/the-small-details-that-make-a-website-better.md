@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-30"
+time: "22:35"
 ---
 **💻 The Small Details That Make a Website Better**
 

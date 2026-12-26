@@ -2,14 +2,14 @@
 title: "Analyzing My Own Chess Games"
 description: "A repeatable way to review a chess game and turn each mistake into a lesson."
 category: "Chess"
-date: "2026-12-24"
-time: "12:46"
 format: "Article"
 accent: "from-indigo-100 to-violet-100"
 published: true
 notes:
   - Analysis
   - Improvement
+date: "2026-02-10"
+time: "22:33"
 ---
 
 # Analyzing My Own Chess Games

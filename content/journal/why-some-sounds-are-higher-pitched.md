@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-29"
+time: "20:38"
 ---
 
 Frequency is the number of vibration cycles per second, measured in hertz. Pitch is the auditory perception associated mainly with frequency: under comparable listening conditions, a higher-frequency pure tone generally sounds higher than a lower-frequency tone.

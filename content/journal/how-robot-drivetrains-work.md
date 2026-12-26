@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-09"
+time: "11:50"
 ---
 **🤖 How Robot Drivetrains Work**
 

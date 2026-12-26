@@ -2,14 +2,14 @@
 title: "Calculating Forcing Lines"
 description: "How checks, captures, and threats make chess calculation deeper and more reliable."
 category: "Chess"
-date: "2026-12-24"
-time: "12:30"
 format: "Article"
 accent: "from-fuchsia-200 to-pink-100"
 published: true
 notes:
   - Calculation
   - Tactics
+date: "2026-01-21"
+time: "15:22"
 ---
 
 # Calculating Forcing Lines

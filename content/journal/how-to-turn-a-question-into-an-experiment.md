@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-30"
+time: "10:07"
 ---
 
 A testable experiment starts with a question that identifies a change and a measurable response. “Does light affect plants?” becomes more precise as “How does daily light duration affect the height of bean seedlings over three weeks?” The plant species, duration, and outcome now have clear definitions.

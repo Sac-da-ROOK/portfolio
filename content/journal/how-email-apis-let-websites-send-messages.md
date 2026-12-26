@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-25"
+time: "19:47"
 ---
 **💻 How Email APIs Let Websites Send Messages**
 

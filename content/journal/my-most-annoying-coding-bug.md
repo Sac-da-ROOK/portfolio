@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-08"
+time: "21:28"
 ---
 **💻 My Most Annoying Coding Bug**
 

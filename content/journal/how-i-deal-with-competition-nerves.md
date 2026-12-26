@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-13"
+time: "08:06"
 ---
 
 **🏆 How I Deal With Competition Nerves**

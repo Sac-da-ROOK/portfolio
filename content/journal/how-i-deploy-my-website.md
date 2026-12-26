@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-18"
+time: "18:36"
 ---
 **💻 How I Deploy My Website**
 

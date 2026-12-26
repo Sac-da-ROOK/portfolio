@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-29"
+time: "11:26"
 ---
 
 # The First Python Program I Ever Made

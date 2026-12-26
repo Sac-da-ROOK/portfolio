@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-01"
+time: "19:41"
 ---
 **🤖 The Most Important Robot Design Decision**
 

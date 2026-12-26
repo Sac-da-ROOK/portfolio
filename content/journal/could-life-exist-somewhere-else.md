@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-25"
+time: "19:09"
 ---
 
 Life beyond Earth is scientifically possible, but no extraterrestrial life has been confirmed. Searches often start with conditions familiar from terrestrial biology: liquid water, chemical building blocks, a usable energy source, and enough time for complex chemistry. These criteria guide observations without proving that every possible organism must resemble life on Earth.

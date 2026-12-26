@@ -2,14 +2,14 @@
 title: "How to Spot a Weak Square"
 description: "Identifying squares that cannot be defended by pawns and finding pieces that can occupy them."
 category: "Chess"
-date: "2026-12-24"
-time: "12:38"
 format: "Article"
 accent: "from-purple-200 to-violet-100"
 published: true
 notes:
   - Weak Squares
   - Strategy
+date: "2026-02-01"
+time: "20:16"
 ---
 
 # How to Spot a Weak Square

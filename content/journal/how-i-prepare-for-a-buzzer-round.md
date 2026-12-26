@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-08"
+time: "15:19"
 ---
 
 **🏆 How I Prepare for a Buzzer Round**

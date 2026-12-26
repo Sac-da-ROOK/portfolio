@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-19"
+time: "16:29"
 ---
 
 A science journal is a record of questions, procedures, observations, and interpretations. Its value lies in preserving the path from evidence to conclusion, including changes of mind. The following practices can support a journal without assuming any particular personal experiment occurred.

@@ -2,14 +2,14 @@
 title: "Opposite-Color Bishop Endgames"
 description: "Why opposite-color bishop positions are often drawish and what can still decide them."
 category: "Chess"
-date: "2026-12-24"
-time: "12:37"
 format: "Article"
 accent: "from-stone-100 to-amber-100"
 published: true
 notes:
   - Bishops
   - Endgames
+date: "2026-01-31"
+time: "16:26"
 ---
 
 # Opposite-Color Bishop Endgames

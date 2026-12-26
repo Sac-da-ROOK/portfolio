@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-16"
+time: "17:10"
 ---
 
 **♟️ My Chess Tournament Routine**

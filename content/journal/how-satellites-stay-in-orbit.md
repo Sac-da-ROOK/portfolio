@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-17"
+time: "13:16"
 ---
 
 Gravity continually pulls a satellite toward Earth. An orbit occurs when its sideways motion carries it forward while it falls, so that its path curves around Earth rather than immediately intersecting the ground. Astronauts feel weightless because they and their spacecraft are falling together, not because gravity has vanished.

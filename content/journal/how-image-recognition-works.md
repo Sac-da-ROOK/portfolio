@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-30"
+time: "18:20"
 ---
 **🧠 How Image Recognition Works**
 

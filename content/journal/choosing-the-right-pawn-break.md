@@ -2,14 +2,14 @@
 title: "Choosing the Right Pawn Break"
 description: "A guide to timing and evaluating pawn breaks in a closed or semi-open position."
 category: "Chess"
-date: "2026-12-24"
-time: "12:51"
 format: "Article"
 accent: "from-amber-100 to-orange-100"
 published: true
 notes:
   - Pawns
   - Middle Game
+date: "2026-02-20"
+time: "10:09"
 ---
 
 # Choosing the Right Pawn Break

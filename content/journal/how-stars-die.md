@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-04"
+time: "15:18"
 ---
 
 Stars spend much of their lives balancing inward gravity with pressure supplied by hot gas and energy from fusion. As fuel and core conditions change, that balance changes. A star's initial mass, composition, and interactions with companions influence the route to its final remnant.

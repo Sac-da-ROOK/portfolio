@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-25"
+time: "11:14"
 ---
 **🤖 What Makes a Robot Autonomous?**
 

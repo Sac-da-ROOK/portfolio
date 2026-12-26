@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-18"
+time: "13:39"
 ---
 
 **♟️ How I Prepare for a Chess Tournament**

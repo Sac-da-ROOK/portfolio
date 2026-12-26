@@ -2,14 +2,14 @@
 title: "The Move After a Chess Mistake"
 description: "How to recover after hanging a piece or reaching a worse position."
 category: "Chess"
-date: "2026-12-24"
-time: "13:01"
 format: "Article"
 accent: "from-orange-100 to-red-100"
 published: true
 notes:
   - Mistakes
   - Resilience
+date: "2026-03-07"
+time: "17:07"
 ---
 
 # The Move After a Chess Mistake

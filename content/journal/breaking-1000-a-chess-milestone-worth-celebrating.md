@@ -2,8 +2,6 @@
 title: "Breaking 1000: A Chess Milestone Worth Celebrating ♟️"
 description: "A reflection on reaching 1019 USCF, the preparation behind it, and the lessons that will guide the journey toward 1200."
 category: "Chess"
-date: "2026-12-24"
-time: "12:06"
 format: "Article"
 accent: "from-cyan-200 to-amber-100"
 published: true
@@ -12,6 +10,8 @@ notes:
   - Competitions
   - Goal Setting
   - Reflection
+date: "2026-01-04"
+time: "13:02"
 ---
 
 # Breaking 1000: A Chess Milestone Worth Celebrating ♟️

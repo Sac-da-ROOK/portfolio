@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-21"
+time: "13:30"
 ---
 **🤖 How Autonomous Robots Make Decisions**
 

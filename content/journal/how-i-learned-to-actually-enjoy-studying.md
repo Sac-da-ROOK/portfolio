@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-12"
+time: "09:42"
 ---
 
 **📚 How I Learned to Actually Enjoy Studying**

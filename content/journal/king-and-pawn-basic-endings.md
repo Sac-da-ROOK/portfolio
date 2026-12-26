@@ -2,14 +2,14 @@
 title: "King and Pawn Basic Endings"
 description: "The key squares, opposition, and pawn rules that decide simple endgames."
 category: "Chess"
-date: "2026-12-24"
-time: "12:41"
 format: "Article"
 accent: "from-yellow-100 to-amber-100"
 published: true
 notes:
   - Endgame
   - Pawns
+date: "2026-02-04"
+time: "22:01"
 ---
 
 # King and Pawn Basic Endings

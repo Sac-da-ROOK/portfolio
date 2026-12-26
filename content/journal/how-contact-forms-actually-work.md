@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-26"
+time: "17:14"
 ---
 **💻 How Contact Forms Actually Work**
 

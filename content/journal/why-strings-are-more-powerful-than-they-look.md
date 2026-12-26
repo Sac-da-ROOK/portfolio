@@ -17,6 +17,8 @@ notes:
 
  - Learning
 
+date: "2026-11-19"
+time: "12:49"
 ---
 
 # Why Strings Are More Powerful Than They Look

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-20"
+time: "20:07"
 ---
 
 **♟️ How I Analyze My Own Chess Games**

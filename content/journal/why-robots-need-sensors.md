@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-18"
+time: "16:09"
 ---
 **🤖 Why Robots Need Sensors**
 

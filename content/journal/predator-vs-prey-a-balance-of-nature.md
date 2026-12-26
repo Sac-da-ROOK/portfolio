@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-24"
+time: "10:12"
 ---
 
 A predator obtains energy by eating prey, but the two are roles rather than fixed categories: one animal can be prey for a larger predator. Predation influences survival and reproduction, while food, disease, weather, competition, and habitat also affect population sizes.

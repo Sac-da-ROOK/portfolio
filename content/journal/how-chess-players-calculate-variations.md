@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-24"
+time: "13:18"
 ---
 
 **♟️ How Chess Players Calculate Variations**

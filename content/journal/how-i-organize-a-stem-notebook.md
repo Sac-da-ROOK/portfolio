@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-11"
+time: "17:19"
 ---
 
 **📚 How I Organize a STEM Notebook**

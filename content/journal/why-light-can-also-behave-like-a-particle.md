@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-06"
+time: "09:10"
 ---
 
 Light can exchange energy with matter in discrete packets called photons. Each photon's energy is E = hf, where f is the light's frequency and h is Planck's constant. Increasing frequency increases the energy per photon; increasing intensity can increase the number of photons arriving per second.

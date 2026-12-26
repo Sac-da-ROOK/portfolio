@@ -2,14 +2,14 @@
 title: "Rook Endgame Activity"
 description: "Using active rook placement and passed-pawn threats in rook endgames."
 category: "Chess"
-date: "2026-12-24"
-time: "12:34"
 format: "Article"
 accent: "from-gray-200 to-slate-100"
 published: true
 notes:
   - Rook Endgames
   - Endgame
+date: "2026-01-28"
+time: "20:12"
 ---
 
 # Rook Endgame Activity

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-26"
+time: "10:16"
 ---
 
 An unsuccessful trial can teach the difference between a hypothesis being wrong and a procedure failing to test it. If an instrument was miscalibrated or a control was missing, the data may not answer the original question. Preserving the record makes it possible to diagnose the problem instead of guessing afterward.

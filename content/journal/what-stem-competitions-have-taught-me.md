@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-16"
+time: "15:39"
 ---
 
 **🏆 What STEM Competitions Have Taught Me**

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-17"
+time: "16:26"
 ---
 **💻 How len() Works**
 

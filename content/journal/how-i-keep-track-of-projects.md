@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-13"
+time: "16:29"
 ---
 
 **📚 How I Keep Track of Projects**

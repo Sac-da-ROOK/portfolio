@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-12"
+time: "21:47"
 ---
 
 A trophic level describes a position in a feeding relationship. Producers capture energy, often from sunlight; herbivores consume producers; predators consume other animals. Each transfer leaves less energy available to support organisms at the next level.

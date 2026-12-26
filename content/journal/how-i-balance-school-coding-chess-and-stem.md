@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-14"
+time: "15:59"
 ---
 
 **📚 How I Balance School, Coding, Chess, and STEM**

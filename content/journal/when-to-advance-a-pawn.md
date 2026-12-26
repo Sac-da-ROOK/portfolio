@@ -2,14 +2,14 @@
 title: "When to Advance a Pawn"
 description: "The costs and benefits of each pawn move in the opening and middle game."
 category: "Chess"
-date: "2026-12-24"
-time: "12:43"
 format: "Article"
 accent: "from-orange-100 to-amber-100"
 published: true
 notes:
   - Pawns
   - Strategy
+date: "2026-02-07"
+time: "11:43"
 ---
 
 # When to Advance a Pawn

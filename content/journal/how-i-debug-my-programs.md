@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-20"
+time: "21:03"
 ---
 **💻 How I Debug My Programs**
 

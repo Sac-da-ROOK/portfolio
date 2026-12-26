@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-08"
+time: "18:14"
 ---
 
 When a speaker cone moves forward, it compresses nearby air; as it moves back, the air becomes less compressed. These pressure changes spread through interactions between molecules. In air the wave is longitudinal: local particle motion is mainly parallel to the direction the disturbance travels.

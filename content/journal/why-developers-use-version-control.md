@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-19"
+time: "21:23"
 ---
 **💻 Why Developers Use Version Control**
 

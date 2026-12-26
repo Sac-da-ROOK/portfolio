@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-05"
+time: "17:54"
 ---
 
 **📚 My STEM Journey So Far: What I?ve Built, Learned, and Failed At**

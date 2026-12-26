@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-19"
+time: "14:14"
 ---
 **🤖 How Engineers Prototype**
 

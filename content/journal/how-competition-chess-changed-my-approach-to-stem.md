@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-22"
+time: "18:07"
 ---
 
 **♟️ How Competition Chess Changed My Approach to STEM**

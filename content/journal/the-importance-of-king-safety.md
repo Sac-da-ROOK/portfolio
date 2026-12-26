@@ -2,14 +2,14 @@
 title: "The Importance of King Safety"
 description: "Common king safety mistakes and the checks that should be made before every move."
 category: "Chess"
-date: "2026-12-24"
-time: "12:52"
 format: "Article"
 accent: "from-violet-100 to-purple-100"
 published: true
 notes:
   - King Safety
   - Defense
+date: "2026-02-21"
+time: "14:23"
 ---
 
 # The Importance of King Safety

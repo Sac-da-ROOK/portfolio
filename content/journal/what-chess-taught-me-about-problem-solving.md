@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-07"
+time: "21:15"
 ---
 
 **♟️ What Chess Taught Me About Problem Solving**

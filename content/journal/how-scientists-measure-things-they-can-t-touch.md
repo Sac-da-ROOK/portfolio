@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-12"
+time: "19:37"
 ---
 
 Indirect measurement uses an observable signal and a tested relationship to estimate a quantity that cannot be reached directly. A thermometer itself works this way: it infers temperature from a physical response. Astronomers, geologists, and medical scientists extend the same logic to much more distant or inaccessible systems.

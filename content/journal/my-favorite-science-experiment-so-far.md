@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-25"
+time: "13:31"
 ---
 
 Plant growth offers an approachable way to explore how an experiment connects a question with evidence. A hypothetical investigation might ask whether the number of hours of light per day changes the growth of bean seedlings over three weeks. This example illustrates the design without claiming that a particular personal trial occurred.

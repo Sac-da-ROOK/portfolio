@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-07"
+time: "16:35"
 ---
 **🤖 How Robot Sensors Work**
 

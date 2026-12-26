@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-09"
+time: "19:12"
 ---
 **💻 My Favorite Python Trick**
 

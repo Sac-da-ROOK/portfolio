@@ -2,14 +2,14 @@
 title: "Learning from Chess Endgame Tablebases"
 description: "How to use tablebase knowledge to verify exact endgame ideas."
 category: "Chess"
-date: "2026-12-24"
-time: "12:50"
 format: "Article"
 accent: "from-blue-100 to-sky-100"
 published: true
 notes:
   - Endgames
   - Analysis
+date: "2026-02-16"
+time: "08:24"
 ---
 
 # Learning from Chess Endgame Tablebases

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-16"
+time: "19:08"
 ---
 **🧠 "?? Can AI Really "Think"?"**
 

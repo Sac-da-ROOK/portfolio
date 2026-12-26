@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-23"
+time: "13:55"
 ---
 
 A battery stores energy in chemical arrangements and delivers electrical energy through oxidation and reduction reactions. During discharge, oxidation at the anode releases electrons. Those electrons travel through an external circuit to the cathode, where reduction consumes them. Ions move inside the battery to help maintain charge balance.

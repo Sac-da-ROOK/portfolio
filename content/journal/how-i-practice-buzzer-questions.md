@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-09"
+time: "15:35"
 ---
 
 **🏆 How I Practice Buzzer Questions**

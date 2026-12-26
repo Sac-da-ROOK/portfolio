@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-16"
+time: "15:31"
 ---
 **💻 Why Input Validation Matters**
 

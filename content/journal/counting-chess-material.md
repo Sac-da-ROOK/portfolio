@@ -2,14 +2,14 @@
 title: "Counting Chess Material"
 description: "Using piece values and positional compensation to judge a trade."
 category: "Chess"
-date: "2026-12-24"
-time: "12:48"
 format: "Article"
 accent: "from-gray-100 to-zinc-100"
 published: true
 notes:
   - Material
   - Strategy
+date: "2026-02-13"
+time: "14:24"
 ---
 
 # Counting Chess Material

@@ -2,14 +2,14 @@
 title: "Playing on Open Files"
 description: "How rooks use open and semi-open files to invade the opponent's position."
 category: "Chess"
-date: "2026-12-24"
-time: "12:33"
 format: "Article"
 accent: "from-stone-200 to-slate-100"
 published: true
 notes:
   - Rooks
   - Position
+date: "2026-01-27"
+time: "10:33"
 ---
 
 # Playing on Open Files

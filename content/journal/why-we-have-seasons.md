@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-25"
+time: "16:46"
 ---
 
 Earth's rotation axis is tilted about 23.5 degrees relative to the perpendicular to its orbital plane. As Earth travels around the Sun, that axis keeps nearly the same orientation in space. Each hemisphere therefore alternates between being tilted toward and away from the Sun.

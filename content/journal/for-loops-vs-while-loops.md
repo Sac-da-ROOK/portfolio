@@ -17,6 +17,8 @@ notes:
 
  - Learning
 
+date: "2026-12-01"
+time: "19:51"
 ---
 
 # for Loops vs. while Loops

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-17"
+time: "16:08"
 ---
 
 **🏆 What Makes a Good Competition Question?**

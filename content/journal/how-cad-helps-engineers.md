@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-20"
+time: "21:59"
 ---
 **🤖 How CAD Helps Engineers**
 

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-26"
+time: "14:09"
 ---
 **🧠 The Difference Between an AI Demo and AI Research**
 

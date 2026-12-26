@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-26"
+time: "19:04"
 ---
 **💻 What Happens When You Type a Website URL?**
 

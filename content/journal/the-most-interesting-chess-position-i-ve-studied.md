@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-13"
+time: "20:56"
 ---
 
 **♟️ The Most Interesting Chess Position I?ve Studied**

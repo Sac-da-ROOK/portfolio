@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-21"
+time: "20:02"
 ---
 **💻 How I Built My First Website**
 

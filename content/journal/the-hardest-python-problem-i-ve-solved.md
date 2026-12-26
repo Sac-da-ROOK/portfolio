@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-31"
+time: "09:48"
 ---
 **💻 The Hardest Python Problem I?ve Solved**
 

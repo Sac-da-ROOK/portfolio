@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-18"
+time: "21:29"
 ---
 
 **🏆 What Losing a Competition Taught Me**

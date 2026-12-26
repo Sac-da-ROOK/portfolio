@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-19"
+time: "12:00"
 ---
 **🧠 Why AI Isn?t Magic**
 

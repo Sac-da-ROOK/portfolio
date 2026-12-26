@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-08"
+time: "10:01"
 ---
 
 **📚 How I Use Mistakes to Learn**

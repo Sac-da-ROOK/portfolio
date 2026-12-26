@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-17"
+time: "21:47"
 ---
 
 Dark energy is the name given to whatever accounts for the observed accelerated expansion of the universe in the standard cosmological picture. It is not a known substance directly collected in a detector, and its physical nature remains an open question.

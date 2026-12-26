@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-27"
+time: "14:54"
 ---
 
 Sound reaches the outer ear as pressure variations in air. The pinna helps collect sound, and the ear canal directs it toward the eardrum. The eardrum vibrates, moving three middle-ear bones—the malleus, incus, and stapes—which transmit the vibration to the fluid-filled inner ear.

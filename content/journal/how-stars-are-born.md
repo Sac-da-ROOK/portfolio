@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-06"
+time: "22:05"
 ---
 
 A star begins in a cold, dense region of an interstellar cloud containing gas and dust. Gravity pulls material inward when conditions allow it to overcome opposing pressure and other support. As the region contracts, gravitational energy heats the gas and a dense protostar forms.

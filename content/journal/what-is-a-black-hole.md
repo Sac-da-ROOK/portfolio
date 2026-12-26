@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-18"
+time: "21:44"
 ---
 
 A black hole is a region of spacetime bounded by an event horizon. Once an object or light crosses that boundary inward, it cannot send a signal back to distant observers. The horizon is not a solid surface; it marks a causal boundary described by general relativity.

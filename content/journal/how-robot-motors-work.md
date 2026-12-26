@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-08"
+time: "15:01"
 ---
 **🤖 How Robot Motors Work**
 

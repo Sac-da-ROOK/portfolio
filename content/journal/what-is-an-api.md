@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-23"
+time: "19:23"
 ---
 **💻 What Is an API?**
 

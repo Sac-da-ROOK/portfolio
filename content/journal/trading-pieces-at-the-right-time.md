@@ -2,14 +2,14 @@
 title: "Trading Pieces at the Right Time"
 description: "Knowing when an exchange improves your position and when it gives the opponent relief."
 category: "Chess"
-date: "2026-12-24"
-time: "12:39"
 format: "Article"
 accent: "from-zinc-200 to-slate-100"
 published: true
 notes:
   - Exchanges
   - Strategy
+date: "2026-02-02"
+time: "16:23"
 ---
 
 # Trading Pieces at the Right Time

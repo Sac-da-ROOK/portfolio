@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-14"
+time: "08:41"
 ---
 
 **🏆 How I Balance School and Competitions**

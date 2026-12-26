@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-25"
+time: "16:44"
 ---
 
 **🏆 The Difference Between Studying and Training**

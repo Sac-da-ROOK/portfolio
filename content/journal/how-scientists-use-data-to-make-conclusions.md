@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-09"
+time: "14:08"
 ---
 
 Data are recorded observations or measurements. A scientific conclusion explains what those measurements imply about a specific question while acknowledging uncertainty. It should distinguish an observed pattern from the stronger claim that one factor caused another.

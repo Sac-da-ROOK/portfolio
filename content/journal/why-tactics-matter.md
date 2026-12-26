@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-02"
+time: "18:15"
 ---
 
 **♟️ Why Tactics Matter**

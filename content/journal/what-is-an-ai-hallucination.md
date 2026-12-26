@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-21"
+time: "15:21"
 ---
 **🧠 What Is an AI Hallucination?**
 

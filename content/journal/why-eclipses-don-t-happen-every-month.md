@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-10"
+time: "08:16"
 ---
 
 The Moon orbits Earth in a plane tilted about five degrees relative to Earth's orbital plane around the Sun. As a result, the Sun, Earth, and Moon usually do not line up closely enough for a shadow to reach the relevant body at every new or full Moon.

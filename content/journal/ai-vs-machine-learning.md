@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-09"
+time: "14:52"
 ---
 **🧠 AI vs. Machine Learning**
 

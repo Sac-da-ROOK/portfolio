@@ -2,14 +2,14 @@
 title: "Writing Better Chess Tournament Notes"
 description: "A simple system for recording preparation, games, and improvements after every tournament."
 category: "Chess"
-date: "2026-12-24"
-time: "12:58"
 format: "Article"
 accent: "from-indigo-100 to-sky-100"
 published: true
 notes:
   - Tournament
   - Improvement
+date: "2026-02-28"
+time: "08:18"
 ---
 
 # Writing Better Chess Tournament Notes

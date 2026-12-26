@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-15"
+time: "21:29"
 ---
 
 A good experiment turns a focused question into a comparison capable of distinguishing a prediction from alternatives. It defines what is changed, what is measured, and which conditions are held constant. A suitable control supplies a baseline for interpreting the outcome.

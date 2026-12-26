@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-07"
+time: "18:26"
 ---
 **🧠 How AI Could Change Robotics**
 

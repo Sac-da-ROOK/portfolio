@@ -2,14 +2,14 @@
 title: "Discovered Attacks and Checks"
 description: "Uncovering a powerful line by moving the piece that was blocking it."
 category: "Chess"
-date: "2026-12-24"
-time: "12:27"
 format: "Article"
 accent: "from-yellow-200 to-amber-100"
 published: true
 notes:
   - Tactics
   - Discovered Check
+date: "2026-01-17"
+time: "11:30"
 ---
 
 # Discovered Attacks and Checks

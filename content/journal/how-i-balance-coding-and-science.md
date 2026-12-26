@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-15"
+time: "15:30"
 ---
 
 **🏆 How I Balance Coding and Science**

@@ -2,14 +2,14 @@
 title: "Understanding Tempo"
 description: "How attacking moves, threats, and development create or waste time in a chess position."
 category: "Chess"
-date: "2026-12-24"
-time: "12:28"
 format: "Article"
 accent: "from-blue-200 to-cyan-100"
 published: true
 notes:
   - Tempo
   - Opening
+date: "2026-01-19"
+time: "11:21"
 ---
 
 # Understanding Tempo

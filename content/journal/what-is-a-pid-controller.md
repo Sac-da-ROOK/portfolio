@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-28"
+time: "21:14"
 ---
 **🤖 What Is a PID Controller?**
 

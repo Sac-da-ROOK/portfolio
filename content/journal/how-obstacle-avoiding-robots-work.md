@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-16"
+time: "21:52"
 ---
 **🤖 How Obstacle-Avoiding Robots Work**
 

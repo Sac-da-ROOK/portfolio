@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-27"
+time: "17:05"
 ---
 
 Cosmic expansion describes the increasing average distance between widely separated regions that are not held together by gravity or other forces. Astronomers infer it from the relation between distant galaxies' redshifts and independently estimated distances. General relativity describes how the universe's scale factor evolves with its contents.

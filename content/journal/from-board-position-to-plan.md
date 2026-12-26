@@ -2,14 +2,14 @@
 title: "From Board Position to a Chess Plan"
 description: "A simple process for turning features of a position into a playable strategy."
 category: "Chess"
-date: "2026-12-24"
-time: "13:03"
 format: "Article"
 accent: "from-blue-100 to-indigo-100"
 published: true
 notes:
   - Strategy
   - Planning
+date: "2026-03-11"
+time: "09:22"
 ---
 
 # From Board Position to a Chess Plan

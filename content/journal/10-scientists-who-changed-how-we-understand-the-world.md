@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-18"
+time: "22:45"
 ---
 
 **🏆 10 Scientists Who Changed How We Understand the World**

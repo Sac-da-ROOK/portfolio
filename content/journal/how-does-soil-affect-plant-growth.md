@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-22"
+time: "08:31"
 ---
 
 Plant roots need more than a place to anchor. They absorb water containing dissolved mineral nutrients, exchange gases with air in soil pores, and interact with microbes. Soil that stays waterlogged can exclude oxygen and damage roots, while soil that drains too rapidly can leave plants short of water.

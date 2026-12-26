@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-03"
+time: "08:53"
 ---
 
 **🏆 How I Review After a Competition**

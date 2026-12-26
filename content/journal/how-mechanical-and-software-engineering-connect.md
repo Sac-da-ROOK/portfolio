@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-17"
+time: "18:11"
 ---
 **🤖 How Mechanical and Software Engineering Connect**
 

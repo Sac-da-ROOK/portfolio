@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-20"
+time: "19:30"
 ---
 **🤖 Why Robot Design Is Full of Tradeoffs**
 

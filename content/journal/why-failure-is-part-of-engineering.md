@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-23"
+time: "16:44"
 ---
 **🤖 Why Failure Is Part of Engineering**
 

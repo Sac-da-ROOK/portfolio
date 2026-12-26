@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-20"
+time: "21:54"
 ---
 **🧠 What Is Generative AI?**
 

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-17"
+time: "17:14"
 ---
 
 **♟️ Is Chess a STEM Skill?**

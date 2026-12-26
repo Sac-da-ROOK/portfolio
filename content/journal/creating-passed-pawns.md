@@ -2,14 +2,14 @@
 title: "Creating Passed Pawns"
 description: "Pawn breaks and exchanges that create a dangerous advanced pawn."
 category: "Chess"
-date: "2026-12-24"
-time: "12:42"
 format: "Article"
 accent: "from-teal-100 to-cyan-100"
 published: true
 notes:
   - Pawns
   - Endgame
+date: "2026-02-06"
+time: "11:23"
 ---
 
 # Creating Passed Pawns

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-07"
+time: "17:06"
 ---
 
 **🏆 How I Prepare for a Science Competition**

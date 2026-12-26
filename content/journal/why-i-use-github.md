@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-18"
+time: "16:51"
 ---
 **💻 Why I Use GitHub**
 

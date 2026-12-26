@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-21"
+time: "18:21"
 ---
 
 **🏆 What Happens Before Competition Day?**

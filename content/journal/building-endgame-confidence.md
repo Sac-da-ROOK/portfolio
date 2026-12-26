@@ -2,14 +2,14 @@
 title: "Building Endgame Confidence"
 description: "How repeated endgame study turns unfamiliar pawn and rook positions into familiar patterns."
 category: "Chess"
-date: "2026-12-24"
-time: "13:02"
 format: "Article"
 accent: "from-emerald-100 to-green-100"
 published: true
 notes:
   - Endgame
   - Practice
+date: "2026-03-09"
+time: "18:20"
 ---
 
 # Building Endgame Confidence

@@ -9,6 +9,8 @@ notes:
   - Mathematics
   - Competition Preparation
   - Learning
+date: "2026-11-05"
+time: "15:26"
 ---
 
 **🏆 How I Prepare for Math Competitions**

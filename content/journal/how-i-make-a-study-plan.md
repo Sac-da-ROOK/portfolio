@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-12"
+time: "08:46"
 ---
 
 **🏆 How I Make a Study Plan**

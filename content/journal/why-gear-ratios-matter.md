@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-21"
+time: "20:49"
 ---
 **🤖 Why Gear Ratios Matter**
 

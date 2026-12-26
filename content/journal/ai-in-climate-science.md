@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-15"
+time: "21:46"
 ---
 **🧠 AI in Climate Science**
 

@@ -2,14 +2,14 @@
 title: "The Power of the Fork"
 description: "How to recognize fork opportunities and create double attacks in practical positions."
 category: "Chess"
-date: "2026-12-24"
-time: "12:23"
 format: "Article"
 accent: "from-red-200 to-orange-100"
 published: true
 notes:
   - Tactics
   - Fork
+date: "2026-01-13"
+time: "08:16"
 ---
 
 # The Power of the Fork

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-26"
+time: "09:15"
 ---
 
 An unexpected result indicates a mismatch between a prediction and an observation. That mismatch might reveal a faulty assumption, an uncontrolled variable, a measurement problem, or a genuine effect the original model did not include. The result is a starting point for investigation, not automatically a discovery.

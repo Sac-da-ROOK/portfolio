@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-30"
+time: "21:25"
 ---
 
 **📚 Why Curiosity Is More Important Than Memorization**

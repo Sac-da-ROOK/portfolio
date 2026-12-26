@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-27"
+time: "12:47"
 ---
 **🤖 What Makes a Great Competition Robot?**
 

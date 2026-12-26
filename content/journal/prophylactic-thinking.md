@@ -2,14 +2,14 @@
 title: "Prophylactic Thinking"
 description: "Preventing the opponent's plan before it becomes an immediate threat."
 category: "Chess"
-date: "2026-12-24"
-time: "12:32"
 format: "Article"
 accent: "from-lime-200 to-green-100"
 published: true
 notes:
   - Strategy
   - Prophylaxis
+date: "2026-01-25"
+time: "16:56"
 ---
 
 # Prophylactic Thinking

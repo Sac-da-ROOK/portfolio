@@ -2,14 +2,14 @@
 title: "What Online Chess Can Teach"
 description: "Using online practice for pattern recognition while staying aware of its differences from over-the-board play."
 category: "Chess"
-date: "2026-12-24"
-time: "12:57"
 format: "Article"
 accent: "from-slate-100 to-blue-100"
 published: true
 notes:
   - Online Chess
   - Practice
+date: "2026-02-27"
+time: "22:29"
 ---
 
 # What Online Chess Can Teach

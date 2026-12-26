@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-03"
+time: "15:18"
 ---
 
 **♟️ Why Chess Is Basically Decision-Making**

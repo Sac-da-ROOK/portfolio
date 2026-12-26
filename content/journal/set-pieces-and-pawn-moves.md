@@ -2,14 +2,14 @@
 title: "Setting a Chess Position on the Board"
 description: "Using the board itself to improve position recognition and opening preparation."
 category: "Chess"
-date: "2026-12-24"
-time: "12:54"
 format: "Article"
 accent: "from-rose-100 to-fuchsia-100"
 published: true
 notes:
   - Board Vision
   - Practice
+date: "2026-02-24"
+time: "08:28"
 ---
 
 # Setting a Chess Position on the Board

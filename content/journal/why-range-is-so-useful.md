@@ -17,6 +17,8 @@ notes:
 
  - Learning
 
+date: "2026-11-21"
+time: "16:53"
 ---
 
 # Why range() Is So Useful

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-09"
+time: "20:00"
 ---
 
 **♟️ What Chess and Robotics Have in Common**

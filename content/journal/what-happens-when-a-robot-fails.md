@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-29"
+time: "08:33"
 ---
 **🤖 What Happens When a Robot Fails?**
 

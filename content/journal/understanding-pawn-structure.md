@@ -2,14 +2,14 @@
 title: "Understanding Pawn Structure"
 description: "Using pawn chains, weaknesses, and space to understand the plans in a chess position."
 category: "Chess"
-date: "2026-12-24"
-time: "12:20"
 format: "Article"
 accent: "from-emerald-200 to-teal-100"
 published: true
 notes:
   - Pawns
   - Strategy
+date: "2026-01-07"
+time: "21:09"
 ---
 
 # Understanding Pawn Structure

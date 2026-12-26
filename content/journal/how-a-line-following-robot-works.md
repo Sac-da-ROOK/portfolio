@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-22"
+time: "14:39"
 ---
 **🤖 How a Line-Following Robot Works**
 

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-28"
+time: "17:59"
 ---
 **🧠 How to Test an AI System**
 

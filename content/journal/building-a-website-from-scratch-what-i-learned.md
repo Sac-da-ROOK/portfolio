@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-28"
+time: "15:37"
 ---
 **💻 Building a Website From Scratch: What I Learned**
 

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-03"
+time: "13:17"
 ---
 **🧠 How AI Generates Text**
 

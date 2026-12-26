@@ -2,14 +2,14 @@
 title: "Knight Outposts"
 description: "Finding squares where a knight is protected and difficult for pawns to attack."
 category: "Chess"
-date: "2026-12-24"
-time: "12:36"
 format: "Article"
 accent: "from-rose-200 to-pink-100"
 published: true
 notes:
   - Knights
   - Piece Activity
+date: "2026-01-30"
+time: "16:38"
 ---
 
 # Knight Outposts

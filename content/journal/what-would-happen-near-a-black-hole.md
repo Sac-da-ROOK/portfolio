@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-13"
+time: "13:19"
 ---
 
 Near a black hole, gravity can produce strong tidal forces, curved light paths, and large differences between clocks at different gravitational positions. The details depend on the black hole's mass and spin, the traveler's path, and whether hot matter surrounds it.

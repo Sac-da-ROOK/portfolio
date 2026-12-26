@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-29"
+time: "12:58"
 ---
 **💻 Understanding % Without the Confusion**
 

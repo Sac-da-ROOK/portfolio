@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-24"
+time: "21:50"
 ---
 **?? How Robots Actually "See"**
 

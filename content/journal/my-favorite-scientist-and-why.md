@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-27"
+time: "20:45"
 ---
 
 **🏆 My Favorite Scientist and Why**

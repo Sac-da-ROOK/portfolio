@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-09"
+time: "11:44"
 ---
 
 **📚 How I Study for a Difficult Test**

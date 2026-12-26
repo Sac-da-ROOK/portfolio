@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-07"
+time: "08:50"
 ---
 
 **📚 My Best Study Techniques**

@@ -2,14 +2,14 @@
 title: "Building a Practical Opening Repertoire"
 description: "How to choose a small, reliable set of openings and understand the plans behind every move."
 category: "Chess"
-date: "2026-12-24"
-time: "12:18"
 format: "Article"
 accent: "from-cyan-200 to-sky-100"
 published: true
 notes:
   - Opening
   - Preparation
+date: "2026-01-05"
+time: "08:25"
 ---
 
 # Building a Practical Opening Repertoire

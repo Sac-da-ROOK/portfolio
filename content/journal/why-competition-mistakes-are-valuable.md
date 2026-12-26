@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-08"
+time: "19:12"
 ---
 
 **🏆 Why Competition Mistakes Are Valuable**

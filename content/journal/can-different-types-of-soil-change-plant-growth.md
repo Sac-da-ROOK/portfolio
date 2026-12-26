@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-27"
+time: "16:07"
 ---
 
 Soil texture describes the relative proportions of sand, silt, and clay. Large sand particles leave generous pores that drain quickly; tiny clay particles retain more water and can also bind nutrients. Loam combines particle sizes. Organic matter improves water retention and contributes nutrients as it decomposes, but its effects depend on the material and local conditions.

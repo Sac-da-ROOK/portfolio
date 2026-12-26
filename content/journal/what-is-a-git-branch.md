@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-24"
+time: "14:20"
 ---
 **💻 What Is a Git Branch?**
 

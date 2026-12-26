@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-27"
+time: "12:57"
 ---
 **💻 Frontend vs. Backend**
 

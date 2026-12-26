@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-11"
+time: "17:49"
 ---
 **🧠 AI in Science**
 

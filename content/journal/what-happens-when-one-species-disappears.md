@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-21"
+time: "14:58"
 ---
 
 When a species disappears from a local ecosystem, its feeding relationships, competition, and physical effects disappear with it. The consequences depend on its ecological role and whether other organisms can perform similar functions. Some effects are immediate; others emerge through several steps in a food web.

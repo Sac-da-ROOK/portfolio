@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-05"
+time: "10:25"
 ---
 
 **♟️ What Losing a Chess Game Teaches You**

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-03-27"
+time: "09:26"
 ---
 **🧠 How Voice Recognition Works**
 

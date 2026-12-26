@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-02"
+time: "13:11"
 ---
 
 **📚 What Makes a Good Study Session?**

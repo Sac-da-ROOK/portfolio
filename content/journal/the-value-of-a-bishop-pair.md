@@ -2,14 +2,14 @@
 title: "The Value of a Bishop Pair"
 description: "When two bishops become stronger and how to use them in open positions."
 category: "Chess"
-date: "2026-12-24"
-time: "12:35"
 format: "Article"
 accent: "from-amber-100 to-yellow-100"
 published: true
 notes:
   - Bishops
   - Pieces
+date: "2026-01-29"
+time: "16:51"
 ---
 
 # The Value of a Bishop Pair

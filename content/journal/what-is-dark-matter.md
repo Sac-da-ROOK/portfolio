@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-16"
+time: "12:24"
 ---
 
 Dark matter is a proposed form of matter inferred mainly through gravity. It does not emit, absorb, or reflect enough light to account for the observations as ordinary luminous matter. Its physical identity remains unknown, even though several independent astronomical observations point to additional gravitating mass.

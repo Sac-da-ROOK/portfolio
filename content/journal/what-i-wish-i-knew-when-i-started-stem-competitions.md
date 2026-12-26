@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-08-03"
+time: "12:36"
 ---
 
 **📚 What I Wish I Knew When I Started STEM Competitions**

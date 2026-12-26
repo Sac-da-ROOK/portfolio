@@ -2,14 +2,14 @@
 title: "Building a Study Plan for Rating Growth"
 description: "A balanced chess practice plan for tactics, games, endgames, openings, and review."
 category: "Chess"
-date: "2026-12-24"
-time: "12:53"
 format: "Article"
 accent: "from-cyan-100 to-teal-100"
 published: true
 notes:
   - Training
   - Rating
+date: "2026-02-22"
+time: "18:42"
 ---
 
 # Building a Study Plan for Rating Growth

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-01"
+time: "14:36"
 ---
 **🧠 How Does Machine Learning Learn?**
 

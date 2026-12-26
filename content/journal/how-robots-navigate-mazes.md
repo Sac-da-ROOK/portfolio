@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-06"
+time: "22:21"
 ---
 **🤖 How Robots Navigate Mazes**
 

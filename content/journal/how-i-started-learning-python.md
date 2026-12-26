@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-30"
+time: "19:22"
 ---
 
 # How I Started Learning Python

@@ -2,7 +2,6 @@
 title: "✨ Welcome to My Lab Journal"
 description: "An introduction to Aarush, my interests, projects, competitions, and the portfolio behind this Lab Journal."
 category: "Projects"
-date: "2026-09-02"
 format: "Welcome"
 accent: "from-amber-200 to-cyan-100"
 published: true
@@ -11,6 +10,8 @@ notes:
   - Portfolio
   - Projects
   - STEM
+date: "2026-01-01"
+time: "21:20"
 ---
 
 # Welcome to My Lab Journal

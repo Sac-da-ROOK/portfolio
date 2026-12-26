@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-29"
+time: "19:26"
 ---
 
 A disturbance changes an ecosystem's organisms or physical conditions. Fire, flood, logging, and volcanic eruptions differ greatly in severity. If soil and some roots or seeds remain, recovery can proceed through secondary succession. Where newly exposed rock lacks developed soil, primary succession begins more slowly as organisms colonize and soil accumulates.

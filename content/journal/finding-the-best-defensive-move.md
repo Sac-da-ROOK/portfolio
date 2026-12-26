@@ -2,14 +2,14 @@
 title: "Finding the Best Defensive Move"
 description: "A method for defending difficult positions without making a dangerous problem worse."
 category: "Chess"
-date: "2026-12-24"
-time: "12:31"
 format: "Article"
 accent: "from-sky-200 to-indigo-100"
 published: true
 notes:
   - Defense
   - Calculation
+date: "2026-01-23"
+time: "16:18"
 ---
 
 # Finding the Best Defensive Move

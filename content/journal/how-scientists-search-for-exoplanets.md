@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-11"
+time: "22:50"
 ---
 
 An exoplanet is a planet orbiting a star other than the Sun. Most are difficult to see directly because their host stars are bright and far away. Astronomers therefore look for measurable effects a planet has on starlight, and then investigate whether other causes could produce the same signal.

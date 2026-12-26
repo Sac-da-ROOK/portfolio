@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-28"
+time: "14:44"
 ---
 
 **🏆 My Favorite Science Competition Topic**

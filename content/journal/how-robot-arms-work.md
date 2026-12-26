@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-13"
+time: "09:27"
 ---
 **🤖 How Robot Arms Work**
 

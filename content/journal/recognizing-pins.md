@@ -2,14 +2,14 @@
 title: "Recognizing Pins"
 description: "Absolute and relative pins, and how to use them to restrict an opponent's pieces."
 category: "Chess"
-date: "2026-12-24"
-time: "12:24"
 format: "Article"
 accent: "from-indigo-200 to-blue-100"
 published: true
 notes:
   - Tactics
   - Pins
+date: "2026-01-14"
+time: "21:14"
 ---
 
 # Recognizing Pins

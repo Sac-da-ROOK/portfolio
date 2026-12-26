@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-12-11"
+time: "22:31"
 ---
 
 **♟️ What Chess and Coding Have in Common**

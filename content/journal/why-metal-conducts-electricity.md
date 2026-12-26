@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-04"
+time: "18:10"
 ---
 
 In a metal, some electrons are not confined to individual atoms. They occupy electronic states that allow charge to move through the material when an electric field is applied. The positive ions of the lattice remain approximately in place while mobile electrons acquire a small net drift.

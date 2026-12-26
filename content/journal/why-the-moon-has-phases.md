@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-28"
+time: "19:13"
 ---
 
 The Sun illuminates roughly half of the Moon at any time. As the Moon orbits Earth, an observer sees different portions of that illuminated half. The changing appearance is the cycle of lunar phases, which repeats from one new Moon to the next in about 29.5 days.

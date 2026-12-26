@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-10"
+time: "15:37"
 ---
 **🧠 AI in Space Exploration**
 

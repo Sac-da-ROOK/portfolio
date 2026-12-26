@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-06"
+time: "09:44"
 ---
 **🧠 How AI Generates Images**
 

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-09-04"
+time: "10:59"
 ---
 **💻 The Difference Between a Bug and a Mistake**
 

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-10-05"
+time: "19:35"
 ---
 
 **🏆 Why I Like STEM Competitions**

@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-06-07"
+time: "19:48"
 ---
 
 Light exhibits wave behavior when it interferes, diffracts, and is polarized. An electromagnetic wave involves changing electric and magnetic fields. Its wavelength and frequency are related to its speed: in a vacuum, speed equals wavelength multiplied by frequency.

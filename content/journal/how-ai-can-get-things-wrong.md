@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-04-08"
+time: "13:32"
 ---
 **🧠 How AI Can Get Things Wrong**
 

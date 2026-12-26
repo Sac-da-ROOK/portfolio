@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-05"
+time: "16:38"
 ---
 **🤖 How Robots Sort Objects**
 

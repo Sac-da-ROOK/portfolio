@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-05-03"
+time: "08:50"
 ---
 **🤖 My Biggest Robotics Mistake**
 

@@ -2,14 +2,14 @@
 title: "A Chess Blunder Prevention Checklist"
 description: "A short pre-move checklist for protecting the king and avoiding hanging pieces."
 category: "Chess"
-date: "2026-12-24"
-time: "12:47"
 format: "Article"
 accent: "from-pink-100 to-rose-100"
 published: true
 notes:
   - Tactics
   - Blunder Prevention
+date: "2026-02-11"
+time: "11:16"
 ---
 
 # A Chess Blunder Prevention Checklist

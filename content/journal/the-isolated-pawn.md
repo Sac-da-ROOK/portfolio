@@ -2,14 +2,14 @@
 title: "The Isolated Pawn"
 description: "How to play with an isolated pawn and how to attack it as the opponent."
 category: "Chess"
-date: "2026-12-24"
-time: "12:21"
 format: "Article"
 accent: "from-slate-200 to-sky-100"
 published: true
 notes:
   - Pawns
   - Middle Game
+date: "2026-01-09"
+time: "09:46"
 ---
 
 # The Isolated Pawn

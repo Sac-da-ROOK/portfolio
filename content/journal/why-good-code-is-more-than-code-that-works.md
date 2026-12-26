@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-11-23"
+time: "09:29"
 ---
 
 # Why Good Code Is More Than Code That Works

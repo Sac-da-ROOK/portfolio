@@ -16,6 +16,8 @@ notes:
 
   - Learning
 
+date: "2026-07-21"
+time: "21:16"
 ---
 
 Electric charge is a property of matter. In a metal wire, mobile electrons respond to an electric field and produce current, the rate at which charge passes a point. Voltage is the energy transferred per unit charge between two points; resistance describes how strongly a component opposes current.

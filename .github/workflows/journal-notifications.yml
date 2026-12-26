@@ -24,6 +24,13 @@ jobs:
           JOURNAL_NOTIFICATION_SECRET: ${{ secrets.JOURNAL_NOTIFICATION_SECRET }}
         run: |
           test -n "$JOURNAL_SITE_URL" && test -n "$JOURNAL_NOTIFICATION_SECRET"
-          curl --fail-with-body --silent --show-error --max-time 120 \
+          status=$(curl --silent --show-error --max-time 120 \
+            --output "$RUNNER_TEMP/journal-notification-response.txt" \
+            --write-out '%{http_code}' \
             -X POST -H "Authorization: Bearer $JOURNAL_NOTIFICATION_SECRET" \
-            "${JOURNAL_SITE_URL%/}/api/journal-notifications"
+            "${JOURNAL_SITE_URL%/}/api/journal-notifications")
+          cat "$RUNNER_TEMP/journal-notification-response.txt"
+          if [ "$status" != "200" ]; then
+            echo "Notification check failed (HTTP $status). Verify JOURNAL_SITE_URL uses the final, non-redirecting site address." >&2
+            exit 1
+          fi

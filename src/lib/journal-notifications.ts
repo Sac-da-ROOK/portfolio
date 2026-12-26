@@ -43,7 +43,27 @@ async function notifyEntry(entry: JournalEntry) {
             segment_id: segmentId,
             from,
             subject: `New Lab Journal article: ${entry.title}`,
-            html: `<p>A new Lab Journal article is available:</p><h1>${title}</h1><p>${escapeHtml(entry.description)}</p><p><a href="${escapeHtml(link)}">Read the article</a></p><p><a href="{{{RESEND_UNSUBSCRIBE_URL}}}">Unsubscribe</a></p>`,
+            html: `
+                <div style="margin:0;padding:0;background-color:#f8fafc;font-family:Arial,Helvetica,sans-serif;">
+                  <div style="max-width:640px;margin:0 auto;padding:24px;">
+                    <div style="background:#081a2a;border:1px solid rgba(34,211,238,0.25);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(14,116,144,0.14);">
+                      <div style="padding:28px 28px 18px;background:linear-gradient(135deg,rgba(34,211,238,0.12),rgba(16,185,129,0.12));border-bottom:1px solid rgba(34,211,238,0.2);">
+                        <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700;">Lab Journal subscription</p>
+                        <h1 style="margin:0;font-size:30px;line-height:1.2;color:#f8fafc;font-weight:700;">New Lab Journal article</h1>
+                      </div>
+                      <div style="padding:28px;color:#dfeaf8;">
+                        <p style="margin:0 0 14px;font-size:17px;line-height:1.7;">A new Lab Journal article is available:</p>
+                        <div style="margin:24px 0;padding:22px 20px;border-radius:16px;background:linear-gradient(135deg,#0b1c2d,#0d2338);border:1px solid rgba(103,232,249,0.28);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);">
+                          <h2 style="margin:0 0 12px;font-size:23px;line-height:1.3;color:#f8fafc;">${title}</h2>
+                          <p style="margin:0;font-size:16px;line-height:1.7;color:#dfeaf8;">${escapeHtml(entry.description)}</p>
+                        </div>
+                        <p style="margin:0 0 24px;"><a href="${escapeHtml(link)}" style="display:inline-block;padding:12px 20px;border-radius:10px;background-color:#67e8f9;color:#081a2a;font-size:16px;font-weight:700;text-decoration:none;">Read the article</a></p>
+                        <p style="margin:0;font-size:15px;line-height:1.7;color:#cbd5e1;">You are receiving this email because you subscribed to the Lab Journal. <a href="{{{RESEND_UNSUBSCRIBE_URL}}}" style="color:#7dd3fc;text-decoration:underline;">Unsubscribe</a></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            `,
             text: `New Lab Journal article: ${entry.title}\n\n${entry.description}\n\nRead: ${link}\n\nUnsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}`,
         });
         if (typeof result.id !== "string" || !result.id) throw new Error("The email service did not return a broadcast ID.");

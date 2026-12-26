@@ -1,10 +1,12 @@
 import Section from "@/components/Section";
+import ChessComMatchesCard from "@/components/ChessComMatchesCard";
 import CurrentChessRating from "@/components/CurrentChessRating";
 import ChessRatingGraphic, { ChessProfileGraphic } from "@/components/ChessRatingGraphic";
 import ChessRatingHistory from "@/components/ChessRatingHistory";
 import ChessSelectedGames from "@/components/ChessSelectedGames";
 import ChessTournaments from "@/components/ChessTournaments";
-import { US_CHESS_PROFILE_URL } from "@/lib/chess";
+import { fetchMatchesPlayedCount, US_CHESS_PROFILE_URL } from "@/lib/chess";
+import { statDefinitions } from "@/lib/website-stats";
 
 const chessEvidence = [
     {
@@ -39,7 +41,9 @@ const gameAnalysisSteps = [
     "Lesson",
 ];
 
-export default function ChessSection() {
+export default async function ChessSection() {
+    const matchesPlayed = await fetchMatchesPlayedCount();
+
     return (
         <Section id="chess" compactVerticalSpacing aria-labelledby="chess-heading">
             <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
@@ -54,6 +58,14 @@ export default function ChessSection() {
                     <div className="glass-card mt-6 rounded-3xl p-6">
                         <CurrentChessRating variant="section" />
                     </div>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                        <a href={US_CHESS_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="glass-card-soft rounded-2xl px-4 py-4 transition hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-white/90" aria-label={`US Chess Matches Played: ${matchesPlayed}. ${statDefinitions.chessMatchesPlayed}`}>
+                            <p className="break-words text-[11px] uppercase tracking-[0.26em] text-slate-600">US Chess Matches Played</p>
+                            <p className="mt-1 text-2xl font-semibold text-slate-900">{matchesPlayed}</p>
+                        </a>
+                        <ChessComMatchesCard />
+                    </div>
+                    <p className="mt-2 text-xs text-slate-600">Chess.com data is provided by its public API; this site is not affiliated with Chess.com.</p>
                 </div>
 
                 <article className="interactive-card glass-card rounded-3xl p-6 ui-transition hover:border-cyan-400/30">

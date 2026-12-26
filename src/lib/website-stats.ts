@@ -1,5 +1,3 @@
-import { fetchMatchesPlayedCount } from "@/lib/chess";
-
 export type PublicProjectRecord = {
     id: string;
     title: string;
@@ -80,11 +78,8 @@ export const statDefinitions = {
 } as const;
 
 export async function getWebsiteStats() {
-    const chessMatchesPlayed = await fetchMatchesPlayedCount();
-
     return {
         projects: publicProjectRecords.filter((project) => project.isPublic && ["Completed", "Active"].includes(project.status)).length,
-        chessMatchesPlayed,
         awards: 21,
         books: publicBookRecords.filter((entry) => entry.isPublic && entry.status === "Completed").length
     };
@@ -99,15 +94,6 @@ export async function getHeroStats() {
             value: String(websiteStats.projects),
             href: "/projects",
             definition: statDefinitions.projects
-        },
-        {
-            label: "US Chess Matches Played",
-            value: String(websiteStats.chessMatchesPlayed),
-            href: "https://ratings.uschess.org/player/31082517",
-            definition: statDefinitions.chessMatchesPlayed
-        },
-        {
-            label: "Chess.com Matches Played",
         },
         {
             label: "Books",

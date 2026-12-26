@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
+import ChessComMatchesCard from "@/components/ChessComMatchesCard";
 import CurrentChessRating from "@/components/CurrentChessRating";
 import { getHeroStats } from "@/lib/website-stats";
 
@@ -48,15 +49,20 @@ export default async function Hero() {
                         I’m a student who enjoys understanding how things work, solving challenging problems, and turning ideas into projects. I’m currently exploring mathematics, biology, computer science, robotics, and chess while documenting what I learn along the way.
                     </p>
 
-                    <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
+                    <div className="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
                         {heroStats.map((stat) => (
-                            <Link key={stat.label} href={stat.href} className="glass-card-soft rounded-2xl px-4 py-4 transition hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-white/90" aria-label={`${stat.label}: ${stat.value}. ${stat.definition}`}>
-                                <p className="text-[11px] uppercase tracking-[0.26em] text-slate-600">{stat.label}</p>
-                                <p className="mt-1 text-2xl font-semibold text-slate-900">{stat.value}</p>
-                            </Link>
+                            stat.label === "Chess.com Matches Played" ? (
+                                <ChessComMatchesCard key={stat.label} />
+                            ) : (
+                                <Link key={stat.label} href={stat.href} className="glass-card-soft rounded-2xl px-4 py-4 transition hover:-translate-y-0.5 hover:border-cyan-400/30 hover:bg-white/90" aria-label={`${stat.label}: ${stat.value}. ${stat.definition}`}>
+                                    <p className="break-words text-[11px] uppercase tracking-[0.26em] text-slate-600">{stat.label}</p>
+                                    <p className="mt-1 text-2xl font-semibold text-slate-900">{stat.value}</p>
+                                </Link>
+                            )
                         ))}
                         <CurrentChessRating variant="hero" />
                     </div>
+                    <p className="mt-2 text-xs text-slate-600">Chess.com data is provided by its public API; this site is not affiliated with Chess.com.</p>
 
                     <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
                         <Link

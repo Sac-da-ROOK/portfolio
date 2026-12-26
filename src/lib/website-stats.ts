@@ -101,10 +101,13 @@ export async function getHeroStats() {
             definition: statDefinitions.projects
         },
         {
-            label: "Chess Matches Played",
+            label: "US Chess Matches Played",
             value: String(websiteStats.chessMatchesPlayed),
             href: "https://ratings.uschess.org/player/31082517",
             definition: statDefinitions.chessMatchesPlayed
+        },
+        {
+            label: "Chess.com Matches Played",
         },
         {
             label: "Books",

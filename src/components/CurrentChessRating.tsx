@@ -32,24 +32,24 @@ export default function CurrentChessRating({ variant }: CurrentChessRatingProps)
 
     if (variant === "hero") {
         return (
-            <div className="glass-card-soft rounded-2xl px-4 py-4">
+            <div className="glass-card-soft w-fit max-w-full rounded-2xl px-4 py-4 sm:col-span-2">
                 <p className="text-[11px] uppercase tracking-[0.26em] text-slate-600">
                     Chess Rating
                 </p>
 
-                <div className="mt-3 grid grid-cols-2 divide-x divide-slate-300/60">
+                <div className="mt-3 grid grid-cols-[minmax(0,max-content)_minmax(0,max-content)_minmax(0,max-content)] divide-x divide-slate-300/60">
                     <a
                         href={US_CHESS_PROFILE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pr-4 ui-transition hover:text-amber-700"
+                        className="pr-2 ui-transition hover:text-amber-700"
                     >
                         <p className="text-[10px] uppercase tracking-[0.18em] text-slate-600">
                             US Chess
                         </p>
 
                         {isLoading ? (
-                            <p className="mt-1 text-2xl font-semibold text-slate-700">
+                            <p className="mt-1 break-words text-base font-semibold text-slate-700">
                                 Loading...
                             </p>
                         ) : data?.status === "ok" ? (
@@ -57,24 +57,31 @@ export default function CurrentChessRating({ variant }: CurrentChessRatingProps)
                                 {data.rating}
                             </p>
                         ) : (
-                            <p className="mt-1 text-lg font-semibold text-slate-800">
+                            <p className="mt-1 break-all text-base font-semibold text-slate-800">
                                 Unavailable
                             </p>
                         )}
                     </a>
 
                     <a
+                        href="#chess"
+                        className="flex items-center justify-center px-2 text-center text-[10px] font-semibold uppercase leading-4 tracking-[0.18em] text-slate-600 ui-transition hover:text-amber-700"
+                    >
+                        <span>See<br />my<br />Chess<br />page</span>
+                    </a>
+
+                    <a
                         href={CHESS_COM_PROFILE_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="pl-4 ui-transition hover:text-amber-700"
+                        className="pl-2 ui-transition hover:text-amber-700"
                     >
-                        <p className="text-[10px] uppercase tracking-[0.18em] text-slate-600">
+                        <p className="break-words text-[10px] uppercase tracking-[0.18em] text-slate-600">
                             Chess.com Rapid
                         </p>
 
                         {chessComLoading ? (
-                            <p className="mt-1 text-2xl font-semibold text-slate-700">
+                            <p className="mt-1 break-words text-base font-semibold text-slate-700">
                                 Loading...
                             </p>
                         ) : chessComData?.status === "ok" ? (
@@ -82,7 +89,7 @@ export default function CurrentChessRating({ variant }: CurrentChessRatingProps)
                                 {chessComData.rating}
                             </p>
                         ) : (
-                            <p className="mt-1 text-lg font-semibold text-slate-800">
+                            <p className="mt-1 break-all text-base font-semibold text-slate-800">
                                 Unavailable
                             </p>
                         )}

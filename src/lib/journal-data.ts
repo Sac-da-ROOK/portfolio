@@ -103,7 +103,7 @@ function parseFrontmatter(raw: string) {
     return { attributes, body: body.trim() };
 }
 
-async function getJournalFiles() {
+async function getJournalFiles(strict: boolean) {
     const directory = path.join(process.cwd(), "content", "journal");
 
     try {
@@ -112,12 +112,13 @@ async function getJournalFiles() {
             .filter((entry) => entry.isFile() && entry.name.endsWith(".md") && !entry.name.startsWith("_"))
             .map((entry) => path.join(directory, entry.name))
             .sort();
-    } catch {
+    } catch (error) {
+        if (strict) throw error;
         return [];
     }
 }
 
-async function parseJournalFile(filePath: string): Promise<JournalEntry | null> {
+async function parseJournalFile(filePath: string, strict: boolean): Promise<JournalEntry | null> {
     try {
         const raw = await readFile(filePath, "utf8");
         const { attributes, body } = parseFrontmatter(raw);
@@ -150,7 +151,8 @@ async function parseJournalFile(filePath: string): Promise<JournalEntry | null> 
             media,
             published,
         };
-    } catch {
+    } catch (error) {
+        if (strict) throw error;
         return null;
     }
 }
@@ -173,9 +175,9 @@ function getEntryTimestamp(entry: JournalEntry) {
     return Number.isNaN(timestamp) ? Number.NEGATIVE_INFINITY : timestamp;
 }
 
-export async function getPublishedJournalEntries(): Promise<JournalEntry[]> {
-    const files = await getJournalFiles();
-    const entries = await Promise.all(files.map((filePath) => parseJournalFile(filePath)));
+export async function getPublishedJournalEntries({ strict = false }: { strict?: boolean } = {}): Promise<JournalEntry[]> {
+    const files = await getJournalFiles(strict);
+    const entries = await Promise.all(files.map((filePath) => parseJournalFile(filePath, strict)));
 
     const sortedEntries = entries
         .filter((entry): entry is JournalEntry => Boolean(entry && entry.published))

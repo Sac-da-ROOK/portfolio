@@ -1,17 +1,22 @@
 import crypto from "node:crypto";
+import { journalRedis } from "./journal-redis";
 
 export const VERIFICATION_TTL_MS = 10 * 60 * 1000;
 export const VERIFICATION_RATE_LIMIT_MS = 60 * 1000;
 
-const rateLimitMap = new Map<string, { count: number; windowStart: number }>();
-const pendingVerificationMap = new Map<string, { codeHash: string; expiresAt: number; used: boolean; createdAt: number }>();
+export function assertSubscriptionConfigured() {
+    if (!process.env.RESEND_API_KEY?.trim() || !process.env.RESEND_JOURNAL_SEGMENT_ID?.trim() || !process.env.CONTACT_EMAIL_FROM?.trim()) {
+        throw new Error("Journal subscriptions are not configured.");
+    }
+}
 
 export function normalizeEmail(value: string) {
     return value.trim().toLowerCase();
 }
 
 export function isValidEmail(value: string) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(value));
+    const email = normalizeEmail(value);
+    return email.length <= 320 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
 export function maskEmail(value: string) {
@@ -37,84 +42,35 @@ export function maskEmail(value: string) {
 }
 
 export function generateVerificationCode() {
-    return String(crypto.randomInt(100000, 999999));
+    return String(crypto.randomInt(100000, 1000000));
 }
 
-function hashValue(value: string) {
-    return crypto.createHash("sha256").update(value).digest("hex");
+function privateKey(value: string) {
+    const secret = process.env.JOURNAL_VERIFICATION_SECRET?.trim();
+    if (!secret || secret.length < 32) throw new Error("Journal verification is not configured.");
+    return crypto.createHmac("sha256", secret).update(value).digest("hex");
 }
 
-function constantTimeEquals(a: string, b: string) {
-    const bufferA = Buffer.from(a, "hex");
-    const bufferB = Buffer.from(b, "hex");
-
-    if (bufferA.length !== bufferB.length) {
-        return false;
-    }
-
-    return crypto.timingSafeEqual(bufferA, bufferB);
+function verificationKey(email: string) {
+    return `journal:verification:${privateKey(normalizeEmail(email))}`;
 }
 
-export function checkRateLimit(key: string, limit: number, windowMs: number) {
-    const now = Date.now();
-    const existing = rateLimitMap.get(key);
-
-    if (!existing || now - existing.windowStart > windowMs) {
-        rateLimitMap.set(key, { count: 1, windowStart: now });
-        return { ok: true, remaining: limit - 1, retryAfterSeconds: 0 };
-    }
-
-    if (existing.count >= limit) {
-        const retryAfterSeconds = Math.max(1, Math.ceil((existing.windowStart + windowMs - now) / 1000));
-        return { ok: false, remaining: 0, retryAfterSeconds };
-    }
-
-    existing.count += 1;
-    return { ok: true, remaining: limit - existing.count, retryAfterSeconds: 0 };
+export async function checkRateLimit(key: string, limit: number, windowMs: number) {
+    const script = "local n = redis.call('INCR', KEYS[1]); if n == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end; return n";
+    const count = await journalRedis<number>("EVAL", script, 1, `journal:rate:${privateKey(key)}`, windowMs);
+    return { ok: count <= limit, retryAfterSeconds: Math.ceil(windowMs / 1000) };
 }
 
-export function storePendingVerification(email: string, code: string) {
-    const normalizedEmail = normalizeEmail(email);
-    const now = Date.now();
-    pendingVerificationMap.set(normalizedEmail, {
-        codeHash: hashValue(code),
-        expiresAt: now + VERIFICATION_TTL_MS,
-        used: false,
-        createdAt: now,
-    });
+export async function storePendingVerification(email: string, code: string) {
+    const hash = privateKey(`${normalizeEmail(email)}:${code}`);
+    await journalRedis("SET", verificationKey(email), hash, "PX", VERIFICATION_TTL_MS);
 }
 
-export function verifyPendingCode(email: string, code: string) {
-    const normalizedEmail = normalizeEmail(email);
-    const record = pendingVerificationMap.get(normalizedEmail);
-
-    if (!record) {
-        return { valid: false, reason: "not_found" as const };
-    }
-
-    if (record.used) {
-        pendingVerificationMap.delete(normalizedEmail);
-        return { valid: false, reason: "used" as const };
-    }
-
-    if (Date.now() > record.expiresAt) {
-        pendingVerificationMap.delete(normalizedEmail);
-        return { valid: false, reason: "expired" as const };
-    }
-
-    const candidateHash = hashValue(code);
-    const isValid = constantTimeEquals(record.codeHash, candidateHash);
-
-    if (!isValid) {
-        return { valid: false, reason: "invalid" as const };
-    }
-
-    record.used = true;
-    return { valid: true, reason: "valid" as const };
-}
-
-export function clearPendingVerification(email: string) {
-    pendingVerificationMap.delete(normalizeEmail(email));
+export async function verifyPendingCode(email: string, code: string) {
+    const script = "if redis.call('GET', KEYS[1]) == ARGV[1] then redis.call('DEL', KEYS[1]); return 1 end; return 0";
+    const hash = privateKey(`${normalizeEmail(email)}:${code}`);
+    const valid = await journalRedis<number>("EVAL", script, 1, verificationKey(email), hash);
+    return { valid: valid === 1 };
 }
 
 export async function sendVerificationEmail(email: string, code: string) {
@@ -128,7 +84,7 @@ export async function sendVerificationEmail(email: string, code: string) {
     const body = {
         from: sender,
         to: [normalizeEmail(email)],
-        subject: "Verify your portfolio subscription",
+        subject: "Verify your Lab Journal subscription",
         text: [
             "Someone requested a subscription using this email address.",
             "Enter the verification code below to confirm.",
@@ -143,8 +99,8 @@ export async function sendVerificationEmail(email: string, code: string) {
               <div style="max-width:640px;margin:0 auto;padding:24px;">
                 <div style="background:#081a2a;border:1px solid rgba(34,211,238,0.25);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(14,116,144,0.14);">
                   <div style="padding:28px 28px 18px;background:linear-gradient(135deg,rgba(34,211,238,0.12),rgba(16,185,129,0.12));border-bottom:1px solid rgba(34,211,238,0.2);">
-                    <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700;">Portfolio subscription</p>
-                    <h1 style="margin:0;font-size:30px;line-height:1.2;color:#f8fafc;font-weight:700;">Verify your portfolio subscription</h1>
+                    <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#7dd3fc;font-weight:700;">Lab Journal subscription</p>
+                    <h1 style="margin:0;font-size:30px;line-height:1.2;color:#f8fafc;font-weight:700;">Verify your Lab Journal subscription</h1>
                   </div>
                   <div style="padding:28px;color:#dfeaf8;">
                     <p style="margin:0 0 14px;font-size:17px;line-height:1.7;">Someone requested a subscription using this email address. Enter the verification code below to confirm.</p>
@@ -170,12 +126,7 @@ export async function sendVerificationEmail(email: string, code: string) {
     });
 
     if (!response.ok) {
-        const responseText = await response.text();
-        console.error("Resend verification email failed.", {
-            status: response.status,
-            body: responseText,
-            recipient: normalizeEmail(email),
-        });
+        console.error("Resend verification email failed.", { status: response.status });
 
         throw new Error("The verification email could not be sent right now. Please try again in a moment.");
     }
@@ -186,37 +137,26 @@ export async function sendVerificationEmail(email: string, code: string) {
 export async function upsertResendContact(email: string) {
     const normalizedEmail = normalizeEmail(email);
     const resendApiKey = process.env.RESEND_API_KEY?.trim();
+    const segmentId = process.env.RESEND_JOURNAL_SEGMENT_ID?.trim();
 
-    if (!resendApiKey) {
-        throw new Error("Email delivery is not configured. Set RESEND_API_KEY in the environment before confirming a subscription.");
+    if (!resendApiKey || !segmentId) {
+        throw new Error("Journal subscriptions are not configured.");
     }
 
-    const response = await fetch("https://api.resend.com/contacts", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${resendApiKey}`,
-        },
-        body: JSON.stringify({
-            email: normalizedEmail,
-            unsubscribed: false,
-        }),
-    });
-
-    if (response.status === 409 || response.status === 422) {
-        return { created: false, alreadyExists: true };
-    }
-
-    if (!response.ok) {
-        const responseText = await response.text();
-        console.error("Resend contact upsert failed.", {
-            status: response.status,
-            body: responseText,
-            email: normalizedEmail,
+    const headers = { "Content-Type": "application/json", Authorization: `Bearer ${resendApiKey}` };
+    const contactUrl = `https://api.resend.com/contacts/${encodeURIComponent(normalizedEmail)}`;
+    const existing = await fetch(contactUrl, { headers, cache: "no-store" });
+    if (existing.status === 404) {
+        const created = await fetch("https://api.resend.com/contacts", {
+            method: "POST", headers, body: JSON.stringify({ email: normalizedEmail, unsubscribed: false }),
         });
-
+        if (!created.ok && created.status !== 409) throw new Error("Your subscription could not be confirmed right now.");
+    } else if (!existing.ok) {
         throw new Error("Your subscription could not be confirmed right now.");
     }
 
-    return { created: true, alreadyExists: false };
+    const updated = await fetch(contactUrl, { method: "PATCH", headers, body: JSON.stringify({ unsubscribed: false }) });
+    if (!updated.ok) throw new Error("Your subscription could not be confirmed right now.");
+    const segment = await fetch(`${contactUrl}/segments/${encodeURIComponent(segmentId)}`, { method: "POST", headers });
+    if (!segment.ok && segment.status !== 409) throw new Error("Your subscription could not be confirmed right now.");
 }

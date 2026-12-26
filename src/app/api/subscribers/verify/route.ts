@@ -12,22 +12,24 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
         }
 
-        if (!code || code.trim().length !== 6) {
+        if (!/^\d{6}$/.test(code.trim())) {
             return NextResponse.json({ error: "Please enter the 6-digit verification code." }, { status: 400 });
         }
 
-        const forwardedFor = request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? "unknown";
-        const requestKey = `${forwardedFor.split(",")[0].trim() || "unknown"}:${normalizedEmail}`;
-        const rateResult = checkRateLimit(requestKey, 10, 60 * 1000);
+        const requestKey = request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() || "unknown";
+        const [rateResult, emailRate] = await Promise.all([
+            checkRateLimit(`verify:ip:${requestKey}`, 50, 10 * 60 * 1000),
+            checkRateLimit(`verify:email:${normalizedEmail}`, 10, 10 * 60 * 1000),
+        ]);
 
-        if (!rateResult.ok) {
+        if (!rateResult.ok || !emailRate.ok) {
             return NextResponse.json(
                 { error: `Please wait ${rateResult.retryAfterSeconds} seconds before trying again.` },
                 { status: 429 }
             );
         }
 
-        const verificationResult = verifyPendingCode(normalizedEmail, code.trim());
+        const verificationResult = await verifyPendingCode(normalizedEmail, code.trim());
 
         if (!verificationResult.valid) {
             return NextResponse.json({ error: "Invalid or expired verification code." }, { status: 400 });
@@ -36,16 +38,17 @@ export async function POST(request: Request) {
         try {
             await upsertResendContact(normalizedEmail);
         } catch (error) {
-            const message = error instanceof Error ? error.message : "Your subscription could not be confirmed right now.";
-            return NextResponse.json({ error: message }, { status: 500 });
+            console.error("Could not save verified journal subscription.", error);
+            return NextResponse.json({ error: "Could not confirm your subscription. Please request a new code and try again." }, { status: 500 });
         }
 
         return NextResponse.json({
             ok: true,
             subscribed: true,
-            message: "You’re subscribed! You’ll hear from me when I have new portfolio updates.",
+            message: "You’re subscribed! You’ll hear from me when I publish new Lab Journal articles.",
         }, { status: 200 });
-    } catch {
+    } catch (error) {
+        console.error("Journal subscription verification failed.", error);
         return NextResponse.json({ error: "Unable to verify your subscription right now." }, { status: 500 });
     }
 }

@@ -1,0 +1,29 @@
+name: Notify journal subscribers
+
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: journal-notifications
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    if: github.event_name != 'repository_dispatch' || github.event.client_payload.environment == 'production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for newly published articles
+        env:
+          JOURNAL_SITE_URL: ${{ secrets.JOURNAL_SITE_URL }}
+          JOURNAL_NOTIFICATION_SECRET: ${{ secrets.JOURNAL_NOTIFICATION_SECRET }}
+        run: |
+          test -n "$JOURNAL_SITE_URL" && test -n "$JOURNAL_NOTIFICATION_SECRET"
+          curl --fail-with-body --silent --show-error --max-time 120 \
+            -X POST -H "Authorization: Bearer $JOURNAL_NOTIFICATION_SECRET" \
+            "${JOURNAL_SITE_URL%/}/api/journal-notifications"

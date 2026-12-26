@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit, generateVerificationCode, isValidEmail, maskEmail, normalizeEmail, sendVerificationEmail, storePendingVerification } from "@/lib/subscribers";
+import { assertSubscriptionConfigured, checkRateLimit, generateVerificationCode, isValidEmail, maskEmail, normalizeEmail, sendVerificationEmail, storePendingVerification } from "@/lib/subscribers";
 
 export async function POST(request: Request) {
     try {
@@ -11,11 +11,14 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
         }
 
-        const forwardedFor = request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? "unknown";
-        const requestKey = `${forwardedFor.split(",")[0].trim() || "unknown"}:${normalizedEmail}`;
-        const rateResult = checkRateLimit(requestKey, 3, 10 * 60 * 1000);
+        assertSubscriptionConfigured();
+        const requestKey = request.headers.get("x-vercel-forwarded-for")?.split(",")[0].trim() || "unknown";
+        const [rateResult, emailRate] = await Promise.all([
+            checkRateLimit(`subscribe:ip:${requestKey}`, 20, 10 * 60 * 1000),
+            checkRateLimit(`subscribe:email:${normalizedEmail}`, 3, 10 * 60 * 1000),
+        ]);
 
-        if (!rateResult.ok) {
+        if (!rateResult.ok || !emailRate.ok) {
             return NextResponse.json(
                 { error: `Please wait ${rateResult.retryAfterSeconds} seconds before requesting another verification code.` },
                 { status: 429 }
@@ -23,7 +26,7 @@ export async function POST(request: Request) {
         }
 
         const code = generateVerificationCode();
-        storePendingVerification(normalizedEmail, code);
+        await storePendingVerification(normalizedEmail, code);
 
         try {
             await sendVerificationEmail(normalizedEmail, code);
@@ -38,7 +41,8 @@ export async function POST(request: Request) {
             requiresVerification: true,
             message: "Check your inbox for a verification code.",
         }, { status: 200 });
-    } catch {
+    } catch (error) {
+        console.error("Journal subscription request failed.", error);
         return NextResponse.json({ error: "Unable to subscribe right now." }, { status: 500 });
     }
 }

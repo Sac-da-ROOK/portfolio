@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import LabJournalExplorer from "@/components/LabJournalExplorer";
+import JournalSubscriber from "@/components/JournalSubscriber";
 import Navbar from "@/components/Navbar";
 import { getPublishedJournalEntries } from "@/lib/journal-data";
 import type { JournalEntry } from "@/lib/journal";
@@ -92,6 +93,7 @@ export default async function LabJournalPage() {
                             >
                                 View journal method
                             </Link>
+                            <JournalSubscriber buttonText="Subscribe to new articles" />
                         </div>
                     </AnimatedSection>
 

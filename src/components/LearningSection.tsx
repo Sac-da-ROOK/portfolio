@@ -163,23 +163,46 @@ const courses = [
 const currentExplorations = [
     {
         subject: "Biology",
-        items: ["Cells and how they work", "Plant and animal structures", "Simple lab observations and data"]
+        items: [
+            { topic: "Molecular genetics", detail: "Gene expression, regulation, and cellular signaling" },
+            { topic: "Systems physiology", detail: "Homeostasis, feedback, and organ-system interactions" },
+            { topic: "Experimental biology", detail: "Study design, statistical evidence, and data interpretation" }
+        ]
     },
     {
         subject: "Mathematics",
-        items: ["Fractions and ratios", "Word problems and logic puzzles", "Fast mental math and problem solving"]
+        items: [
+            { topic: "Calculus & differential equations", detail: "Rates of change, accumulation, and dynamic systems" },
+            { topic: "Linear algebra", detail: "Vectors, matrices, transformations, and modeling" },
+            { topic: "Probability & proof", detail: "Uncertainty, rigorous reasoning, and mathematical structure" }
+        ]
     },
     {
         subject: "Computer Science",
-        items: ["Python basics", "Loops and conditionals", "Breaking problems into steps"]
+        items: [
+            { topic: "Algorithms & complexity", detail: "Graph algorithms, optimization, and computational efficiency" },
+            { topic: "Data structures & design", detail: "Organizing information and building maintainable systems" },
+            { topic: "Machine learning foundations", detail: "Models, evaluation, and the role of data" }
+        ]
     },
     {
         subject: "Engineering",
-        items: ["Building simple robots", "Testing designs and fixing mistakes", "How machines use sensors and movement"]
+        items: [
+            { topic: "Robotics & control", detail: "Feedback loops, motion, and autonomous behavior" },
+            { topic: "Sensors & embedded systems", detail: "Connecting hardware, measurements, and software" },
+            { topic: "Design & optimization", detail: "Prototyping, testing, and engineering trade-offs" }
+        ]
     },
     {
         subject: "Chess",
-        items: ["Opening ideas", "Tactics and patterns", "Looking for good moves and blunders"]
+        items: [
+            { topic: "Opening preparation", detail: "Plans, pawn structures, and strategic transitions" },
+            { topic: "Calculation & evaluation", detail: "Candidate moves, tactical variations, and positional judgment" },
+            { topic: "Endgames & analysis", detail: "Conversion techniques and reviewing critical decisions" },
+            { topic: "Middlegame strategy", detail: "Piece coordination, imbalances, and long-term plans" },
+            { topic: "Defensive technique", detail: "Recognizing threats, creating counterplay, and finding resources" },
+            { topic: "Tournament decision-making", detail: "Time management, preparation, and practical choices" }
+        ]
     }
 ];
 
@@ -200,23 +223,34 @@ export default function LearningSection() {
                 </p>
             </div>
 
-            <div className="mt-10 rounded-[2rem] border border-cyan-300/30 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-6 shadow-[0_18px_48px_rgba(14,116,144,0.22)] sm:p-7">
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div className="mt-10 overflow-hidden rounded-[2rem] border border-slate-700 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 p-3 shadow-[0_18px_48px_rgba(15,23,42,0.22)] sm:p-8">
+                <div className="flex flex-col gap-5 border-b border-slate-700 pb-6 sm:flex-row sm:items-end sm:justify-between">
                     <div>
-                        <p className="text-[11px] uppercase tracking-[0.28em] text-cyan-300">Currently Exploring</p>
-                        <h3 className="mt-2 text-2xl font-semibold text-blue-500">Winter 2026 - Spring 2027</h3>
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-amber-300">Currently Exploring</p>
+                        <h3 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50 sm:text-3xl">Winter 2026 - Spring 2027</h3>
+                        <p className="mt-3 max-w-xl text-sm leading-6 text-slate-200">Exploring advanced ideas across science, mathematics, technology, and chess.</p>
                     </div>
+                    <p className="self-start rounded-full border border-slate-600 bg-slate-800 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-100 sm:self-auto">5 areas of study</p>
                 </div>
 
-                <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-                    {currentExplorations.map((area) => (
-                        <article key={area.subject} className="rounded-[1.5rem] border border-cyan-300/20 bg-slate-100/95 p-4 shadow-sm">
-                            <h4 className="text-lg font-semibold text-slate-900">{area.subject}</h4>
-                            <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
+                <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+                    {currentExplorations.map((area, index) => (
+                        <article key={area.subject} className={`rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4 shadow-[0_8px_24px_rgba(0,0,0,0.12)] sm:p-5 xl:col-span-2 ${index === 4 ? "md:col-span-2" : ""} ${index >= 3 ? "xl:col-span-3" : ""}`}>
+                            <div className="flex items-start justify-between gap-3 border-b border-slate-200 pb-4">
+                                <div>
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-teal-700">Area {String(index + 1).padStart(2, "0")}</p>
+                                    <h4 className="mt-1 text-xl font-semibold tracking-tight text-slate-900">{area.subject}</h4>
+                                </div>
+                                <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+                            </div>
+                            <ul className={`mt-4 space-y-4 ${area.subject === "Chess" ? "sm:grid sm:grid-cols-2 sm:gap-x-5 sm:gap-y-4 sm:space-y-0" : ""}`}>
                                 {area.items.map((item) => (
-                                    <li key={item} className="flex gap-2">
-                                        <span aria-hidden="true" className="mt-1 text-cyan-700">•</span>
-                                        <span>{item}</span>
+                                    <li key={item.topic} className="flex gap-3">
+                                        <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
+                                        <div>
+                                            <p className="text-sm font-semibold leading-5 text-slate-900">{item.topic}</p>
+                                            <p className="mt-1 text-xs leading-5 text-slate-600">{item.detail}</p>
+                                        </div>
                                     </li>
                                 ))}
                             </ul>

@@ -4,7 +4,6 @@ import Section from "@/components/Section";
 const socials = [
     { label: "Email", href: "mailto:aarushsrivastava@gmail.com", display: "Email" },
     { label: "GitHub", href: "https://github.com/Sac-da-ROOK", display: "GitHub" },
-    { label: "LinkedIn", href: "https://www.linkedin.com", display: "LinkedIn" },
 ];
 
 export default function ContactSection() {
@@ -30,7 +29,7 @@ export default function ContactSection() {
                     </div>
 
                     <div className="mt-10">
-                        <p className="text-sm uppercase tracking-[0.35em] text-slate-400">Connect</p>
+                        <p className="text-sm uppercase tracking-[0.35em] text-slate-700">Connect</p>
                         <div className="mt-4 flex flex-col gap-3">
                             {socials.map((social) => (
                                 <a
@@ -38,14 +37,14 @@ export default function ContactSection() {
                                     href={social.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="glass-card-soft rounded-3xl px-5 py-4 text-sm font-medium text-slate-200 ui-transition hover:-translate-y-0.5 hover:border-cyan-400/30 hover:text-white"
+                                    className="glass-card-soft rounded-3xl px-5 py-4 text-sm font-medium text-slate-900 ui-transition hover:-translate-y-0.5 hover:border-cyan-400/30 hover:text-teal-900"
                                 >
-                                    <span className="block text-xs uppercase tracking-[0.3em] text-slate-500">{social.label}</span>
+                                    <span className="block text-xs uppercase tracking-[0.3em] text-slate-700">{social.label}</span>
                                     <span className="mt-1 block text-base font-semibold">{social.display}</span>
                                 </a>
                             ))}
-                            <div className="glass-card-soft rounded-3xl px-5 py-4 text-sm font-medium text-slate-200">
-                                <span className="block text-xs uppercase tracking-[0.3em] text-slate-500">Phone</span>
+                            <div className="glass-card-soft rounded-3xl px-5 py-4 text-sm font-medium text-slate-900">
+                                <span className="block text-xs uppercase tracking-[0.3em] text-slate-700">Phone</span>
                                 <span className="mt-1 block text-base font-semibold">+1 248-826-3513</span>
                             </div>
                         </div>

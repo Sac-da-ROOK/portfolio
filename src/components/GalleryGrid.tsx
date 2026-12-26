@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import GalleryLightbox, { type GalleryLightboxItem } from "@/components/GalleryLightbox";
+import { createGalleryDownload, galleryShareText, printGalleryItems } from "@/lib/gallery-export";
 
 const galleryFilters = ["ALL", "PHOTOS", "VIDEOS"] as const;
 
@@ -33,6 +34,9 @@ export default function GalleryGrid({ items, activeFilter }: GalleryGridProps) {
     const pathname = usePathname();
     const searchParams = useSearchParams();
     const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+    const [selectedSources, setSelectedSources] = useState<Set<string>>(() => new Set());
+    const [message, setMessage] = useState("");
+    const [downloading, setDownloading] = useState(false);
     const searchTerm = (searchParams.get("search") ?? "").trim();
 
     const filteredItems = useMemo(() => {
@@ -60,6 +64,73 @@ export default function GalleryGrid({ items, activeFilter }: GalleryGridProps) {
             return queryWords.every((word) => captionText.includes(word));
         });
     }, [activeFilter, items, searchTerm]);
+
+    const selectedItems = items.filter((item) => selectedSources.has(item.src));
+
+    const toggleSelection = (src: string) => {
+        setMessage("");
+        setSelectedSources((current) => {
+            const next = new Set(current);
+            if (next.has(src)) next.delete(src);
+            else next.add(src);
+            return next;
+        });
+    };
+
+    const downloadSelected = async () => {
+        setMessage("Preparing download...");
+        setDownloading(true);
+        try {
+            const { blob, filename } = await createGalleryDownload(selectedItems, window.location.origin);
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+            setMessage("Download started.");
+        } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Could not download the selected media.");
+        } finally {
+            setDownloading(false);
+        }
+    };
+
+    const printSelected = async () => {
+        setMessage("");
+        try {
+            await printGalleryItems(selectedItems, window.location.origin);
+            setMessage("Print dialog opened.");
+        } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Could not print the selected media.");
+        }
+    };
+
+    const shareSelected = async () => {
+        setMessage("");
+        try {
+            const text = galleryShareText(selectedItems, window.location.origin);
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: "Selected Gallery Media", text });
+                    setMessage("Share completed.");
+                    return;
+                } catch (error) {
+                    if (error instanceof Error && error.name === "AbortError") {
+                        setMessage("Sharing canceled.");
+                        return;
+                    }
+                }
+            }
+            if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+            await navigator.clipboard.writeText(text);
+            setMessage("Selected media links copied to clipboard.");
+        } catch (error) {
+            setMessage(error instanceof Error ? error.message : "Could not share or copy the selected media links.");
+        }
+    };
 
     const updateSearch = (nextValue: string) => {
         const params = new URLSearchParams(searchParams.toString());
@@ -142,6 +213,37 @@ export default function GalleryGrid({ items, activeFilter }: GalleryGridProps) {
                         </div>
                     </div>
 
+                    <div className="mt-6 rounded-[1.75rem] border border-slate-900/15 bg-white/80 p-4">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <p className="text-sm font-semibold text-slate-800">
+                                {selectedItems.length ? `${selectedItems.length} item${selectedItems.length === 1 ? "" : "s"} selected` : "No media selected"}
+                            </p>
+                            <div className="flex flex-wrap gap-2">
+                                <button type="button" onClick={() => { setMessage(""); setSelectedSources((current) => new Set([...current, ...filteredItems.map((item) => item.src)])); }} disabled={filteredItems.length === 0} className="rounded-full border border-slate-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50">
+                                    Select All
+                                </button>
+                                <button type="button" onClick={() => { setMessage(""); setSelectedSources(new Set()); }} disabled={selectedItems.length === 0} className="rounded-full border border-slate-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50">
+                                    Clear Selection
+                                </button>
+                                {selectedItems.length > 0 ? (
+                                    <>
+                                        <button type="button" onClick={() => void downloadSelected()} disabled={downloading} className="rounded-full border border-slate-900/15 bg-amber-100 px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-200 disabled:cursor-wait disabled:opacity-50">
+                                            {downloading ? "Preparing..." : "Download Selected"}
+                                        </button>
+                                        <button type="button" onClick={() => void printSelected()} className="rounded-full border border-slate-900/15 bg-amber-100 px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-200">
+                                            Print Selected
+                                        </button>
+                                        <button type="button" onClick={() => void shareSelected()} className="rounded-full border border-slate-900/15 bg-amber-100 px-3.5 py-2 text-xs font-semibold text-slate-900 hover:bg-amber-200">
+                                            Share/Export Selected
+                                        </button>
+                                    </>
+                                ) : null}
+                            </div>
+                        </div>
+                        <p className="mt-2 text-xs leading-5 text-slate-600">Select items using their checkboxes. Select All applies to the current filter. Multiple downloads are saved as a ZIP; printing uses PDF previews and lists videos as links.</p>
+                        {message ? <p role="status" className="mt-2 text-sm text-slate-800">{message}</p> : null}
+                    </div>
+
                     {filteredItems.length === 0 ? (
                         <div className="mt-10 rounded-[2rem] border border-slate-900/10 bg-white/55 p-8 text-sm leading-7 text-slate-700 backdrop-blur-sm">
                             {searchTerm ? `No media found matching your search for "${searchTerm}".` : "No gallery media has been added yet."}
@@ -149,51 +251,61 @@ export default function GalleryGrid({ items, activeFilter }: GalleryGridProps) {
                     ) : (
                         <div className="mt-8 grid grid-cols-3 gap-1.5 sm:gap-2 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
                             {filteredItems.map((item, index) => (
-                                <button
-                                    key={`${item.src}-${index}`}
-                                    type="button"
-                                    onClick={() => setSelectedIndex(index)}
-                                    className="group relative aspect-square overflow-hidden rounded-[0.9rem] border border-slate-900/10 bg-slate-100 text-left shadow-[0_8px_18px_rgba(15,23,42,0.08)] transition duration-200 hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-amber-400/70"
-                                >
-                                    {item.type === "video" ? (
-                                        <>
-                                            <div className="absolute inset-0 z-10 flex items-center justify-center">
-                                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-xl text-white shadow-lg backdrop-blur-sm">
-                                                    ▶
+                                <div key={`${item.src}-${index}`} className={`relative rounded-[0.9rem] ${selectedSources.has(item.src) ? "ring-2 ring-amber-500" : ""}`}>
+                                    <button
+                                        type="button"
+                                        onClick={() => setSelectedIndex(index)}
+                                        className="group relative block aspect-square w-full overflow-hidden rounded-[0.9rem] border border-slate-900/10 bg-slate-100 text-left shadow-[0_8px_18px_rgba(15,23,42,0.08)] transition duration-200 hover:brightness-105 focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                                    >
+                                        {item.type === "video" ? (
+                                            <>
+                                                <div className="absolute inset-0 z-10 flex items-center justify-center">
+                                                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black/40 text-xl text-white shadow-lg backdrop-blur-sm">
+                                                        ▶
+                                                    </div>
                                                 </div>
+                                                <div className="absolute left-2 top-2 z-10 rounded-full border border-white/30 bg-black/35 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
+                                                    Video
+                                                </div>
+                                            </>
+                                        ) : item.type === "pdf" ? (
+                                            <div className="absolute left-2 top-2 z-10 rounded-full border border-cyan-300/40 bg-slate-900/70 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-cyan-100 backdrop-blur-sm">
+                                                PDF
                                             </div>
-                                            <div className="absolute left-2 top-2 z-10 rounded-full border border-white/30 bg-black/35 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-                                                Video
-                                            </div>
-                                        </>
-                                    ) : item.type === "pdf" ? (
-                                        <div className="absolute left-2 top-2 z-10 rounded-full border border-cyan-300/40 bg-slate-900/70 px-2 py-1 text-[9px] font-semibold uppercase tracking-[0.2em] text-cyan-100 backdrop-blur-sm">
-                                            PDF
-                                        </div>
-                                    ) : null}
+                                        ) : null}
 
-                                    {item.type === "video" ? (
-                                        <div className="h-full w-full bg-slate-900">
-                                            <video
-                                                className="h-full w-full object-cover opacity-90 transition duration-200 group-hover:scale-[1.02]"
-                                                muted
-                                                playsInline
-                                                preload="metadata"
-                                                src={item.src}
+                                        {item.type === "video" ? (
+                                            <div className="h-full w-full bg-slate-900">
+                                                <video
+                                                    className="h-full w-full object-cover opacity-90 transition duration-200 group-hover:scale-[1.02]"
+                                                    muted
+                                                    playsInline
+                                                    preload="metadata"
+                                                    src={item.src}
+                                                />
+                                            </div>
+                                        ) : (
+                                            <Image
+                                                src={item.type === "pdf" ? (item.previewSrc ?? "/gallery/previews/certificate-preview.svg") : item.src}
+                                                alt={item.title}
+                                                width={1200}
+                                                height={1200}
+                                                className="h-full w-full object-cover transition duration-200 group-hover:scale-[1.02]"
+                                                sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 20vw"
+                                                loading="lazy"
                                             />
-                                        </div>
-                                    ) : (
-                                        <Image
-                                            src={item.type === "pdf" ? (item.previewSrc ?? "/gallery/previews/certificate-preview.svg") : item.src}
-                                            alt={item.title}
-                                            width={1200}
-                                            height={1200}
-                                            className="h-full w-full object-cover transition duration-200 group-hover:scale-[1.02]"
-                                            sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                                            loading="lazy"
+                                        )}
+                                    </button>
+                                    <label className="absolute right-1 top-1 z-20 flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-slate-900/20 bg-white/95 shadow-sm">
+                                        <input
+                                            type="checkbox"
+                                            checked={selectedSources.has(item.src)}
+                                            onChange={() => toggleSelection(item.src)}
+                                            aria-label={`Select ${item.title} (${item.type})`}
+                                            className="h-5 w-5 accent-amber-600"
                                         />
-                                    )}
-                                </button>
+                                    </label>
+                                </div>
                             ))}
                         </div>
                     )}

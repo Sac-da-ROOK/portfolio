@@ -1,4 +1,5 @@
 import Section from "@/components/Section";
+import BookCarousel from "@/components/BookCarousel";
 
 const library = [
     {
@@ -119,6 +120,10 @@ const library = [
         favoriteConcept: "Separating real patterns from misleading ones",
         reflection: "This book taught me that data can be convincing but still wrong, which made me more careful about how I interpret information.",
         cover: "from-slate-300 via-sky-100 to-blue-200",
+        coverImage: {
+            src: "https://upload.wikimedia.org/wikipedia/commons/7/76/The_Signal_and_the_Noise.jpg",
+            source: "https://commons.wikimedia.org/wiki/File:The_Signal_and_the_Noise.jpg",
+        },
         short: "SN"
     },
     {
@@ -268,53 +273,51 @@ export default function LearningSection() {
                 <div className="grid gap-6">
                     {library.map((book) => (
                         <article key={book.title} className="interactive-card glass-card rounded-[2rem] p-5 ui-transition hover:border-cyan-400/30 sm:p-6">
-                            <div className="grid gap-5 lg:grid-cols-[160px_1fr]">
-                                <div className={`flex h-52 items-center justify-center rounded-[1.5rem] bg-gradient-to-br ${book.cover} shadow-inner`}>
-                                    <span className="text-3xl font-black tracking-[0.12em] text-slate-900">{book.short}</span>
-                                </div>
+                            <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
+                                <BookCarousel title={book.title} short={book.short} cover={book.cover} favoriteConcept={book.favoriteConcept} ideas={book.ideas} coverImage={"coverImage" in book ? book.coverImage : undefined} />
 
                                 <div className="min-w-0">
                                     <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                                         <div>
-                                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-cyan-200">{book.author}</p>
-                                            <h4 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-white">{book.title}</h4>
+                                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-amber-800">{book.author}</p>
+                                            <h4 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-slate-900">{book.title}</h4>
                                         </div>
-                                        <div className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-sm font-semibold text-cyan-100">
+                                        <div className="rounded-full border border-teal-700/30 bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-900">
                                             {book.rating}/10
                                         </div>
                                     </div>
 
                                     <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                                        <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-3">
-                                            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">Completed</p>
-                                            <p className="mt-2 text-sm font-medium text-slate-100">{book.completed}</p>
+                                        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                                            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-600">Completed</p>
+                                            <p className="mt-2 text-sm font-medium text-slate-900">{book.completed}</p>
                                         </div>
-                                        <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-3">
-                                            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">Favorite concept</p>
-                                            <p className="mt-2 text-sm font-medium text-slate-100">{book.favoriteConcept}</p>
+                                        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                                            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-600">Favorite concept</p>
+                                            <p className="mt-2 text-sm font-medium text-slate-900">{book.favoriteConcept}</p>
                                         </div>
-                                        <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-3">
-                                            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-400">Overall</p>
-                                            <p className="mt-2 text-sm font-medium text-slate-100">Strong read</p>
+                                        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-3">
+                                            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-slate-600">Overall</p>
+                                            <p className="mt-2 text-sm font-medium text-slate-900">Strong read</p>
                                         </div>
                                     </div>
 
                                     <div className="mt-5 grid gap-4 lg:grid-cols-2">
-                                        <div className="rounded-[1.5rem] border border-cyan-400/20 bg-slate-950/50 p-4">
-                                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-emerald-200">Three ideas I learned</p>
-                                            <ul className="mt-3 space-y-2 text-sm leading-7 text-slate-200">
+                                        <div className="rounded-[1.5rem] border border-teal-200 bg-teal-50 p-4">
+                                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-teal-800">Three ideas I learned</p>
+                                            <ul className="mt-3 space-y-2 text-sm leading-7 text-slate-700">
                                                 {book.ideas.map((idea) => (
                                                     <li key={idea} className="flex gap-2">
-                                                        <span aria-hidden="true" className="mt-2 text-emerald-300">•</span>
+                                                        <span aria-hidden="true" className="mt-2 text-teal-700">•</span>
                                                         <span>{idea}</span>
                                                     </li>
                                                 ))}
                                             </ul>
                                         </div>
 
-                                        <div className="rounded-[1.5rem] border border-amber-400/20 bg-amber-500/5 p-4">
-                                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-amber-200">How it changed my thinking</p>
-                                            <p className="mt-3 text-sm leading-7 text-slate-200">{book.reflection}</p>
+                                        <div className="rounded-[1.5rem] border border-amber-200 bg-amber-50 p-4">
+                                            <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-amber-800">How it changed my thinking</p>
+                                            <p className="mt-3 text-sm leading-7 text-slate-700">{book.reflection}</p>
                                         </div>
                                     </div>
                                 </div>

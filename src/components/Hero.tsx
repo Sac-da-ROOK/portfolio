@@ -2,12 +2,17 @@ import Link from "next/link";
 import AnimatedSection from "@/components/AnimatedSection";
 import ChessComMatchesCard from "@/components/ChessComMatchesCard";
 import CurrentChessRating from "@/components/CurrentChessRating";
+import ProfilePhoto from "@/components/ProfilePhoto";
 import { getHeroStats } from "@/lib/website-stats";
+import galleryMetadata from "../../public/gallery/media.json";
 
 const highlights = ["LEARN", "BUILD", "COMPETE", "REFLECT"];
+const profilePhotoSrc = "/gallery/photo-competition-portrait.png";
 
 export default async function Hero() {
     const heroStats = await getHeroStats();
+    const profilePhoto = galleryMetadata.find((item) => item.src === profilePhotoSrc);
+    if (!profilePhoto?.caption) throw new Error("Profile photo caption is missing from gallery metadata.");
 
     return (
         <section id="home" className="section-shell relative isolate overflow-hidden">
@@ -83,15 +88,7 @@ export default async function Hero() {
                 <div className="mt-10 grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
                     <AnimatedSection className="interactive-card glass-card rounded-3xl p-5 ui-transition hover:-translate-y-1 hover:border-cyan-400/30" delay={70}>
                         <p className="text-xs uppercase tracking-[0.22em] text-slate-600">Profile</p>
-                        <div className="relative mt-3 h-56 overflow-hidden rounded-2xl border-2 border-slate-900/20 bg-amber-50 sm:h-64 lg:h-72">
-                            <img
-                                src="/gallery/photo-competition-portrait.png"
-                                alt="Portrait of Aarush Srivastava"
-                                className="h-full w-full object-cover object-top"
-                                loading="eager"
-                                decoding="async"
-                            />
-                        </div>
+                        <ProfilePhoto src={profilePhotoSrc} caption={profilePhoto.caption} />
                     </AnimatedSection>
 
                     <AnimatedSection className="interactive-card glass-card rounded-3xl p-5 ui-transition hover:-translate-y-1 hover:border-cyan-400/30" delay={120}>

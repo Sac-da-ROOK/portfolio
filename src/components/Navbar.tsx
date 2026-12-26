@@ -80,7 +80,7 @@ export default function Navbar({ theme = "default" }: { theme?: NavbarTheme }) {
         };
 
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
+            if (event.key === "Escape" && isOpen) {
                 closeMenu();
             }
         };

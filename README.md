@@ -21,6 +21,8 @@ Keep the keys and secrets private; do not commit them. Import this repository in
 
 Deploy, then run **Actions → Notify journal subscribers → Run workflow** once before accepting subscriptions or publishing new articles. This initializes the notification baseline with all currently published articles without emailing them. Check that the run succeeds. Later production deployments trigger checks through Vercel's GitHub integration; an hourly scheduled run retries checks if an event or delivery fails. The check processes up to two new articles per run. Each broadcast links to the article and includes Resend's unsubscribe link. Publishing means adding a published Markdown article under `content/journal` and deploying it to production. Keep each article's slug stable to avoid treating an edit as a new article.
 
+The signup form detects an active address and offers to add another, remove the current address, or replace it. Adding an address follows the normal signup verification flow. Removal requires a code sent to the current address; replacement requires codes sent to both the current and new addresses.
+
 Monitor GitHub Actions and the Resend dashboard for failed runs or delivery problems. Neither a local server nor a deployment without the configured services can send verification codes or notifications.
 
 ## Getting Started

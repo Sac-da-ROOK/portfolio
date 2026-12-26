@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { checkRateLimit, storePendingVerification, upsertResendContact, verifyPendingCode } from "../src/lib/subscribers";
+import { checkRateLimit, isResendContactSubscribed, removeResendContactFromJournal, storePendingVerification, upsertResendContact, verifyPendingCodes } from "../src/lib/subscribers";
 import { notifyNewJournalEntries } from "../src/lib/journal-notifications";
 import type { JournalEntry } from "../src/lib/journal";
 
@@ -17,39 +17,62 @@ test("verification codes are single-use, rate-limited, and failed contact creati
     const values = new Map<string, string>();
     let contactStatus = 404;
     let createStatus = 422;
+    const segmentMethods: string[] = [];
     t.mock.method(globalThis, "fetch", async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = String(input);
         if (url === "https://redis.test") {
             const command = JSON.parse(String(init?.body)) as (string | number)[];
-            const [operation, script, , key, argument] = command;
+            const [operation, script] = command;
             if (operation === "SET") {
                 values.set(String(command[1]), String(command[2]));
                 return Response.json({ result: "OK" });
             }
+            if (operation === "GET") return Response.json({ result: values.get(String(command[1])) ?? null });
             if (operation === "EVAL" && String(script).includes("INCR")) {
+                const key = command[3];
                 const count = Number(values.get(String(key)) ?? "0") + 1;
                 values.set(String(key), String(count));
                 return Response.json({ result: count });
             }
             if (operation === "EVAL" && String(script).includes("GET")) {
-                const valid = values.get(String(key)) === argument;
-                if (valid) values.delete(String(key));
+                const keyCount = Number(command[2]);
+                const keys = command.slice(3, 3 + keyCount).map(String);
+                const argumentsList = command.slice(3 + keyCount).map(String);
+                const valid = keys.every((key, index) => values.get(key) === argumentsList[index]);
+                if (valid) keys.forEach((key) => values.delete(key));
                 return Response.json({ result: valid ? 1 : 0 });
             }
             throw new Error("Unexpected Redis command");
         }
         if (url === "https://api.resend.com/contacts") return Response.json({}, { status: createStatus });
-        if (url.includes("/segments/")) return Response.json({});
+        if (url.includes("/segments/")) {
+            segmentMethods.push(init?.method ?? "GET");
+            return Response.json({});
+        }
         if (url.startsWith("https://api.resend.com/contacts/")) {
-            return Response.json({}, { status: init?.method === "PATCH" ? 200 : contactStatus });
+            return Response.json(
+                init?.method === "PATCH" ? {} : { unsubscribed: false },
+                { status: init?.method === "PATCH" || init?.method === "DELETE" ? 200 : contactStatus }
+            );
         }
         throw new Error(`Unexpected request: ${url}`);
     });
 
     await storePendingVerification("Test@Example.com", "123456");
-    assert.equal((await verifyPendingCode("test@example.com", "000000")).valid, false);
-    assert.equal((await verifyPendingCode("test@example.com", "123456")).valid, true);
-    assert.equal((await verifyPendingCode("test@example.com", "123456")).valid, false);
+    const subscriptionCode = [{ email: "test@example.com", code: "123456", purpose: "subscribe" as const }];
+    assert.equal((await verifyPendingCodes([{ ...subscriptionCode[0], code: "000000" }])).valid, false);
+    assert.equal((await verifyPendingCodes(subscriptionCode)).valid, true);
+    assert.equal((await verifyPendingCodes(subscriptionCode)).valid, false);
+    await storePendingVerification("test@example.com", "234567", "replace-current");
+    await storePendingVerification("new@example.com", "345678", "replace-new");
+    assert.equal((await verifyPendingCodes([
+        { email: "test@example.com", code: "234567", purpose: "replace-current" },
+        { email: "new@example.com", code: "000000", purpose: "replace-new" },
+    ])).valid, false);
+    assert.equal((await verifyPendingCodes([
+        { email: "test@example.com", code: "234567", purpose: "replace-current" },
+        { email: "new@example.com", code: "345678", purpose: "replace-new" },
+    ])).valid, true);
     assert.equal((await checkRateLimit("email", 1, 60000)).ok, true);
     assert.equal((await checkRateLimit("email", 1, 60000)).ok, false);
     await assert.rejects(upsertResendContact("test@example.com"), /could not be confirmed/);
@@ -57,6 +80,10 @@ test("verification codes are single-use, rate-limited, and failed contact creati
     await upsertResendContact("test@example.com");
     contactStatus = 200;
     await upsertResendContact("test@example.com");
+    assert.equal(await isResendContactSubscribed("test@example.com"), true);
+    await removeResendContactFromJournal("test@example.com");
+    assert.equal(await isResendContactSubscribed("test@example.com"), false);
+    assert.deepEqual(segmentMethods, ["POST", "POST", "DELETE"]);
 });
 
 test("only new articles are announced, and a lost send response does not resend a queued broadcast", async (t) => {

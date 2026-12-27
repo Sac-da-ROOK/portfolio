@@ -16,8 +16,6 @@ export type ProjectData = {
         checked: string;
         highlights: { title: string; description: string; lines: string }[];
     };
-    screenshot: string;
-    gallery: string[];
     cardScreenshots?: { src: string; alt: string }[];
     featured?: boolean;
     overview: string;
@@ -49,7 +47,6 @@ export type ProjectData = {
     challenges: string[];
     learnings: string[];
     nextSteps: string[];
-    screenshots?: string[];
 };
 
 export const projects: ProjectData[] = [
@@ -74,12 +71,6 @@ export const projects: ProjectData[] = [
                 { title: "Timer and reset", description: "Resets the test state and runs the countdown, updating live metrics each second.", lines: "L345-L385" },
             ],
         },
-        screenshot: "/images/featured/ultimate-type-1.svg",
-        gallery: [
-            "/images/featured/ultimate-type-1.svg",
-            "/images/featured/ultimate-type-2.svg",
-            "/images/featured/ultimate-type-3.svg"
-        ],
         cardScreenshots: [
             { src: "/gallery/ultimatetype-achievements.png", alt: "UltimateType achievements screen" },
             { src: "/gallery/ultimatetype-results.png", alt: "UltimateType typing test results and speed chart" },
@@ -153,12 +144,6 @@ export const projects: ProjectData[] = [
                 { title: "Answer validation", description: "Checks the submitted answer and updates the practice statistics.", lines: "L634-L666" },
             ],
         },
-        screenshot: "/images/featured/global-route-navigator-1.svg",
-        gallery: [
-            "/images/featured/global-route-navigator-1.svg",
-            "/images/featured/global-route-navigator-2.svg",
-            "/images/featured/math-sprint-arena-1.svg"
-        ],
         cardScreenshots: [
             { src: "/gallery/omnimath-past-responses.png", alt: "OmniMath past responses with correct and incorrect answers" },
             { src: "/gallery/omnimath-streak-accuracy.png", alt: "OmniMath streak and accuracy display" },
@@ -220,12 +205,6 @@ export const projects: ProjectData[] = [
                 { title: "Difficulty and scoring", description: "Validates answers and combines difficulty with a streak multiplier to award points.", lines: "L942-L981" },
             ],
         },
-        screenshot: "/images/featured/math-sprint-arena-2.svg",
-        gallery: [
-            "/images/featured/math-sprint-arena-2.svg",
-            "/images/featured/math-sprint-arena-1.svg",
-            "/images/featured/math-sprint-arena-3.svg"
-        ],
         cardScreenshots: [
             { src: "/gallery/math-sprint-practice.png", alt: "MathSprint Arena timed multiplication practice" },
             { src: "/gallery/math-sprint-leaderboard.png", alt: "MathSprint Arena leaderboard and recent runs" },
@@ -278,11 +257,10 @@ export const projects: ProjectData[] = [
         tags: ["Next.js", "TypeScript", "Design"],
         href: "https://aarushsrivastava.me",
         repo: "https://github.com/Sac-da-ROOK/portfolio",
-        screenshot: "/images/featured/ultimate-type-1.svg",
-        gallery: [
-            "/images/featured/ultimate-type-1.svg",
-            "/images/featured/ultimate-type-2.svg",
-            "/images/featured/ultimate-type-3.svg"
+        cardScreenshots: [
+            { src: "/gallery/portfolio-home.png", alt: "Portfolio homepage introducing the student STEM portfolio" },
+            { src: "/gallery/portfolio-projects.png", alt: "Portfolio project archive and featured project cards" },
+            { src: "/gallery/portfolio-journal.png", alt: "Portfolio Lab Journal and subject index" }
         ],
         overview:
             "My portfolio is the central representation of my work, ideas, and engineering direction. It synthesizes the projects, skills, and thinking behind my work into a cohesive digital identity.",
@@ -329,11 +307,10 @@ export const projects: ProjectData[] = [
         tags: ["Electron", "React", "TypeScript", "Tailwind CSS"],
         href: "https://personal-browser.vercel.app",
         repo: "https://github.com/Sac-da-ROOK/personal-browser",
-        screenshot: "/images/featured/global-route-navigator-1.svg",
-        gallery: [
-            "/images/featured/global-route-navigator-1.svg",
-            "/images/featured/global-route-navigator-2.svg",
-            "/images/featured/ultimate-type-3.svg"
+        cardScreenshots: [
+            { src: "/gallery/browser-tabs.png", alt: "Personal Browser web preview with multiple tabs" },
+            { src: "/gallery/browser-bookmarks.png", alt: "Personal Browser web preview showing the planned bookmarks panel" },
+            { src: "/gallery/browser-workspace.png", alt: "Personal Browser web preview showing the planned workspace panel" }
         ],
         overview:
             "Personal Browser is a concept project centered on building a more focused and intentional browsing experience. The current working architecture is Electron-based with a React interface, not a basic HTML/CSS mockup or an AI-first browser system.",
@@ -392,11 +369,10 @@ export const projects: ProjectData[] = [
         tags: ["Game", "JavaScript", "Canvas"],
         href: "https://basic-arcade.vercel.app",
         repo: "https://github.com/Sac-da-ROOK/basic-arcade",
-        screenshot: "/images/featured/math-sprint-arena-2.svg",
-        gallery: [
-            "/images/featured/math-sprint-arena-2.svg",
-            "/images/featured/math-sprint-arena-3.svg",
-            "/images/featured/ultimate-type-1.svg"
+        cardScreenshots: [
+            { src: "/gallery/basic-arcade-menu.png", alt: "Basic Arcade game selection menu" },
+            { src: "/gallery/basic-arcade-pong-setup.png", alt: "Basic Arcade Pong game setup" },
+            { src: "/gallery/basic-arcade-pong.png", alt: "Basic Arcade Pong game against the computer" }
         ],
         overview:
             "Basic Arcade is an experimental arcade project focused on creating fast, fun interactions with a friendly and readable interface. The aim is to make simple game mechanics feel polished and enjoyable.",
@@ -443,11 +419,10 @@ export const projects: ProjectData[] = [
         tags: ["Maps", "UI", "Logic"],
         href: "https://global-route-navigator-lilac.vercel.app",
         repo: "https://github.com/Sac-da-ROOK/global-route-navigator",
-        screenshot: "/images/featured/global-route-navigator-2.svg",
-        gallery: [
-            "/images/featured/global-route-navigator-2.svg",
-            "/images/featured/global-route-navigator-1.svg",
-            "/images/featured/ultimate-type-2.svg"
+        cardScreenshots: [
+            { src: "/gallery/route-planner.png", alt: "Global Route Navigator route planner and map" },
+            { src: "/gallery/route-multi-stop.png", alt: "Route planner with a cycling mode and an additional stop" },
+            { src: "/gallery/route-saved.png", alt: "Global Route Navigator saved trips panel" }
         ],
         overview:
             "Global Route Navigator was built as an exploration in structured route planning. The idea was to make decision-making easier by bringing clarity, structure, and route visibility into one interface.",
@@ -494,11 +469,10 @@ export const projects: ProjectData[] = [
         tags: ["Visualization", "UI", "Logic"],
         href: "https://dynamic-diagram-jade.vercel.app",
         repo: "https://github.com/Sac-da-ROOK/dynamic-diagram",
-        screenshot: "/images/featured/ultimate-type-2.svg",
-        gallery: [
-            "/images/featured/ultimate-type-2.svg",
-            "/images/featured/ultimate-type-3.svg",
-            "/images/featured/ultimate-type-1.svg"
+        cardScreenshots: [
+            { src: "/gallery/diagram-geometry.png", alt: "Dynamic Diagram geometry tools and shapes" },
+            { src: "/gallery/diagram-flowchart.png", alt: "Dynamic Diagram flowchart tools and shapes" },
+            { src: "/gallery/diagram-logic.png", alt: "Dynamic Diagram logic gate tools" }
         ],
         overview:
             "Dynamic Diagram is a visualization project designed to make abstract relationships easier to understand. The idea is to turn dense information into a cleaner system of connected structure and motion.",
@@ -545,11 +519,10 @@ export const projects: ProjectData[] = [
         tags: ["Game Design", "Systems", "JavaScript"],
         href: "https://omni-adventure-engine.vercel.app",
         repo: "https://github.com/Sac-da-ROOK/omni-adventure-engine",
-        screenshot: "/images/featured/math-sprint-arena-3.svg",
-        gallery: [
-            "/images/featured/math-sprint-arena-3.svg",
-            "/images/featured/math-sprint-arena-1.svg",
-            "/images/featured/math-sprint-arena-2.svg"
+        cardScreenshots: [
+            { src: "/gallery/adventure-heroes.png", alt: "Omni Adventure Engine hero and companion selection" },
+            { src: "/gallery/adventure-worlds.png", alt: "Omni Adventure Engine realm selection and endings" },
+            { src: "/gallery/adventure-mission.png", alt: "Omni Adventure Engine castle mission and choices" }
         ],
         overview:
             "Omni Adventure Engine is a concept project exploring how a game world can become more modular, dynamic, and expressive through flexible progression systems. The idea is to create the skeleton for adventures that feel connected and alive.",
@@ -596,11 +569,10 @@ export const projects: ProjectData[] = [
         tags: ["Game", "Prototype", "JavaScript"],
         href: "https://arcade-prototype-beta.vercel.app",
         repo: "https://github.com/Sac-da-ROOK/arcade-prototype_beta",
-        screenshot: "/images/featured/math-sprint-arena-1.svg",
-        gallery: [
-            "/images/featured/math-sprint-arena-1.svg",
-            "/images/featured/math-sprint-arena-2.svg",
-            "/images/featured/math-sprint-arena-3.svg"
+        cardScreenshots: [
+            { src: "/gallery/arcade-beta-games.png", alt: "Arcade Prototype Beta game selection grid" },
+            { src: "/gallery/arcade-beta-snake.png", alt: "Arcade Prototype Beta Neon Snake start screen" },
+            { src: "/gallery/arcade-beta-pong.png", alt: "Arcade Prototype Beta Cyber Pong start screen" }
         ],
         overview:
             "Arcade Prototype Beta explores how a simple game can feel sharp and rewarding even in a small format. The concept is built around quick mechanics, physical feedback, and short challenge loops.",

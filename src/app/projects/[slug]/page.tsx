@@ -270,7 +270,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                                 </div>
                             </article>
 
-                            {project.gallery && project.gallery.length > 0 ? <ProjectGallery project={project} /> : null}
+                            <ProjectGallery project={project} />
 
                             <section className="mt-10 rounded-[2rem] border border-cyan-400/20 bg-[#0a1830]/80 p-5 sm:p-6">
                                 <div className="flex items-center justify-between gap-3">

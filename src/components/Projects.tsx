@@ -22,8 +22,6 @@ export default function Projects() {
                         detailPath={`/projects/${project.slug}`}
                         liveHref={project.href}
                         repo={project.repo}
-                        screenshot={project.screenshot}
-                        gallery={project.gallery}
                         cardScreenshots={project.cardScreenshots}
                         featured={project.featured}
                         delay={index * 90}

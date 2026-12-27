@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ProjectData } from "@/lib/projects";
+import ProjectCarousel from "./ProjectCarousel";
 
 type ProjectHeroProps = {
     project: ProjectData;
@@ -50,18 +50,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
                     </div>
                 </div>
 
-                <div className="glass-card overflow-hidden rounded-[2rem] p-1">
-                    <div className="relative h-64 w-full overflow-hidden rounded-[1.75rem] bg-slate-900/90 sm:h-72 lg:h-80">
-                        <Image
-                            src={project.screenshot}
-                            alt={`${project.title} screenshot`}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 1024px) 100vw, 640px"
-                            priority
-                        />
-                    </div>
-                </div>
+                <ProjectCarousel key={project.slug} title={project.title} images={project.cardScreenshots ?? []} />
             </div>
         </div>
     );

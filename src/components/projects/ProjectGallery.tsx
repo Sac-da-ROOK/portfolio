@@ -6,7 +6,7 @@ type ProjectGalleryProps = {
 };
 
 export default function ProjectGallery({ project }: ProjectGalleryProps) {
-    const images = project.gallery && project.gallery.length > 0 ? project.gallery : project.screenshots || [];
+    const images = project.cardScreenshots ?? [];
 
     if (images.length === 0) {
         return null;
@@ -22,9 +22,9 @@ export default function ProjectGallery({ project }: ProjectGalleryProps) {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {images.map((image, index) => (
-                    <div key={`${image}-${index}`} className="glass-card relative h-48 overflow-hidden rounded-[1.75rem] sm:h-56 lg:h-64">
-                        <Image src={image} alt={`${project.title} screenshot`} fill className="object-cover" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" />
+                {images.map((image) => (
+                    <div key={image.src} className="glass-card relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-slate-950">
+                        <Image src={image.src} alt={image.alt} fill className="object-contain" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw" />
                     </div>
                 ))}
             </div>

@@ -112,8 +112,6 @@ export default function Home() {
                   detailPath={`/projects/${project.slug}`}
                   liveHref={project.href || `/projects/${project.slug}`}
                   repo={project.repo}
-                  screenshot={project.screenshot}
-                  gallery={project.gallery}
                   cardScreenshots={project.cardScreenshots}
                   featured={project.featured}
                 />

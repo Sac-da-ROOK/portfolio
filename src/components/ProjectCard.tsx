@@ -14,8 +14,6 @@ type ProjectCardProps = {
     detailPath: string;
     liveHref: string;
     repo: string;
-    screenshot: string;
-    gallery?: string[];
     cardScreenshots?: { src: string; alt: string }[];
     featured?: boolean;
     delay?: number;
@@ -31,7 +29,6 @@ export default function ProjectCard({
     liveHref,
     repo,
     cardScreenshots = [],
-    screenshot,
     featured = false,
     delay = 0
 }: ProjectCardProps) {

@@ -31,12 +31,20 @@ export default function AllProjectsPage() {
                                         </p>
                                     </div>
 
-                                    <Link
-                                        href="/cs"
-                                        className="inline-flex items-center justify-center rounded-full border border-cyan-400/20 bg-[#0a1830]/80 px-5 py-3 text-sm font-medium text-cyan-100 transition hover:border-cyan-300/40 hover:bg-[#0d2340]"
-                                    >
-                                        ← Back to Computer Science
-                                    </Link>
+                                    <div className="flex flex-col gap-3">
+                                        <Link
+                                            href="/"
+                                            className="inline-flex items-center justify-center rounded-full border border-cyan-400/20 bg-[#0a1830]/80 px-5 py-3 text-sm font-medium text-cyan-100 transition hover:border-cyan-300/40 hover:bg-[#0d2340]"
+                                        >
+                                            ← Back to Main Portfolio
+                                        </Link>
+                                        <Link
+                                            href="/cs"
+                                            className="inline-flex items-center justify-center rounded-full border border-cyan-400/20 bg-[#0a1830]/80 px-5 py-3 text-sm font-medium text-cyan-100 transition hover:border-cyan-300/40 hover:bg-[#0d2340]"
+                                        >
+                                            ← Back to Computer Science
+                                        </Link>
+                                    </div>
                                 </div>
                             </div>
                         </div>

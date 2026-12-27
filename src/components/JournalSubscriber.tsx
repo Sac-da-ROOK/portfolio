@@ -192,7 +192,7 @@ export default function JournalSubscriber({ buttonText = 'Subscribe to new artic
                                 <p className="text-[11px] uppercase tracking-[0.24em] text-slate-600">The Lab Journal</p>
                                 <h3 id="journal-subscribe-title" className="mt-3 text-4xl font-semibold text-slate-900 sm:text-5xl">Subscribe</h3>
                                 <p className="mt-5 max-w-xl text-base leading-8 text-slate-700">
-                                    Subscribe to The Lab Journal to get notified whenever Aarush publishes something new. No spam — just new articles, technical notes, and thoughtful updates.
+                                    Subscribe to The Lab Journal to get notified whenever I publish something new. No spam — just new articles, technical notes, and thoughtful updates.
                                 </p>
                             </div>
 

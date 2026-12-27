@@ -7,6 +7,7 @@ import JournalArticleInteractions from "@/components/JournalArticleInteractions"
 import JournalComments from "@/components/JournalComments";
 import { formatJournalMeta, isNewJournalEntry, renderMarkdownToHtml, type JournalEntry } from "@/lib/journal";
 import { createEntryHref } from "@/lib/journal-reader";
+import { toLibraryItem } from "@/lib/journal-library";
 import { HOME_SCROLL_RESTORE_KEY } from "@/lib/home-scroll";
 
 type JournalReaderProps = {
@@ -26,6 +27,7 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
     const prevEntry = index > 0 ? entries[index - 1] : null;
     const nextEntry = index >= 0 && index < entries.length - 1 ? entries[index + 1] : null;
     const content = renderMarkdownToHtml(entry.content ?? entry.description);
+    const libraryItem = toLibraryItem(entry);
     const articleDateTime = formatJournalMeta(entry.date, entry.time, entry.content ?? entry.description);
     const isNew = isNewJournalEntry(entry.date, entry.time);
 
@@ -87,6 +89,7 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
                         <h1 className="mt-6 text-3xl font-semibold tracking-[-0.02em] text-slate-900 sm:text-4xl">
                             {entry.title}
                         </h1>
+                        <p className="mt-3 text-sm font-semibold text-slate-700">{libraryItem.subject} · {libraryItem.articleType} · {libraryItem.collection}</p>
 
                         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
                             {entry.description}

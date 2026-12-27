@@ -288,6 +288,21 @@ select,
   font-size: 0.9em;
 }
 
+.journal-markdown table {
+  display: block;
+  max-width: 100%;
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.journal-markdown th,
+.journal-markdown td {
+  border: 1px solid #94a3b8;
+  padding: 0.5rem;
+  text-align: left;
+}
+
 .ambient-orb {
   position: absolute;
   border-radius: 9999px;

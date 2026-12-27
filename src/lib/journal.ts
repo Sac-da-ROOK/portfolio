@@ -133,16 +133,26 @@ function escapeHtml(value: string) {
 
 function renderInlineMarkdown(value: string) {
     let html = escapeHtml(value);
+    const code: string[] = [];
+    html = html.replace(/`([^`\n]+)`/g, (_, contents: string) => {
+        code.push(`<code>${contents}</code>`);
+        return `\u0000${code.length - 1}\u0000`;
+    });
     html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img alt="$1" src="$2" class="journal-inline-image" />');
     html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+|\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
     html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     html = html.replace(/\*([^*]+)\*/g, "<em>$1</em>");
     html = html.replace(/_([^_]+)_/g, "<em>$1</em>");
-    return html;
+    return html.replace(/\u0000(\d+)\u0000/g, (_, index: string) => code[Number(index)]);
 }
 
 export function renderMarkdownToHtml(markdown: string) {
-    const blocks = (markdown || "").trim().split(/\n\s*\n/);
+    const fences: string[] = [];
+    const protectedMarkdown = (markdown || "").replace(/```[^\n]*\n[\s\S]*?```/g, (block) => {
+        fences.push(block);
+        return `\n\n\u0000FENCE${fences.length - 1}\u0000\n\n`;
+    });
+    const blocks = protectedMarkdown.trim().split(/\n\s*\n/);
     const htmlBlocks: string[] = [];
 
     for (const block of blocks) {
@@ -182,9 +192,19 @@ export function renderMarkdownToHtml(markdown: string) {
             continue;
         }
 
-        if (trimmed.startsWith("```")) {
-            const code = trimmed.replace(/^```[a-zA-Z]*\n?|```$/g, "").trim();
+        const fence = trimmed.match(/^\u0000FENCE(\d+)\u0000$/);
+        if (fence) {
+            const code = fences[Number(fence[1])].replace(/^```[^\n]*\n|```$/g, "").replace(/\n$/, "");
             htmlBlocks.push(`<pre><code>${escapeHtml(code)}</code></pre>`);
+            continue;
+        }
+
+        const lines = trimmed.split("\n");
+        if (lines.length >= 2 && /^\|?[\s:|-]+\|?\s*$/.test(lines[1]) && lines[0].includes("|")) {
+            const cells = (line: string) => line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+            const header = cells(lines[0]).map((cell) => `<th scope="col">${renderInlineMarkdown(cell)}</th>`).join("");
+            const rows = lines.slice(2).map((line) => `<tr>${cells(line).map((cell) => `<td>${renderInlineMarkdown(cell)}</td>`).join("")}</tr>`).join("");
+            htmlBlocks.push(`<table><thead><tr>${header}</tr></thead><tbody>${rows}</tbody></table>`);
             continue;
         }
 

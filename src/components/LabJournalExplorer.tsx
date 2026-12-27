@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { createEntryHref } from "@/lib/journal-reader";
 import { formatJournalMeta, getReadingTime, isNewJournalEntry, renderMarkdownToHtml, type JournalEntry } from "@/lib/journal";
 import { journalTopics } from "@/lib/journal-topics";
+import { curatedIds, originalReports, toLibraryItem } from "@/lib/journal-library";
 
 const articleToMarkdown = (entry: JournalEntry) => {
     const metadata = [
@@ -23,12 +24,10 @@ const articleToMarkdown = (entry: JournalEntry) => {
     return metadata.trim() + "\n";
 };
 
-const downloadEntry = (entry: JournalEntry) => {
-    const blob = new Blob([articleToMarkdown(entry)], { type: "text/markdown;charset=utf-8" });
+const downloadMarkdown = (content: string, fileName: string) => {
+    const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
-    const fileName = `${(entry.slug || entry.title).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`;
-
     link.href = url;
     link.download = fileName;
     document.body.appendChild(link);
@@ -37,53 +36,18 @@ const downloadEntry = (entry: JournalEntry) => {
     URL.revokeObjectURL(url);
 };
 
-const printEntry = (entry: JournalEntry) => {
-    const printWindow = window.open("", "_blank", "noopener,noreferrer");
-    if (!printWindow) {
-        return;
-    }
-
-    const content = renderMarkdownToHtml(entry.content ?? entry.description);
-    const articleMeta = formatJournalMeta(entry.date, entry.time, entry.content ?? entry.description);
-    const html = `<!doctype html>
-    <html>
-      <head>
-        <meta charset="utf-8" />
-        <title>${entry.title}</title>
-        <style>
-          body { font-family: Arial, sans-serif; color: #0f172a; background: #ffffff; margin: 32px; line-height: 1.7; }
-          article { page-break-inside: avoid; }
-          h1, h2, h3 { color: #111827; margin: 1.2em 0 0.6em; }
-          p, li { color: #1f2937; }
-          .meta { color: #475569; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
-          .description { color: #334155; font-size: 18px; margin-bottom: 18px; }
-          blockquote { border-left: 4px solid #fbbf24; padding-left: 16px; color: #374151; }
-          pre { background: #f8fafc; padding: 16px; border-radius: 12px; overflow: auto; }
-          ul, ol { padding-left: 1.5rem; }
-          @media print { .page-break { page-break-before: always; } .page-break:first-child { page-break-before: auto; } }
-        </style>
-      </head>
-      <body>
-        <article>
-          <div class="meta">${entry.category} • ${articleMeta || "Lab Journal"}</div>
-          <h1>${entry.title}</h1>
-          <p class="description">${entry.description}</p>
-          ${content}
-        </article>
-      </body>
-    </html>`;
-
-    printWindow.document.write(html);
-    printWindow.document.close();
-    printWindow.focus();
-    window.setTimeout(() => printWindow.print(), 250);
+const downloadEntry = (entry: JournalEntry) => {
+    downloadMarkdown(articleToMarkdown(entry), `${(entry.slug || entry.title).toLowerCase().replace(/[^a-z0-9]+/g, "-")}.md`);
 };
 
+const escapeHtml = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 const printEntries = (entries: JournalEntry[]) => {
-    const printWindow = window.open("", "_blank", "noopener,noreferrer");
+    const printWindow = window.open("", "_blank");
     if (!printWindow) {
+        window.alert("The print window was blocked. Allow pop-ups and try again.");
         return;
     }
+    printWindow.opener = null;
 
     const articles = entries
         .map((entry) => {
@@ -91,9 +55,9 @@ const printEntries = (entries: JournalEntry[]) => {
             const articleMeta = formatJournalMeta(entry.date, entry.time, entry.content ?? entry.description);
             return `
               <article class="page-break">
-                <div class="meta">${entry.category} • ${articleMeta || "Lab Journal"}</div>
-                <h1>${entry.title}</h1>
-                <p class="description">${entry.description}</p>
+                <div class="meta">${escapeHtml(entry.category)} • ${escapeHtml(articleMeta || "Lab Journal")}</div>
+                <h1>${escapeHtml(entry.title)}</h1>
+                <p class="description">${escapeHtml(entry.description)}</p>
                 ${content}
               </article>
             `;
@@ -104,10 +68,10 @@ const printEntries = (entries: JournalEntry[]) => {
     <html>
       <head>
         <meta charset="utf-8" />
+        <base href="${escapeHtml(window.location.origin)}/" />
         <title>Selected Lab Journal Articles</title>
         <style>
           body { font-family: Arial, sans-serif; color: #0f172a; background: #ffffff; margin: 32px; line-height: 1.7; }
-          article { page-break-inside: avoid; }
           .page-break { page-break-before: always; }
           .page-break:first-child { page-break-before: auto; }
           h1, h2, h3 { color: #111827; margin: 1.2em 0 0.6em; }
@@ -115,7 +79,13 @@ const printEntries = (entries: JournalEntry[]) => {
           .meta { color: #475569; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 18px; }
           .description { color: #334155; font-size: 18px; margin-bottom: 18px; }
           blockquote { border-left: 4px solid #fbbf24; padding-left: 16px; color: #374151; }
-          pre { background: #f8fafc; padding: 16px; border-radius: 12px; overflow: auto; }
+          pre { background: #f8fafc; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+          code { font-family: monospace; }
+          img { max-width: 100%; height: auto; }
+          table { border-collapse: collapse; max-width: 100%; }
+          th, td { border: 1px solid #64748b; padding: 6px; text-align: left; overflow-wrap: anywhere; }
+          a { color: #1d4ed8; overflow-wrap: anywhere; }
+          @media print { a[href]::after { content: " (" attr(href) ")"; font-size: 0.85em; } }
           ul, ol { padding-left: 1.5rem; }
         </style>
       </head>
@@ -127,7 +97,12 @@ const printEntries = (entries: JournalEntry[]) => {
     printWindow.document.write(html);
     printWindow.document.close();
     printWindow.focus();
-    window.setTimeout(() => printWindow.print(), 250);
+    const images = Array.from(printWindow.document.images);
+    const imagesReady = Promise.all(images.map((image) => image.complete ? Promise.resolve() : new Promise<void>((resolve) => {
+        image.addEventListener("load", () => resolve(), { once: true });
+        image.addEventListener("error", () => resolve(), { once: true });
+    })));
+    void Promise.race([imagesReady, new Promise<void>((resolve) => window.setTimeout(resolve, 3000))]).then(() => printWindow.print());
 };
 
 const shareEntry = async (entry: JournalEntry) => {
@@ -140,16 +115,18 @@ const shareEntry = async (entry: JournalEntry) => {
                 text: entry.description,
                 url: shareUrl,
             });
-            return;
-        } catch {
-            // Ignore share cancellation.
+            return "Share dialog opened.";
+        } catch (error) {
+            if (error instanceof Error && error.name === "AbortError") return "Sharing cancelled.";
         }
     }
 
     try {
         await navigator.clipboard.writeText(`${entry.title}\n${entry.description}\n${shareUrl}`);
+        return "Article link copied to the clipboard.";
     } catch {
         window.prompt("Copy this article link:", shareUrl);
+        return "Use the displayed link to share the article.";
     }
 };
 
@@ -167,16 +144,18 @@ const shareSelectedEntries = async (entries: JournalEntry[]) => {
                 text: "Selected articles from The Lab Journal",
                 files,
             });
-            return;
-        } catch {
-            // Fall back gracefully when sharing is cancelled or unsupported.
+            return "Share dialog opened.";
+        } catch (error) {
+            if (error instanceof Error && error.name === "AbortError") return "Sharing cancelled.";
         }
     }
 
     try {
         await navigator.clipboard.writeText(shareUrlList);
+        return "Article links copied to the clipboard.";
     } catch {
         window.prompt("Copy the selected article links:", shareUrlList);
+        return "Use the displayed links to share the articles.";
     }
 };
 
@@ -188,40 +167,48 @@ type LabJournalExplorerProps = {
 
 export default function LabJournalExplorer({ entries, featuredOnly = false, initialTopic }: LabJournalExplorerProps) {
     const [query, setQuery] = useState("");
-    const [activeCategory, setActiveCategory] = useState(
-        () => journalTopics.find((topic) => topic.id === initialTopic)?.label ?? "All"
-    );
+    const [activeTopic, setActiveTopic] = useState(() => journalTopics.find((topic) => topic.id === initialTopic)?.id ?? "");
+    const [subject, setSubject] = useState("All");
+    const [articleType, setArticleType] = useState("All");
+    const [collection, setCollection] = useState("All");
+    const [sort, setSort] = useState("newest");
+    const [page, setPage] = useState(1);
     const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+    const [shareStatus, setShareStatus] = useState("");
 
     const recentEntries = entries.slice(0, 3);
 
-    const categories = useMemo(() => {
-        const uniqueCategories = Array.from(new Set(entries.map((entry) => entry.category).filter(Boolean)));
-        return ["All", ...journalTopics.map((topic) => topic.label), ...uniqueCategories];
-    }, [entries]);
+    const library = useMemo(() => [...originalReports, ...entries.map(toLibraryItem)], [entries]);
+    const subjects = useMemo(() => Array.from(new Set(library.map((item) => item.subject))).sort(), [library]);
+    const articleTypes = useMemo(() => Array.from(new Set(library.map((item) => item.articleType))).sort(), [library]);
+    const curated = useMemo(() => curatedIds.flatMap((id) => {
+        const item = library.find((candidate) => candidate.id === id);
+        return item ? [item] : [];
+    }), [library]);
 
-    const filteredEntries = useMemo(() => {
+    const filteredItems = useMemo(() => {
         const normalizedQuery = query.trim().toLowerCase();
-
-        return entries.filter((entry) => {
-            const topic = journalTopics.find((item) => item.label === activeCategory);
-            const matchesCategory = activeCategory === "All"
-                || (topic
-                    ? topic.slugs.has(entry.slug)
-                    : entry.category === activeCategory);
-            if (!matchesCategory) {
-                return false;
-            }
-
-            if (!normalizedQuery) {
-                return true;
-            }
-
-            const searchText = [entry.title, entry.description, entry.category, ...entry.notes].join(" ").toLowerCase();
+        const topic = journalTopics.find((item) => item.id === activeTopic);
+        return library.filter((item) => {
+            if (topic && (!item.entry || !topic.slugs.has(item.entry.slug))) return false;
+            if (subject !== "All" && item.subject !== subject) return false;
+            if (articleType !== "All" && item.articleType !== articleType) return false;
+            if (collection !== "All" && item.collection !== collection) return false;
+            const searchText = [item.title, item.description, item.subject, item.articleType, item.collection, item.entry?.category, ...(item.entry?.notes ?? []), item.entry?.content].join(" ").toLowerCase();
             return searchText.includes(normalizedQuery);
+        }).sort((a, b) => {
+            if (sort === "subject") {
+                const subjectOrder = a.subject.localeCompare(b.subject);
+                if (subjectOrder) return subjectOrder;
+            }
+            const dateOrder = `${b.date ?? ""} ${b.time ?? ""}`.localeCompare(`${a.date ?? ""} ${a.time ?? ""}`);
+            return (sort === "oldest" ? -dateOrder : dateOrder) || a.title.localeCompare(b.title);
         });
-    }, [activeCategory, entries, query]);
-
+    }, [activeTopic, articleType, collection, library, query, sort, subject]);
+    const pageSize = 12;
+    const pageCount = Math.max(1, Math.ceil(filteredItems.length / pageSize));
+    const currentPage = Math.min(page, pageCount);
+    const visibleItems = filteredItems.slice((currentPage - 1) * pageSize, currentPage * pageSize);
     const selectedEntries = entries.filter((entry) => selectedSlugs.includes(entry.slug));
 
     const toggleEntrySelection = (slug: string) => {
@@ -230,19 +217,19 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
         );
     };
 
-    const selectVisibleEntries = () => {
-        const slugs = filteredEntries.map((entry) => entry.slug);
+    const selectMatchingEntries = () => {
+        const slugs = filteredItems.flatMap((item) => item.entry ? [item.entry.slug] : []);
         setSelectedSlugs((current) => Array.from(new Set([...current, ...slugs])));
     };
 
     const clearSelection = () => setSelectedSlugs([]);
 
-    const selectCategory = (category: string) => {
-        setActiveCategory(category);
+    const selectTopic = (topic: string) => {
+        setActiveTopic(topic);
+        setPage(1);
         const url = new URL(window.location.href);
-        const topic = journalTopics.find((item) => item.label === category);
         if (topic) {
-            url.searchParams.set("topic", topic.id);
+            url.searchParams.set("topic", topic);
         } else {
             url.searchParams.delete("topic");
         }
@@ -324,35 +311,71 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
         <>
             <div id="article-library" className="mt-12">
                 <div className="rounded-[2rem] border border-slate-900/10 bg-white/75 p-4 shadow-[8px_8px_0_rgba(15,23,42,0.04)] backdrop-blur-sm sm:p-6">
-                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                        <label className="relative block w-full max-w-xl">
-                            <span className="sr-only">Search journal entries</span>
+                    <div className="space-y-4">
+                        <label className="block">
+                            <span className="mb-1 block text-sm font-semibold text-slate-800">Search the library</span>
                             <input
                                 value={query}
-                                onChange={(event) => setQuery(event.target.value)}
+                                onChange={(event) => { setQuery(event.target.value); setPage(1); }}
                                 placeholder="Search articles, notes, and topics..."
-                                className="w-full rounded-full border border-slate-900/15 bg-slate-50 px-5 py-3 text-sm text-slate-900 outline-none transition focus:border-cyan-400 focus:bg-white"
+                                className="w-full rounded-xl border border-slate-900/15 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-cyan-400 focus:bg-white"
                             />
                         </label>
-
-                        <div className="flex flex-wrap gap-2">
-                            {categories.map((category) => (
-                                <button
-                                    key={category}
-                                    type="button"
-                                    onClick={() => selectCategory(category)}
-                                    aria-pressed={activeCategory === category}
-                                    className={`rounded-full border px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition ${activeCategory === category
-                                        ? "border-slate-900 bg-slate-900 text-amber-100"
-                                        : "border-slate-900/15 bg-white text-slate-700 hover:border-slate-900/25"
-                                        }`}
-                                >
-                                    {category}
-                                </button>
-                            ))}
+                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+                            <label className="text-sm font-semibold text-slate-800">Subject
+                                <select value={subject} onChange={(event) => { setSubject(event.target.value); setPage(1); }} className="mt-1 w-full rounded-xl border border-slate-900/20 bg-white p-3 font-normal">
+                                    <option value="All">All subjects</option>
+                                    {subjects.map((value) => <option key={value} value={value}>{value}</option>)}
+                                </select>
+                            </label>
+                            <label className="text-sm font-semibold text-slate-800">Article type
+                                <select value={articleType} onChange={(event) => { setArticleType(event.target.value); setPage(1); }} className="mt-1 w-full rounded-xl border border-slate-900/20 bg-white p-3 font-normal">
+                                    <option value="All">All types</option>
+                                    {articleTypes.map((value) => <option key={value} value={value}>{value}</option>)}
+                                </select>
+                            </label>
+                            <label className="text-sm font-semibold text-slate-800">Collection
+                                <select value={collection} onChange={(event) => { setCollection(event.target.value); setPage(1); }} className="mt-1 w-full rounded-xl border border-slate-900/20 bg-white p-3 font-normal">
+                                    <option value="All">All collections</option>
+                                    <option value="Original Work">Original Work</option>
+                                    <option value="Learning Notes">Learning Notes</option>
+                                </select>
+                            </label>
+                            <label className="text-sm font-semibold text-slate-800">Topic
+                                <select value={activeTopic} onChange={(event) => selectTopic(event.target.value)} className="mt-1 w-full rounded-xl border border-slate-900/20 bg-white p-3 font-normal">
+                                    <option value="">All topics</option>
+                                    {journalTopics.map((topic) => <option key={topic.id} value={topic.id}>{topic.label}</option>)}
+                                </select>
+                            </label>
+                            <label className="text-sm font-semibold text-slate-800">Sort by
+                                <select value={sort} onChange={(event) => { setSort(event.target.value); setPage(1); }} className="mt-1 w-full rounded-xl border border-slate-900/20 bg-white p-3 font-normal">
+                                    <option value="newest">Newest first</option>
+                                    <option value="oldest">Oldest first</option>
+                                    <option value="subject">Subject, then newest</option>
+                                </select>
+                            </label>
                         </div>
+                        <p className="text-sm leading-6 text-slate-700">Original Work links to completed project test reports. Learning Notes include explanations and proposed experiments, not necessarily completed investigations. Journal article selections persist across filters and pages; report links are not included in article exports.</p>
+                        <p role="status" className="text-sm font-semibold text-slate-800">{filteredItems.length} matching {filteredItems.length === 1 ? "item" : "items"}</p>
+                        <p role="status" className="text-sm text-slate-700">{shareStatus}</p>
                     </div>
                 </div>
+
+                {!query && subject === "All" && articleType === "All" && collection === "All" && !activeTopic ? (
+                    <section className="mt-8">
+                        <h2 className="text-2xl font-semibold text-slate-900">Best Articles: curated starting points</h2>
+                        <p className="mt-2 text-sm text-slate-700">A mix of documented testing and useful learning notes.</p>
+                        <div className="mt-4 grid gap-4 md:grid-cols-3">
+                            {curated.map((item) => (
+                                <Link key={item.id} href={item.href} className="rounded-2xl border border-slate-900/15 bg-amber-50 p-4 transition hover:bg-amber-100">
+                                    <p className="text-xs font-semibold text-amber-900">{item.collection} · {item.subject} · {item.articleType}</p>
+                                    <h3 className="mt-2 text-lg font-semibold text-slate-900">{item.title}</h3>
+                                    <p className="mt-2 text-sm leading-6 text-slate-700">{item.description}</p>
+                                </Link>
+                            ))}
+                        </div>
+                    </section>
+                ) : null}
 
                 {selectedEntries.length > 0 ? (
                     <div className="mt-6 flex flex-col gap-3 rounded-[1.75rem] border border-slate-900/15 bg-white/80 p-4 shadow-[8px_8px_0_rgba(15,23,42,0.04)] sm:flex-row sm:items-center sm:justify-between">
@@ -362,10 +385,10 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                         <div className="flex flex-wrap gap-2">
                             <button
                                 type="button"
-                                onClick={() => selectVisibleEntries()}
+                                onClick={selectMatchingEntries}
                                 className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-amber-50"
                             >
-                                Select All
+                                Select All Matching Articles
                             </button>
                             <button
                                 type="button"
@@ -390,7 +413,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                             </button>
                             <button
                                 type="button"
-                                onClick={() => void shareSelectedEntries(selectedEntries)}
+                                onClick={() => void shareSelectedEntries(selectedEntries).then(setShareStatus)}
                                 className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-amber-100 px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-amber-200"
                             >
                                 Share/Export Selected
@@ -403,11 +426,11 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                         <div className="flex flex-wrap gap-2">
                             <button
                                 type="button"
-                                onClick={() => selectVisibleEntries()}
-                                disabled={filteredEntries.length === 0}
+                                onClick={selectMatchingEntries}
+                                disabled={!filteredItems.some((item) => item.entry)}
                                 className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-white px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-amber-50 disabled:cursor-not-allowed disabled:opacity-50"
                             >
-                                Select All
+                                Select All Matching Articles
                             </button>
                             <button
                                 type="button"
@@ -420,13 +443,25 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                     </div>
                 )}
 
-                {filteredEntries.length === 0 ? (
+                {filteredItems.length === 0 ? (
                     <div className="mt-10 rounded-[2rem] border border-slate-900/10 bg-white/70 p-8 text-sm leading-7 text-slate-700">
                         No matching journal articles yet.
                     </div>
                 ) : (
                     <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-                        {filteredEntries.map((entry) => {
+                        {visibleItems.map((item) => {
+                            const entry = item.entry;
+                            if (!entry) {
+                                return (
+                                    <article key={item.id} className="rounded-[2rem] border border-slate-900/15 bg-amber-50 p-6">
+                                        <p className="text-xs font-semibold uppercase tracking-wide text-amber-900">{item.collection} · {item.subject} · {item.articleType}</p>
+                                        <h3 className="mt-4 text-2xl font-semibold text-slate-900">{item.title}</h3>
+                                        <p className="mt-4 text-sm leading-7 text-slate-700">{item.description}</p>
+                                        <p className="mt-4 text-sm text-slate-700">Completed checks: {item.date}. Follow the report for the method, results and limitations.</p>
+                                        <Link href={item.href} className="mt-6 inline-flex rounded-full border border-slate-900/15 bg-white px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-amber-100">Read test report →</Link>
+                                    </article>
+                                );
+                            }
                             const meta = formatJournalMeta(entry.date, entry.time, entry.content ?? entry.description);
                             const readingTime = getReadingTime(entry.content ?? entry.description);
                             const isNew = isNewJournalEntry(entry.date, entry.time);
@@ -438,7 +473,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                                     <div className="relative z-10">
                                         <div className="flex items-center justify-between gap-3">
                                             <span className="glass-chip rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-700">
-                                                {entry.category}
+                                                {item.subject}
                                             </span>
                                             <div className="flex items-center gap-2">
                                                 {isNew ? (
@@ -446,12 +481,13 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                                                         New
                                                     </span>
                                                 ) : null}
-                                                <span className="text-[11px] uppercase tracking-[0.22em] text-slate-500">{entry.format}</span>
+                                                <span className="text-[11px] uppercase tracking-[0.12em] text-slate-600">{item.articleType}</span>
                                             </div>
                                         </div>
 
                                         <h3 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-slate-900">{entry.title}</h3>
-                                        <p className="mt-4 text-sm leading-7 text-slate-700">{entry.description}</p>
+                                        <p className="mt-2 text-xs font-semibold text-slate-700">{item.collection}</p>
+                                        <p className="mt-4 text-sm leading-7 text-slate-700">{item.description}</p>
 
                                         {meta ? (
                                             <div className="mt-4">
@@ -485,7 +521,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => printEntry(entry)}
+                                                onClick={() => printEntries([entry])}
                                                 aria-label={`Print ${entry.title}`}
                                                 className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-white"
                                             >
@@ -493,7 +529,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                                             </button>
                                             <button
                                                 type="button"
-                                                onClick={() => void shareEntry(entry)}
+                                                onClick={() => void shareEntry(entry).then(setShareStatus)}
                                                 aria-label={`Share ${entry.title}`}
                                                 className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-white/80 px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-white"
                                             >
@@ -517,19 +553,18 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                         })}
                     </div>
                 )}
+                {pageCount > 1 ? (
+                    <nav aria-label="Article pages" className="mt-8 flex items-center justify-center gap-4">
+                        <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="rounded-full border border-slate-900/20 bg-white px-4 py-2 text-sm font-semibold text-slate-900 disabled:opacity-40">Previous</button>
+                        <span className="text-sm font-semibold text-slate-800">Page {currentPage} of {pageCount}</span>
+                        <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-full border border-slate-900/20 bg-white px-4 py-2 text-sm font-semibold text-slate-900 disabled:opacity-40">Next</button>
+                    </nav>
+                ) : null}
             </div>
-
-            <style>{`
-                @media print {
-                  body * { visibility: hidden; }
-                  .journal-print-area, .journal-print-area * { visibility: visible; }
-                  .journal-print-area { position: absolute; inset: 0; background: white; }
-                }
-            `}</style>
         </>
     );
 }
 
 const downloadEntries = (entries: JournalEntry[]) => {
-    entries.forEach((entry) => downloadEntry(entry));
+    downloadMarkdown(entries.map(articleToMarkdown).join("\n---\n\n"), "selected-lab-journal-articles.md");
 };

@@ -2,7 +2,7 @@ import type { ProjectTestReport as Report } from "@/lib/project-testing";
 
 export default function ProjectTestReport({ report }: { report: Report }) {
     return (
-        <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
+        <section id="test-report" className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
             <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">Test plan and observed results</h2>
             <p className="mt-4 text-base leading-7 !text-slate-100">{report.method}</p>
             <p className="mt-3 text-sm !text-slate-200">Test environment: {report.environment}</p>

@@ -5,7 +5,9 @@ import Section from "@/components/Section";
 import ProjectFooter from "@/components/projects/ProjectFooter";
 import ProjectGallery from "@/components/projects/ProjectGallery";
 import ProjectHero from "@/components/projects/ProjectHero";
+import ProjectTestReport from "@/components/projects/ProjectTestReport";
 import { getProjectBySlug, getProjectSlugs, metadataForProject, projects } from "@/lib/projects";
+import { projectTestReports } from "@/lib/project-testing";
 
 type ProjectPageProps = {
     params: Promise<{
@@ -53,6 +55,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     const learnings = project.learnings && project.learnings.length > 0 ? project.learnings : ["This section is still being documented. I will add what I learned from building this project later."];
     const nextVersion = project.nextSteps && project.nextSteps.length > 0 ? project.nextSteps : ["I will add future improvements and ideas for this project later."];
     const sourceSnapshot = project.sourceSnapshot;
+    const testReport = projectTestReports[project.slug];
     const relatedProjects = projects
         .filter((item) => item.slug !== project.slug)
         .slice(0, 3);
@@ -166,21 +169,21 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                                         ) : null}
                                     </section>
 
-                                    <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d1f2d] p-5 sm:p-6">
+                                    {!testReport ? <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d1f2d] p-5 sm:p-6">
                                         <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">Experiment / Build</h2>
                                         <p className="mt-4 max-w-3xl text-base leading-8 !text-slate-100 sm:text-lg">{experiment}</p>
-                                    </section>
+                                    </section> : null}
 
                                     <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2236] p-5 sm:p-6">
                                         <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">Results</h2>
-                                        <ul className="mt-4 max-w-3xl list-disc space-y-3 pl-6 text-base leading-8 !text-slate-100 sm:text-lg">
+                                        {testReport ? <p className="mt-4 max-w-3xl text-base leading-8 !text-slate-100 sm:text-lg">{testReport.summary}</p> : <ul className="mt-4 max-w-3xl list-disc space-y-3 pl-6 text-base leading-8 !text-slate-100 sm:text-lg">
                                             {results.map((item) => (
                                                 <li key={item}>{item}</li>
                                             ))}
-                                        </ul>
+                                        </ul>}
                                     </section>
 
-                                    <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
+                                    {testReport ? <ProjectTestReport report={testReport} /> : <><section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
                                         <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">What Failed</h2>
                                         <p className="mt-4 max-w-3xl text-base leading-8 !text-slate-100 sm:text-lg">{failure}</p>
                                         <ul className="mt-4 max-w-3xl list-disc space-y-3 pl-6 text-base leading-8 !text-slate-100 sm:text-lg">
@@ -198,6 +201,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                                             ))}
                                         </ul>
                                     </section>
+                                    </>}
 
                                     <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d1f2d] p-5 sm:p-6">
                                         <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">What I learned</h2>

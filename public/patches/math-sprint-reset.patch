@@ -1,0 +1,11 @@
+diff --git a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -801,6 +801,7 @@ function pauseGame(){
+ function resetGame(){
+     clearInterval(timer);
+     runActive=false; paused=false;
++    score=0; streak=0; totalQuestions=0; correctCount=0;
+     time = getStartingTime();
+     timeDisplayEl.style.color = 'inherit';
+     answerEl.disabled=true; answerEl.value=""; answerEl.blur();

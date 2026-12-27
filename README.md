@@ -19,6 +19,8 @@ The project records in `src/lib/projects.ts` are the source of truth for these l
 
 Run `npm run check:project-links` to check the listed repository and demo URLs, snapshot ranges, and whether featured demos still match their recorded HTML. HTTP failures or network access restrictions are reported rather than treated as success. For a project whose source is not public, leave `repo` empty and supply a demo only when one is available.
 
+The three featured case studies include dated test observations and limitations in `src/lib/project-testing.ts`. Tests using controlled in-memory values are labeled separately from normal live interactions. The [MathSprint reset patch](public/patches/math-sprint-reset.patch) was verified against its recorded source snapshot locally, not deployed. To use it, review the patch, download it, and run `git apply --check <path-to-patch>` followed by `git apply <path-to-patch>` from a checkout of the MathSprint repository at the recorded snapshot. Test and deploy that repository separately; the portfolio does not update the live app.
+
 ## Lab Journal subscriptions
 
 The journal signup uses Resend for verification emails and broadcasts, and Upstash Redis for short-lived verification codes, rate limits, and notification state. Both services must be configured before signup works. Use a Resend API key with permission to manage contacts and broadcasts, a verified sender domain, and a dedicated Resend segment for journal subscribers. The Resend test sender only delivers to the account owner's address.

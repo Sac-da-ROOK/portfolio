@@ -52,8 +52,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
     const whatChanged = project.whatChanged && project.whatChanged.length > 0 ? project.whatChanged : ["The first version exposed useful issues, and I revised the design based on testing and reflection."];
     const learnings = project.learnings && project.learnings.length > 0 ? project.learnings : ["This section is still being documented. I will add what I learned from building this project later."];
     const nextVersion = project.nextSteps && project.nextSteps.length > 0 ? project.nextSteps : ["I will add future improvements and ideas for this project later."];
-    const sourceCode = project.sourceCode || project.githubUrl || project.repo || "https://github.com/Sac-da-ROOK";
-
+    const sourceSnapshot = project.sourceSnapshot;
     const relatedProjects = projects
         .filter((item) => item.slug !== project.slug)
         .slice(0, 3);
@@ -220,12 +219,43 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
                                     <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
                                         <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">Source Code</h2>
-                                        <div className="mt-4 flex flex-wrap items-center gap-3">
-                                            <a href={sourceCode} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full border border-cyan-300/30 bg-gradient-to-r from-cyan-500/20 via-sky-500/15 to-emerald-500/20 px-4 py-2.5 text-sm font-semibold text-cyan-50 transition hover:border-cyan-200/50 hover:from-cyan-500/30 hover:to-emerald-500/30">
-                                                View GitHub Repository
-                                            </a>
-                                        </div>
+                                        {project.repo ? (
+                                            <div className="mt-4 flex flex-wrap items-center gap-3">
+                                                <a href={project.repo} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center rounded-full border border-cyan-300/30 bg-gradient-to-r from-cyan-500/20 via-sky-500/15 to-emerald-500/20 px-4 py-2.5 text-sm font-semibold text-cyan-50 transition hover:border-cyan-200/50 hover:from-cyan-500/30 hover:to-emerald-500/30">
+                                                    View GitHub Repository
+                                                </a>
+                                                {sourceSnapshot ? (
+                                                    <a href={`${project.repo}/tree/${sourceSnapshot.commit}`} target="_blank" rel="noreferrer" className="text-sm font-semibold !text-cyan-100 underline underline-offset-4">
+                                                        View source snapshot ({sourceSnapshot.commit.slice(0, 7)})
+                                                    </a>
+                                                ) : null}
+                                            </div>
+                                        ) : (
+                                            <p className="mt-4 text-base leading-7 !text-slate-100">Source code is not publicly available.{project.href ? " The live demo is linked above." : ""}</p>
+                                        )}
+                                        <p className="mt-4 text-sm leading-7 !text-slate-200">
+                                            Source last updated: {sourceSnapshot?.sourceUpdated ?? "Not recorded"}.
+                                            {" "}{sourceSnapshot
+                                                ? `Demo: HTTP 200 on ${sourceSnapshot.checked}, when its HTML matched this source snapshot. The deployment commit has not been independently confirmed.`
+                                                : project.href
+                                                    ? "Demo: Link provided; current availability has not been recorded."
+                                                    : "Demo: Not listed."}
+                                        </p>
                                     </section>
+
+                                    {project.repo && sourceSnapshot ? (
+                                        <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
+                                            <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">Implementation Highlights</h2>
+                                            <ul className="mt-4 space-y-4">
+                                                {sourceSnapshot.highlights.map((highlight) => (
+                                                    <li key={highlight.title} className="text-base leading-7 !text-slate-100">
+                                                        <a href={`${project.repo}/blob/${sourceSnapshot.commit}/index.html#${highlight.lines}`} target="_blank" rel="noreferrer" className="font-semibold !text-cyan-100 underline underline-offset-4">{highlight.title} — index.html</a>
+                                                        <p className="mt-1">{highlight.description}</p>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </section>
+                                    ) : null}
 
                                     <section className="rounded-[1.5rem] border border-cyan-400/15 bg-[#0d2431] p-5 sm:p-6">
                                         <h2 className="text-2xl font-semibold tracking-[-0.03em] !text-cyan-100 sm:text-3xl">Core features</h2>

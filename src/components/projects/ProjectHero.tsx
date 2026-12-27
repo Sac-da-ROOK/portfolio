@@ -7,8 +7,6 @@ type ProjectHeroProps = {
 };
 
 export default function ProjectHero({ project }: ProjectHeroProps) {
-    const githubUrl = project.githubUrl || project.repo;
-
     return (
         <div className="relative overflow-hidden rounded-[2.25rem] border border-cyan-400/20 bg-[#0a1325] p-6 shadow-[0_18px_40px_rgba(8,47,73,0.18)] sm:p-8 lg:p-10">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
@@ -39,14 +37,16 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
                                 Visit Live App
                             </Link>
                         ) : null}
-                        <Link
-                            href={githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-11 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-100 transition duration-300 hover:border-cyan-200/60 hover:bg-cyan-500/20 hover:text-white"
-                        >
-                            View GitHub
-                        </Link>
+                        {project.repo ? (
+                            <Link
+                                href={project.repo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex min-h-11 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-5 py-3 text-sm font-semibold !text-cyan-100 transition duration-300 hover:border-cyan-200/60 hover:bg-cyan-500/20 hover:!text-white"
+                            >
+                                View GitHub
+                            </Link>
+                        ) : null}
                     </div>
                 </div>
 

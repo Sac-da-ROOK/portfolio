@@ -132,9 +132,11 @@ export default function ProjectCard({
                             <Link href={liveHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-sky-200/30 bg-sky-300/10 px-4 py-2 text-sm font-semibold text-sky-50 ui-transition hover:border-sky-100/50 hover:bg-sky-300/15 hover:text-white">
                                 Live Demo
                             </Link>
-                            <Link href={repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-blue-200/30 bg-blue-300/10 px-4 py-2 text-sm font-semibold text-blue-50 ui-transition hover:border-blue-100/50 hover:bg-blue-300/15 hover:text-white">
-                                GitHub
-                            </Link>
+                            {repo ? (
+                                <Link href={repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-blue-200/30 bg-blue-300/10 px-4 py-2 text-sm font-semibold text-blue-50 ui-transition hover:border-blue-100/50 hover:bg-blue-300/15 hover:text-white">
+                                    GitHub
+                                </Link>
+                            ) : null}
                         </div>
                         <button
                             type="button"

@@ -1,5 +1,24 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Project source mapping
+
+The project records in `src/lib/projects.ts` are the source of truth for these links. Update this table when changing them. The featured snapshots below matched the live HTML and their demos returned HTTP 200 on 2026-12-27; this does not independently identify the deployment commit. A dash means no demo or version is currently listed in the portfolio.
+
+| Project ID | Portfolio page | Repository | Demo | Source snapshot |
+| --- | --- | --- | --- | --- |
+| ultimatetype | `/projects/ultimatetype` | [ultimate-type](https://github.com/Sac-da-ROOK/ultimate-type) | [Demo](https://ultimate-type.vercel.app) | [e0fa136](https://github.com/Sac-da-ROOK/ultimate-type/tree/e0fa136244f566afb4090998d5b3ec975fedb725) |
+| omnimath | `/projects/omnimath` | [Omnimath](https://github.com/Sac-da-ROOK/Omnimath) | [Demo](https://omnimath-rho.vercel.app) | [0ab89c4](https://github.com/Sac-da-ROOK/Omnimath/tree/0ab89c40f5af7b157ba960e6aa43ab797a2d8e59) |
+| mathsprint | `/projects/mathsprint` | [math-sprint-arena](https://github.com/Sac-da-ROOK/math-sprint-arena) | [Demo](https://math-sprint-arena.vercel.app) | [29f898b](https://github.com/Sac-da-ROOK/math-sprint-arena/tree/29f898b6a6a6b9eafb72d6b29bbb2c837532e884) |
+| portfolio | `/projects/portfolio` | [portfolio](https://github.com/Sac-da-ROOK/portfolio) | [Demo](https://aarushsrivastava.me) | — |
+| personal-browser | `/projects/personal-browser` | [personal-browser](https://github.com/Sac-da-ROOK/personal-browser) | [Web interface demo](https://personal-browser.vercel.app) | — |
+| basic-arcade | `/projects/basic-arcade` | [basic-arcade](https://github.com/Sac-da-ROOK/basic-arcade) | [Demo](https://basic-arcade.vercel.app) | — |
+| global-route-navigator | `/projects/global-route-navigator` | [global-route-navigator](https://github.com/Sac-da-ROOK/global-route-navigator) | [Demo](https://global-route-navigator-lilac.vercel.app) | — |
+| dynamic-diagram | `/projects/dynamic-diagram` | [dynamic-diagram](https://github.com/Sac-da-ROOK/dynamic-diagram) | [Demo](https://dynamic-diagram-jade.vercel.app) | — |
+| omni-adventure-engine | `/projects/omni-adventure-engine` | [omni-adventure-engine](https://github.com/Sac-da-ROOK/omni-adventure-engine) | [Demo](https://omni-adventure-engine.vercel.app) | — |
+| arcade-prototype-beta | `/projects/arcade-prototype-beta` | [arcade-prototype_beta](https://github.com/Sac-da-ROOK/arcade-prototype_beta) | [Demo](https://arcade-prototype-beta.vercel.app) | — |
+
+Run `npm run check:project-links` to check the listed repository and demo URLs, snapshot ranges, and whether featured demos still match their recorded HTML. HTTP failures or network access restrictions are reported rather than treated as success. For a project whose source is not public, leave `repo` empty and supply a demo only when one is available.
+
 ## Lab Journal subscriptions
 
 The journal signup uses Resend for verification emails and broadcasts, and Upstash Redis for short-lived verification codes, rate limits, and notification state. Both services must be configured before signup works. Use a Resend API key with permission to manage contacts and broadcasts, a verified sender domain, and a dedicated Resend segment for journal subscribers. The Resend test sender only delivers to the account owner's address.

@@ -6,8 +6,6 @@ type ProjectSummaryProps = {
 };
 
 export default function ProjectSummary({ project }: ProjectSummaryProps) {
-    const githubUrl = project.githubUrl || project.repo;
-
     return (
         <aside className="rounded-[2rem] border border-cyan-400/15 bg-[#0a1830]/80 p-6 shadow-[0_16px_32px_rgba(8,47,73,0.16)] sm:p-8">
             <div>
@@ -54,9 +52,11 @@ export default function ProjectSummary({ project }: ProjectSummaryProps) {
                         Live Demo
                     </Link>
                 ) : null}
-                <Link href={githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-cyan-400/20 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:border-cyan-400/30 hover:bg-slate-900/95 hover:text-cyan-200">
-                    GitHub
-                </Link>
+                {project.repo ? (
+                    <Link href={project.repo} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-cyan-400/20 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white transition duration-300 hover:border-cyan-400/30 hover:bg-slate-900/95 hover:text-cyan-200">
+                        GitHub
+                    </Link>
+                ) : null}
             </div>
         </aside>
     );

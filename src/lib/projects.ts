@@ -10,7 +10,12 @@ export type ProjectData = {
     tags: string[];
     href: string;
     repo: string;
-    githubUrl: string;
+    sourceSnapshot?: {
+        commit: string;
+        sourceUpdated: string;
+        checked: string;
+        highlights: { title: string; description: string; lines: string }[];
+    };
     screenshot: string;
     gallery: string[];
     cardScreenshots?: { src: string; alt: string }[];
@@ -44,7 +49,6 @@ export type ProjectData = {
     challenges: string[];
     learnings: string[];
     nextSteps: string[];
-    sourceCode?: string;
     screenshots?: string[];
 };
 
@@ -60,8 +64,16 @@ export const projects: ProjectData[] = [
         status: "Production",
         tags: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
         href: "https://ultimate-type.vercel.app",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        repo: "https://github.com/Sac-da-ROOK/ultimate-type",
+        sourceSnapshot: {
+            commit: "e0fa136244f566afb4090998d5b3ec975fedb725",
+            sourceUpdated: "2026-06-08",
+            checked: "2026-12-27",
+            highlights: [
+                { title: "Speed and accuracy", description: "Compares typed characters with target words and calculates WPM and accuracy.", lines: "L275-L294" },
+                { title: "Timer and reset", description: "Resets the test state and runs the countdown, updating live metrics each second.", lines: "L345-L385" },
+            ],
+        },
         screenshot: "/images/featured/ultimate-type-1.svg",
         gallery: [
             "/images/featured/ultimate-type-1.svg",
@@ -90,7 +102,7 @@ export const projects: ProjectData[] = [
             frontend: ["HTML", "JavaScript"],
             styling: ["Tailwind CSS via CDN"],
             backend: ["None"],
-            storage: ["None publicly configured"],
+            storage: ["Browser local storage"],
             tooling: ["Static frontend build"],
             testing: ["Not publicly documented in the deployed source"],
             hosting: ["Vercel static deployment"]
@@ -129,10 +141,18 @@ export const projects: ProjectData[] = [
         details:
             "I designed an interactive math study flow around approachable explanations and quick checks, using structure and feedback to reduce the intimidation of abstract topics. The goal was to make difficult ideas feel more concrete and easier to revisit over time.",
         status: "Active",
-        tags: ["Next.js", "React", "Education"],
+        tags: ["HTML", "JavaScript", "Education"],
         href: "https://omnimath-rho.vercel.app",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        repo: "https://github.com/Sac-da-ROOK/Omnimath",
+        sourceSnapshot: {
+            commit: "0ab89c40f5af7b157ba960e6aa43ab797a2d8e59",
+            sourceUpdated: "2026-06-08",
+            checked: "2026-12-27",
+            highlights: [
+                { title: "Question generation", description: "Chooses a problem template for the selected level and operation.", lines: "L608-L632" },
+                { title: "Answer validation", description: "Checks the submitted answer and updates the practice statistics.", lines: "L634-L666" },
+            ],
+        },
         screenshot: "/images/featured/global-route-navigator-1.svg",
         gallery: [
             "/images/featured/global-route-navigator-1.svg",
@@ -156,7 +176,7 @@ export const projects: ProjectData[] = [
             "I focused on a structured study flow with concept explanations, interactive practice, and a layout that reduces distraction so the learner can stay centered on the material.",
         result:
             "The project functions as an interactive education experience with a clear interface and a strong emphasis on making math learning more approachable.",
-        techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+        techStack: ["HTML", "CSS", "JavaScript", "Tailwind CSS via CDN"],
         features: [
             "Concept cards that break topics into approachable steps.",
             "Interactive practice modules with instant validation.",
@@ -190,8 +210,16 @@ export const projects: ProjectData[] = [
         status: "Live",
         tags: ["JavaScript", "Game", "Web"],
         href: "https://math-sprint-arena.vercel.app",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        repo: "https://github.com/Sac-da-ROOK/math-sprint-arena",
+        sourceSnapshot: {
+            commit: "29f898b6a6a6b9eafb72d6b29bbb2c837532e884",
+            sourceUpdated: "2026-06-08",
+            checked: "2026-12-27",
+            highlights: [
+                { title: "Question generation", description: "Selects a question generator based on the chosen math mode.", lines: "L737-L746" },
+                { title: "Difficulty and scoring", description: "Validates answers and combines difficulty with a streak multiplier to award points.", lines: "L942-L981" },
+            ],
+        },
         screenshot: "/images/featured/math-sprint-arena-2.svg",
         gallery: [
             "/images/featured/math-sprint-arena-2.svg",
@@ -249,8 +277,7 @@ export const projects: ProjectData[] = [
         status: "Portfolio",
         tags: ["Next.js", "TypeScript", "Design"],
         href: "https://aarushsrivastava.me",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        repo: "https://github.com/Sac-da-ROOK/portfolio",
         screenshot: "/images/featured/ultimate-type-1.svg",
         gallery: [
             "/images/featured/ultimate-type-1.svg",
@@ -300,9 +327,8 @@ export const projects: ProjectData[] = [
             "This project is best understood as an Electron desktop application with a React/TypeScript interface and Tailwind-based styling. The working build centers on a focused browser shell, tab-like navigation, and a cleaner interface design; any AI assistance or advanced automation remains future work rather than the current shipped behavior.",
         status: "Concept / Desktop prototype",
         tags: ["Electron", "React", "TypeScript", "Tailwind CSS"],
-        href: "",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        href: "https://personal-browser.vercel.app",
+        repo: "https://github.com/Sac-da-ROOK/personal-browser",
         screenshot: "/images/featured/global-route-navigator-1.svg",
         gallery: [
             "/images/featured/global-route-navigator-1.svg",
@@ -327,10 +353,10 @@ export const projects: ProjectData[] = [
             storage: ["None publicly configured"],
             tooling: ["Desktop app build tooling", "UI component tooling"],
             testing: ["Not publicly documented as core to the current implementation"],
-            hosting: ["Desktop application, not web-hosted"]
+            hosting: ["Desktop application; web-hosted interface demo"]
         },
         architectureNote:
-            "This is a desktop application prototype, not a hosted web site. The current, working implementation is centered on Electron + React + TypeScript; AI features, automation, and more advanced browser capabilities remain planned ideas rather than part of the working build.",
+            "This is an Electron desktop application prototype with a separately hosted web interface demo. The web demo may not include all desktop functionality. The current implementation is centered on Electron + React + TypeScript; AI features, automation, and more advanced browser capabilities remain planned ideas rather than part of the working build.",
         lastReviewed: "2026-11-14",
         features: [
             "Minimal desktop layout that reduces UI clutter.",
@@ -364,9 +390,8 @@ export const projects: ProjectData[] = [
             "A lightweight arcade collection built around simple interaction loops and accessible gameplay.",
         status: "Prototype",
         tags: ["Game", "JavaScript", "Canvas"],
-        href: "",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        href: "https://basic-arcade.vercel.app",
+        repo: "https://github.com/Sac-da-ROOK/basic-arcade",
         screenshot: "/images/featured/math-sprint-arena-2.svg",
         gallery: [
             "/images/featured/math-sprint-arena-2.svg",
@@ -416,9 +441,8 @@ export const projects: ProjectData[] = [
             "A navigation-focused project centered on route clarity, planning logic, and efficient user flow.",
         status: "Concept",
         tags: ["Maps", "UI", "Logic"],
-        href: "",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        href: "https://global-route-navigator-lilac.vercel.app",
+        repo: "https://github.com/Sac-da-ROOK/global-route-navigator",
         screenshot: "/images/featured/global-route-navigator-2.svg",
         gallery: [
             "/images/featured/global-route-navigator-2.svg",
@@ -468,9 +492,8 @@ export const projects: ProjectData[] = [
             "An interactive visualization project built to clarify relationships and structure in a readable way.",
         status: "Prototype",
         tags: ["Visualization", "UI", "Logic"],
-        href: "",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        href: "https://dynamic-diagram-jade.vercel.app",
+        repo: "https://github.com/Sac-da-ROOK/dynamic-diagram",
         screenshot: "/images/featured/ultimate-type-2.svg",
         gallery: [
             "/images/featured/ultimate-type-2.svg",
@@ -520,9 +543,8 @@ export const projects: ProjectData[] = [
             "A design-heavy adventure engine concept focusing on world logic, progression, and flexible content loops.",
         status: "Prototype",
         tags: ["Game Design", "Systems", "JavaScript"],
-        href: "",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        href: "https://omni-adventure-engine.vercel.app",
+        repo: "https://github.com/Sac-da-ROOK/omni-adventure-engine",
         screenshot: "/images/featured/math-sprint-arena-3.svg",
         gallery: [
             "/images/featured/math-sprint-arena-3.svg",
@@ -572,9 +594,8 @@ export const projects: ProjectData[] = [
             "A beta-stage mini-game concept built to test feel, pacing, and feedback under fast gameplay conditions.",
         status: "Beta",
         tags: ["Game", "Prototype", "JavaScript"],
-        href: "",
-        repo: "https://github.com/Sac-da-ROOK",
-        githubUrl: "https://github.com/Sac-da-ROOK",
+        href: "https://arcade-prototype-beta.vercel.app",
+        repo: "https://github.com/Sac-da-ROOK/arcade-prototype_beta",
         screenshot: "/images/featured/math-sprint-arena-1.svg",
         gallery: [
             "/images/featured/math-sprint-arena-1.svg",

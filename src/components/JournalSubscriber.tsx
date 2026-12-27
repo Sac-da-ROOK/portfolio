@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -175,9 +176,9 @@ export default function JournalSubscriber({ buttonText = 'Subscribe to new artic
                 <span>{buttonText.trim() || 'Subscribe to new articles'}</span>
             </button>
 
-            {isOpen ? (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="journal-subscribe-title">
-                    <div className="relative w-full max-w-5xl overflow-hidden rounded-[2rem] border border-slate-200 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.25),_transparent_40%),linear-gradient(135deg,#f8fafc_0%,#e2e8f0_100%)] shadow-[0_30px_80px_rgba(15,23,42,0.35)]">
+            {isOpen ? createPortal(
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="journal-subscribe-title">
+                    <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-5xl overflow-y-auto rounded-[2rem] border border-slate-200 bg-[radial-gradient(circle_at_top,_rgba(251,191,36,0.25),_transparent_40%),linear-gradient(135deg,#f8fafc_0%,#e2e8f0_100%)] shadow-[0_30px_80px_rgba(15,23,42,0.35)]">
                         <button
                             type="button"
                             onClick={closeModal}
@@ -230,7 +231,7 @@ export default function JournalSubscriber({ buttonText = 'Subscribe to new artic
                                         <button
                                             type="submit"
                                             disabled={!canSubmit}
-                                            className="inline-flex w-full items-center justify-center rounded-full border border-slate-900/15 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
+                                            className="inline-flex w-full items-center justify-center rounded-full border border-slate-900/15 bg-slate-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-600"
                                         >
                                             {isBusy ? 'Sending…' : submitLabel}
                                         </button>
@@ -437,7 +438,8 @@ export default function JournalSubscriber({ buttonText = 'Subscribe to new artic
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>,
+                document.body
             ) : null}
         </div>
     );

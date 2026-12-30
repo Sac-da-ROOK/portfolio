@@ -13,6 +13,18 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
     {
+        id: "journal-table-of-contents",
+        title: "Navigating journal articles by section",
+        recordedAt: "2026-12-30T10:52:00-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added a table of contents to journal articles with multiple sections.",
+        problem: "My longer journal articles were difficult to navigate inside the article reader without scrolling through each section.",
+        change: "I added a collapsible table of contents that lets readers jump directly to an article section.",
+        implementation: "I collect section headings while rendering each article, then use accessible buttons to scroll the article pane and focus the selected heading, respecting reduced-motion preferences.",
+        solution: "I made multi-section articles easier to explore on desktop and mobile while leaving articles without enough headings uncluttered."
+    },
+    {
         id: "documenting-journal-search",
         title: "Making the Lab Journal easier to explore",
         recordedAt: "2026-12-30T10:39:00-06:00",

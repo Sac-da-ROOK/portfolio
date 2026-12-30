@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import JournalArticleInteractions from "@/components/JournalArticleInteractions";
 import JournalComments from "@/components/JournalComments";
-import { formatJournalMeta, isNewJournalEntry, renderMarkdownToHtml, type JournalEntry } from "@/lib/journal";
+import { formatJournalMeta, isNewJournalEntry, renderJournalMarkdown, type JournalEntry } from "@/lib/journal";
 import { createEntryHref } from "@/lib/journal-reader";
 import { toLibraryItem } from "@/lib/journal-library";
 import { HOME_SCROLL_RESTORE_KEY } from "@/lib/home-scroll";
@@ -26,13 +26,22 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
     const index = entries.findIndex((item) => item.title === entry.title || item.slug === entry.slug);
     const prevEntry = index > 0 ? entries[index - 1] : null;
     const nextEntry = index >= 0 && index < entries.length - 1 ? entries[index + 1] : null;
-    const content = renderMarkdownToHtml(entry.content ?? entry.description);
+    const { html: content, headings } = renderJournalMarkdown(entry.content ?? entry.description);
     const libraryItem = toLibraryItem(entry);
     const articleDateTime = formatJournalMeta(entry.date, entry.time, entry.content ?? entry.description);
     const isNew = isNewJournalEntry(entry.date, entry.time);
 
     const scrollBody = (direction: "up" | "down") => {
         bodyRef.current?.scrollBy({ top: direction === "up" ? -260 : 260, behavior: "smooth" });
+    };
+
+    const jumpToSection = (id: string) => {
+        const body = bodyRef.current;
+        const heading = body?.querySelector<HTMLElement>(`#${id}`);
+        if (!body || !heading) return;
+        const top = body.scrollTop + heading.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
+        body.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        heading.focus({ preventScroll: true });
     };
 
     return (
@@ -109,6 +118,23 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
                                 </span>
                             ))}
                         </div>
+
+                        {headings.length >= 2 ? (
+                            <nav aria-label="Article table of contents" className="mt-8 rounded-[1.5rem] border border-amber-300/50 bg-amber-50/80 p-5 sm:p-6">
+                                <details open>
+                                    <summary className="cursor-pointer font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700">Table of contents</summary>
+                                    <ol className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-2">
+                                        {headings.map((heading) => (
+                                            <li key={heading.id} className={heading.level === 3 ? "pl-4" : ""}>
+                                                <button type="button" onClick={() => jumpToSection(heading.id)} className="text-left text-sm leading-6 text-blue-800 underline decoration-blue-800/40 underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
+                                                    {heading.title}
+                                                </button>
+                                            </li>
+                                        ))}
+                                    </ol>
+                                </details>
+                            </nav>
+                        ) : null}
 
                         <div
                             ref={bodyRef}

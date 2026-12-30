@@ -146,7 +146,7 @@ function renderInlineMarkdown(value: string) {
     return html.replace(/\u0000(\d+)\u0000/g, (_, index: string) => code[Number(index)]);
 }
 
-export function renderMarkdownToHtml(markdown: string) {
+export function renderJournalMarkdown(markdown: string) {
     const fences: string[] = [];
     const protectedMarkdown = (markdown || "").replace(/```[^\n]*\n[\s\S]*?```/g, (block) => {
         fences.push(block);
@@ -154,6 +154,7 @@ export function renderMarkdownToHtml(markdown: string) {
     });
     const blocks = protectedMarkdown.trim().split(/\n\s*\n/);
     const htmlBlocks: string[] = [];
+    const headings: { id: string; title: string; level: 2 | 3 }[] = [];
 
     for (const block of blocks) {
         const trimmed = block.trim();
@@ -161,13 +162,13 @@ export function renderMarkdownToHtml(markdown: string) {
             continue;
         }
 
-        if (trimmed.startsWith("### ")) {
-            htmlBlocks.push(`<h3>${renderInlineMarkdown(trimmed.slice(4))}</h3>`);
-            continue;
-        }
-
-        if (trimmed.startsWith("## ")) {
-            htmlBlocks.push(`<h2>${renderInlineMarkdown(trimmed.slice(3))}</h2>`);
+        const heading = trimmed.match(/^(#{2,3}) ([\s\S]+)$/);
+        if (heading) {
+            const level = heading[1].length === 2 ? 2 : 3;
+            const id = `journal-section-${headings.length + 1}`;
+            const title = heading[2].replace(/!\[([^\]]*)\]\([^)]+\)/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*_`]/g, "");
+            headings.push({ id, title, level });
+            htmlBlocks.push(`<h${level} id="${id}" tabindex="-1">${renderInlineMarkdown(heading[2])}</h${level}>`);
             continue;
         }
 
@@ -217,5 +218,9 @@ export function renderMarkdownToHtml(markdown: string) {
         htmlBlocks.push(`<p>${paragraphs}</p>`);
     }
 
-    return htmlBlocks.join("\n");
+    return { html: htmlBlocks.join("\n"), headings };
+}
+
+export function renderMarkdownToHtml(markdown: string) {
+    return renderJournalMarkdown(markdown).html;
 }

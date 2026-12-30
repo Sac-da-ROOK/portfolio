@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { renderMarkdownToHtml, type JournalEntry } from "../src/lib/journal";
+import { renderJournalMarkdown, renderMarkdownToHtml, type JournalEntry } from "../src/lib/journal";
 import { curatedIds, getRelatedJournalEntries, originalReports, toLibraryItem } from "../src/lib/journal-library";
 import { getPublishedJournalEntries } from "../src/lib/journal-data";
 
@@ -41,4 +41,16 @@ test("preserves code, tables, links and images in printable Markdown", () => {
     assert.match(html, /<table>.*<th scope="col">Value<\/th>.*<td><code>x<\/code><\/td>/);
     assert.match(html, /href="https:\/\/example.com"/);
     assert.match(html, /alt="Chart" src="\/chart.png"/);
+});
+
+test("collects navigable headings in render order without including code or the article title", () => {
+    const { html, headings } = renderJournalMarkdown("# Title\n\n## **First** section\n\n```text\n## Not a heading\n```\n\n### `Detail`\n\n## First section");
+    assert.deepEqual(headings, [
+        { id: "journal-section-1", title: "First section", level: 2 },
+        { id: "journal-section-2", title: "Detail", level: 3 },
+        { id: "journal-section-3", title: "First section", level: 2 },
+    ]);
+    assert.match(html, /<h2 id="journal-section-1" tabindex="-1"><strong>First<\/strong> section<\/h2>/);
+    assert.match(html, /<h3 id="journal-section-2" tabindex="-1"><code>Detail<\/code><\/h3>/);
+    assert.match(html, /<pre><code>## Not a heading<\/code><\/pre>/);
 });

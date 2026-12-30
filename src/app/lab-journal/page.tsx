@@ -37,7 +37,8 @@ const mediaPanels = [
 
 export const metadata = {
     title: "The Lab Journal",
-    description: "A polished student STEM journal for projects, experiments, competitions, ideas, and lessons learned."
+    description: "A polished student STEM journal for projects, experiments, competitions, ideas, and lessons learned.",
+    alternates: { types: { "application/rss+xml": "/lab-journal/feed.xml" } }
 };
 
 async function getJournalEntries(): Promise<JournalEntry[]> {
@@ -94,6 +95,9 @@ export default async function LabJournalPage() {
                                 View journal method
                             </Link>
                             <JournalSubscriber buttonText="Subscribe to new articles" />
+                            <Link href="/lab-journal/explore" className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-white/85 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-amber-100">STEM glossary &amp; concept map</Link>
+                            <Link href="/lab-journal/explore#playground-title" className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-white/85 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-amber-100">Code playground</Link>
+                            <Link href="/lab-journal/feed.xml" className="inline-flex min-h-11 items-center justify-center rounded-full border-2 border-slate-900/20 bg-white/85 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-amber-100">RSS feed</Link>
                         </div>
                     </AnimatedSection>
 

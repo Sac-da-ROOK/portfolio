@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import JournalArticleInteractions from "@/components/JournalArticleInteractions";
 import JournalComments from "@/components/JournalComments";
 import JournalReadingGuide from "@/components/JournalReadingGuide";
+import JournalQuiz from "@/components/JournalQuiz";
+import { journalQuizzes } from "@/lib/journal-learning";
 import { formatJournalMeta, isNewJournalEntry, renderJournalMarkdown, type JournalEntry } from "@/lib/journal";
 import { createEntryHref, getArticleReadingProgress } from "@/lib/journal-reader";
 import { toLibraryItem } from "@/lib/journal-library";
@@ -21,6 +23,7 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
     const bodyRef = useRef<HTMLDivElement>(null);
     const contentRef = useRef<HTMLDivElement>(null);
     const [readingProgress, setReadingProgress] = useState(0);
+    const [sectionLinkStatus, setSectionLinkStatus] = useState("");
     const { slugs: savedSlugs, error: savedError, available: savedAvailable, toggleSaved, guideRef } = useJournalReadingList();
     const entry = entries.find((item) => item.title === entryTitle || item.slug === entryTitle) ?? entries[0];
 
@@ -39,6 +42,25 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
         return () => {
             observer.disconnect();
             body.removeEventListener("scroll", updateProgress);
+        };
+    }, [entry?.slug]);
+
+    useEffect(() => {
+        const followSectionLink = () => {
+            const id = window.location.hash.slice(1);
+            if (!/^journal-section-\d+$/.test(id)) return;
+            const body = bodyRef.current;
+            const heading = body?.querySelector<HTMLElement>(`#${id}`);
+            if (!body || !heading) return;
+            body.scrollTop += heading.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
+            body.scrollIntoView({ block: "center" });
+            heading.focus({ preventScroll: true });
+        };
+        const frame = window.requestAnimationFrame(followSectionLink);
+        window.addEventListener("hashchange", followSectionLink);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener("hashchange", followSectionLink);
         };
     }, [entry?.slug]);
 
@@ -65,6 +87,17 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
         const top = body.scrollTop + heading.getBoundingClientRect().top - body.getBoundingClientRect().top - 16;
         body.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
         heading.focus({ preventScroll: true });
+    };
+
+    const copySectionLink = async (id: string) => {
+        const url = new URL(window.location.href);
+        url.hash = id;
+        try {
+            await navigator.clipboard.writeText(url.href);
+            setSectionLinkStatus("Section link copied.");
+        } catch {
+            setSectionLinkStatus(`Copy this section link: ${url.href}`);
+        }
     };
 
     return (
@@ -152,19 +185,21 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
                             ))}
                         </div>
 
-                        {headings.length >= 2 ? (
+                        {headings.length > 0 ? (
                             <nav aria-label="Article table of contents" className="mt-8 rounded-[1.5rem] border border-amber-300/50 bg-amber-50/80 p-5 sm:p-6">
                                 <details open>
                                     <summary className="cursor-pointer font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700">Table of contents</summary>
                                     <ol className="mt-4 max-h-64 space-y-2 overflow-y-auto pr-2">
                                         {headings.map((heading) => (
-                                            <li key={heading.id} className={heading.level === 3 ? "pl-4" : ""}>
+                                            <li key={heading.id} className={`flex items-baseline gap-3 ${heading.level === 3 ? "pl-4" : ""}`}>
                                                 <button type="button" onClick={() => jumpToSection(heading.id)} className="text-left text-sm leading-6 text-blue-800 underline decoration-blue-800/40 underline-offset-4 hover:text-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-800">
                                                     {heading.title}
                                                 </button>
+                                                <button type="button" onClick={() => copySectionLink(heading.id)} aria-label={`Copy link to ${heading.title}`} className="shrink-0 text-xs font-semibold text-slate-700 underline hover:text-blue-800">Copy link</button>
                                             </li>
                                         ))}
                                     </ol>
+                                    <p role="status" className="mt-3 break-all text-sm text-slate-700">{sectionLinkStatus}</p>
                                 </details>
                             </nav>
                         ) : null}
@@ -189,6 +224,8 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
                                 <div ref={contentRef} dangerouslySetInnerHTML={{ __html: content }} />
                             </div>
                         </div>
+
+                        {journalQuizzes[entry.slug] ? <JournalQuiz key={entry.slug} questions={journalQuizzes[entry.slug]} /> : null}
 
                         {entry.media && entry.media.length > 0 ? (
                             <div className="mt-8">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import OsmosisModel from "@/components/OsmosisModel";
 
 export const metadata: Metadata = {
     title: "Biology Portfolio",
@@ -106,6 +107,7 @@ export default function BiologyPage() {
                         </div>
                     </section>
 
+                    <OsmosisModel />
                     <section className="mt-16 rounded-[2rem] border border-cyan-500/20 bg-[#0b1c2d] p-6 shadow-[0_0_45px_rgba(14,116,144,0.12)] sm:p-8">
                         <p className="text-xs font-semibold uppercase tracking-[0.28em] text-emerald-300">Example evidence</p>
                         <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">

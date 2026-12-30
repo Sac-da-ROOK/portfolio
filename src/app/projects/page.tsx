@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import { projects } from "@/lib/projects";
+import ProjectComparison from "@/components/ProjectComparison";
 
 export const metadata: Metadata = {
     title: "All Projects",
@@ -51,6 +52,7 @@ export default function AllProjectsPage() {
                     </header>
 
                     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+                        <ProjectComparison projects={projects} />
                         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                             {projects.map((project) => (
                                 <div

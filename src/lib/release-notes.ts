@@ -13,6 +13,102 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
     {
+        id: "journal-stem-glossary",
+        title: "Making STEM vocabulary searchable",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added a searchable STEM glossary connected to journal articles.",
+        problem: "I had useful definitions spread across different journal entries.",
+        change: "I added a glossary with definitions and links to related articles.",
+        implementation: "I curated terms and article links in a shared data file and added a search interface.",
+        solution: "I can help readers find a concept quickly and continue to relevant explanations."
+    },
+    {
+        id: "journal-concept-map",
+        title: "Connecting concepts across the journal",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added an interactive map of connected STEM concepts.",
+        problem: "I wanted readers to see relationships between subjects instead of finding articles only one at a time.",
+        change: "I added selectable concepts with related ideas and supporting articles.",
+        implementation: "I reused the glossary's curated concept and article mappings for an accessible interactive explorer.",
+        solution: "I can guide readers from one concept to another through explicit connections."
+    },
+    {
+        id: "journal-practice-quizzes",
+        title: "Adding practice to journal tutorials",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added optional practice questions to three journal articles.",
+        problem: "I had tutorials to read but no quick way to check understanding afterward.",
+        change: "I added short multiple-choice quizzes with explanations.",
+        implementation: "I wrote questions tied to the loop, Python range, and robotics feedback articles and check answers locally.",
+        solution: "I can give readers immediate practice without collecting or storing their answers."
+    },
+    {
+        id: "project-comparison",
+        title: "Comparing portfolio projects",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Projects",
+        type: "Feature",
+        summary: "I added a side-by-side project comparison.",
+        problem: "I wanted readers to compare projects without switching repeatedly between their pages.",
+        change: "I added two project selectors and comparison cards to the project archive.",
+        implementation: "I reuse each project's existing purpose, status, technology, and links.",
+        solution: "I can show the differences between selected projects using the same data as the rest of the portfolio."
+    },
+    {
+        id: "osmosis-interactive-model",
+        title: "Exploring a model of osmosis",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Biology",
+        type: "Feature",
+        summary: "I added an illustrative model of water movement across a membrane.",
+        problem: "I wanted a way to explore the direction of osmosis without presenting predictions as experimental results.",
+        change: "I added sliders for relative inside and outside concentrations and a qualitative prediction.",
+        implementation: "I compare the concentrations under explicit ideal-membrane assumptions and describe the model's limitations.",
+        solution: "I can demonstrate the concept while clearly separating a simulation from measured evidence."
+    },
+    {
+        id: "journal-code-playground",
+        title: "Running small coding examples",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added a browser playground with a Python and JavaScript language slider.",
+        problem: "I wanted readers to experiment with code examples without leaving the portfolio.",
+        change: "I added an editor, language switch, output, and stop control.",
+        implementation: "I run each example in a fresh sandboxed browser worker and host the Python runtime with the site; execution has a time limit and restricted network access.",
+        solution: "I can offer small interactive examples without sending code to an external execution service."
+    },
+    {
+        id: "journal-rss-feed",
+        title: "Following journal articles with RSS",
+        recordedAt: "2026-12-30T11:51:01-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added an RSS feed for published journal articles.",
+        problem: "I had no feed-reader option for following new journal entries.",
+        change: "I added a feed link to the journal and included feed discovery metadata.",
+        implementation: "I generate escaped RSS from published entries and convert their recorded Central Time dates to feed timestamps.",
+        solution: "I can let readers follow new journal articles in their preferred RSS reader."
+    },
+    {
+        id: "journal-section-links",
+        title: "Sharing links to journal sections",
+        recordedAt: "2026-12-30T11:42:24-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added links to individual sections of journal articles.",
+        problem: "I could navigate long articles by section, but I could not easily share a link to a particular part.",
+        change: "I added a copy-link control next to each section in the table of contents.",
+        implementation: "I use the rendered heading identifiers in URL fragments, open those fragments inside the article pane, and show a copyable URL if clipboard access fails.",
+        solution: "I can send readers directly to the section I want to discuss instead of asking them to search the whole article."
+    },
+    {
         id: "journal-reading-progress",
         title: "Showing progress through journal articles",
         recordedAt: "2026-12-30T11:28:45-06:00",

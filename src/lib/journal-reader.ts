@@ -27,3 +27,9 @@ export function slugify(value: string) {
 export function createEntryHref(titleOrSlug: string) {
     return `/lab-journal/${slugify(titleOrSlug)}`;
 }
+
+export function getArticleReadingProgress(scrollTop: number, scrollHeight: number, clientHeight: number) {
+    const scrollable = scrollHeight - clientHeight;
+    if (scrollable <= 0) return 100;
+    return Math.round(Math.max(0, Math.min(1, scrollTop / scrollable)) * 100);
+}

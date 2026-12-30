@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import JournalArticleInteractions from "@/components/JournalArticleInteractions";
 import JournalComments from "@/components/JournalComments";
 import JournalReadingGuide from "@/components/JournalReadingGuide";
 import { formatJournalMeta, isNewJournalEntry, renderJournalMarkdown, type JournalEntry } from "@/lib/journal";
-import { createEntryHref } from "@/lib/journal-reader";
+import { createEntryHref, getArticleReadingProgress } from "@/lib/journal-reader";
 import { toLibraryItem } from "@/lib/journal-library";
 import { HOME_SCROLL_RESTORE_KEY } from "@/lib/home-scroll";
 import { useJournalReadingList } from "@/hooks/useJournalReadingList";
@@ -19,8 +19,28 @@ type JournalReaderProps = {
 
 export default function JournalReader({ entries, entryTitle }: JournalReaderProps) {
     const bodyRef = useRef<HTMLDivElement>(null);
+    const contentRef = useRef<HTMLDivElement>(null);
+    const [readingProgress, setReadingProgress] = useState(0);
     const { slugs: savedSlugs, error: savedError, available: savedAvailable, toggleSaved, guideRef } = useJournalReadingList();
     const entry = entries.find((item) => item.title === entryTitle || item.slug === entryTitle) ?? entries[0];
+
+    useEffect(() => {
+        const body = bodyRef.current;
+        const articleContent = contentRef.current;
+        if (!body || !articleContent) return;
+
+        body.scrollTop = 0;
+        const updateProgress = () => setReadingProgress(getArticleReadingProgress(body.scrollTop, body.scrollHeight, body.clientHeight));
+        const observer = new ResizeObserver(updateProgress);
+        observer.observe(body);
+        observer.observe(articleContent);
+        body.addEventListener("scroll", updateProgress, { passive: true });
+
+        return () => {
+            observer.disconnect();
+            body.removeEventListener("scroll", updateProgress);
+        };
+    }, [entry?.slug]);
 
     if (!entry) {
         return null;
@@ -149,11 +169,26 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
                             </nav>
                         ) : null}
 
-                        <div
-                            ref={bodyRef}
-                            className="journal-markdown mt-8 max-h-[70vh] overflow-y-auto rounded-[1.5rem] border border-slate-900/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,250,215,0.92))] p-6 text-base leading-8 text-slate-800 shadow-inner"
-                            dangerouslySetInnerHTML={{ __html: content }}
-                        />
+                        <div className="mt-8">
+                            <div className="mb-3">
+                                <div className="flex items-center justify-between gap-3 text-sm font-semibold text-slate-700">
+                                    <span id="article-progress-label">Article reading progress</span>
+                                    <span aria-hidden="true">{readingProgress}%</span>
+                                </div>
+                                <div role="progressbar" aria-labelledby="article-progress-label" aria-valuemin={0} aria-valuemax={100} aria-valuenow={readingProgress} className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200">
+                                    <div className="h-full rounded-full bg-amber-600" style={{ width: `${readingProgress}%` }} />
+                                </div>
+                            </div>
+                            <div
+                                ref={bodyRef}
+                                role="region"
+                                aria-label="Article content"
+                                tabIndex={0}
+                                className="journal-markdown max-h-[70vh] overflow-y-auto rounded-[1.5rem] border border-slate-900/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,250,215,0.92))] p-6 text-base leading-8 text-slate-800 shadow-inner focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+                            >
+                                <div ref={contentRef} dangerouslySetInnerHTML={{ __html: content }} />
+                            </div>
+                        </div>
 
                         {entry.media && entry.media.length > 0 ? (
                             <div className="mt-8">

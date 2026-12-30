@@ -3,10 +3,20 @@ import { test } from "node:test";
 import { renderJournalMarkdown, renderMarkdownToHtml, type JournalEntry } from "../src/lib/journal";
 import { curatedIds, getRelatedJournalEntries, originalReports, toLibraryItem } from "../src/lib/journal-library";
 import { getPublishedJournalEntries } from "../src/lib/journal-data";
+import { getArticleReadingProgress } from "../src/lib/journal-reader";
 
 function entry(slug: string, category = "Science"): JournalEntry {
     return { id: slug, slug, title: slug, category, description: "Description", format: "Article", accent: "", notes: [] };
 }
+
+test("calculates article scroll progress and handles short content and overscroll", () => {
+    assert.equal(getArticleReadingProgress(0, 1000, 500), 0);
+    assert.equal(getArticleReadingProgress(250, 1000, 500), 50);
+    assert.equal(getArticleReadingProgress(500, 1000, 500), 100);
+    assert.equal(getArticleReadingProgress(-10, 1000, 500), 0);
+    assert.equal(getArticleReadingProgress(550, 1000, 500), 100);
+    assert.equal(getArticleReadingProgress(0, 400, 500), 100);
+});
 
 test("classifies learning notes conservatively and links original reports to their evidence", () => {
     const hypothetical = toLibraryItem(entry("can-different-types-of-soil-change-plant-growth"));

@@ -13,6 +13,18 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
     {
+        id: "journal-reading-progress",
+        title: "Showing progress through journal articles",
+        recordedAt: "2026-12-30T11:28:45-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added a reading-progress indicator to journal articles.",
+        problem: "I could not easily tell how far I had scrolled through an article's text in the journal reader.",
+        change: "I added a percentage and progress bar above the article text.",
+        implementation: "I measure the article's own scrollable pane, update the indicator as it scrolls or resizes, and expose its value to assistive technology.",
+        solution: "I can see my position in the text without confusing it with the surrounding page, media, or comments."
+    },
+    {
         id: "release-notes-page-navigation",
         title: "Making release-note pages easier to navigate",
         recordedAt: "2026-12-30T11:17:42-06:00",

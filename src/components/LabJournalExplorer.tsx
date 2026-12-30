@@ -6,6 +6,8 @@ import { createEntryHref } from "@/lib/journal-reader";
 import { formatJournalMeta, getReadingTime, isNewJournalEntry, renderMarkdownToHtml, type JournalEntry } from "@/lib/journal";
 import { journalTopics } from "@/lib/journal-topics";
 import { curatedIds, originalReports, toLibraryItem } from "@/lib/journal-library";
+import { useJournalReadingList } from "@/hooks/useJournalReadingList";
+import JournalReadingGuide from "@/components/JournalReadingGuide";
 
 const articleToMarkdown = (entry: JournalEntry) => {
     const metadata = [
@@ -163,9 +165,10 @@ type LabJournalExplorerProps = {
     entries: JournalEntry[];
     featuredOnly?: boolean;
     initialTopic?: string;
+    initialSavedOnly?: boolean;
 };
 
-export default function LabJournalExplorer({ entries, featuredOnly = false, initialTopic }: LabJournalExplorerProps) {
+export default function LabJournalExplorer({ entries, featuredOnly = false, initialTopic, initialSavedOnly = false }: LabJournalExplorerProps) {
     const [query, setQuery] = useState("");
     const [activeTopic, setActiveTopic] = useState(() => journalTopics.find((topic) => topic.id === initialTopic)?.id ?? "");
     const [subject, setSubject] = useState("All");
@@ -175,6 +178,8 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
     const [page, setPage] = useState(1);
     const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
     const [shareStatus, setShareStatus] = useState("");
+    const [savedOnly, setSavedOnly] = useState(initialSavedOnly);
+    const { slugs: savedSlugs, error: savedError, available: savedAvailable, toggleSaved, guideRef } = useJournalReadingList();
 
     const recentEntries = entries.slice(0, 3);
 
@@ -194,6 +199,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
             if (subject !== "All" && item.subject !== subject) return false;
             if (articleType !== "All" && item.articleType !== articleType) return false;
             if (collection !== "All" && item.collection !== collection) return false;
+            if (savedOnly && (!item.entry || !savedSlugs.includes(item.entry.slug))) return false;
             const searchText = [item.title, item.description, item.subject, item.articleType, item.collection, item.entry?.category, ...(item.entry?.notes ?? []), item.entry?.content].join(" ").toLowerCase();
             return searchText.includes(normalizedQuery);
         }).sort((a, b) => {
@@ -204,7 +210,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
             const dateOrder = `${b.date ?? ""} ${b.time ?? ""}`.localeCompare(`${a.date ?? ""} ${a.time ?? ""}`);
             return (sort === "oldest" ? -dateOrder : dateOrder) || a.title.localeCompare(b.title);
         });
-    }, [activeTopic, articleType, collection, library, query, sort, subject]);
+    }, [activeTopic, articleType, collection, library, query, savedOnly, savedSlugs, sort, subject]);
     const pageSize = 12;
     const pageCount = Math.max(1, Math.ceil(filteredItems.length / pageSize));
     const currentPage = Math.min(page, pageCount);
@@ -309,6 +315,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
 
     return (
         <>
+            <JournalReadingGuide dialogRef={guideRef} onViewSaved={() => { setSavedOnly(true); setPage(1); }} />
             <div id="article-library" className="mt-12">
                 <div className="rounded-[2rem] border border-slate-900/10 bg-white/75 p-4 shadow-[8px_8px_0_rgba(15,23,42,0.04)] backdrop-blur-sm sm:p-6">
                     <div className="space-y-4">
@@ -355,13 +362,19 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                                 </select>
                             </label>
                         </div>
+                        <label className="flex items-center gap-3 text-sm font-semibold text-slate-800">
+                            <input type="checkbox" checked={savedOnly} disabled={!savedAvailable} onChange={(event) => { setSavedOnly(event.target.checked); setPage(1); }} className="h-4 w-4 accent-amber-600" />
+                            Show my saved articles ({entries.filter((entry) => savedSlugs.includes(entry.slug)).length})
+                        </label>
+                        <p className="text-sm text-slate-700">Your reading list is saved in this browser on this device. It is separate from article selection and may be cleared with browser data.</p>
+                        {savedError ? <p role="alert" className="text-sm font-semibold text-red-800">{savedError}</p> : null}
                         <p className="text-sm leading-6 text-slate-700">Original Work links to completed project test reports. Learning Notes include explanations and proposed experiments, not necessarily completed investigations. Journal article selections persist across filters and pages; report links are not included in article exports.</p>
                         <p role="status" className="text-sm font-semibold text-slate-800">{filteredItems.length} matching {filteredItems.length === 1 ? "item" : "items"}</p>
                         <p role="status" className="text-sm text-slate-700">{shareStatus}</p>
                     </div>
                 </div>
 
-                {!query && subject === "All" && articleType === "All" && collection === "All" && !activeTopic ? (
+                {!query && subject === "All" && articleType === "All" && collection === "All" && !activeTopic && !savedOnly ? (
                     <section className="mt-8">
                         <h2 className="text-2xl font-semibold text-slate-900">Best Articles: curated starting points</h2>
                         <p className="mt-2 text-sm text-slate-700">A mix of documented testing and useful learning notes.</p>
@@ -445,7 +458,7 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
 
                 {filteredItems.length === 0 ? (
                     <div className="mt-10 rounded-[2rem] border border-slate-900/10 bg-white/70 p-8 text-sm leading-7 text-slate-700">
-                        No matching journal articles yet.
+                        {savedOnly ? "No saved articles match these filters. Save an article or adjust your filters." : "No matching journal articles yet."}
                     </div>
                 ) : (
                     <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -511,6 +524,15 @@ export default function LabJournalExplorer({ entries, featuredOnly = false, init
                                             >
                                                 Read Article
                                             </Link>
+                                            <button
+                                                type="button"
+                                                onClick={() => toggleSaved(entry.slug)}
+                                                disabled={!savedAvailable}
+                                                aria-label={savedSlugs.includes(entry.slug) ? `Remove ${entry.title} from reading list` : `Save ${entry.title} to reading list`}
+                                                className="inline-flex items-center justify-center rounded-full border border-amber-700/25 bg-amber-100 px-3.5 py-2 text-xs font-semibold text-slate-900 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-50"
+                                            >
+                                                {savedSlugs.includes(entry.slug) ? "Remove saved" : "Save for later"}
+                                            </button>
                                             <button
                                                 type="button"
                                                 onClick={() => downloadEntry(entry)}

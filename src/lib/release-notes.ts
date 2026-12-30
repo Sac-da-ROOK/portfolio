@@ -13,6 +13,30 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
     {
+        id: "journal-saved-articles-guide",
+        title: "Showing readers how to find saved articles",
+        recordedAt: "2026-12-30T11:05:27-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added an illustrated guide that appears after saving a journal article.",
+        problem: "I realized readers might save an article without knowing where to find their reading list later.",
+        change: "I added a popup with screenshots, clear steps, a direct link to saved articles, and a don't-show-again option.",
+        implementation: "I show an accessible dialog only after a successful save, use screenshots of the journal controls, and keep the optional dismissal preference in browser storage.",
+        solution: "I made the saved-article filter easier to discover while letting readers hide the guide on their own browser."
+    },
+    {
+        id: "journal-saved-reading-list",
+        title: "Saving journal articles for later",
+        recordedAt: "2026-12-30T10:58:32-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added a device-local reading list for journal articles.",
+        problem: "I could search and select articles in the journal, but those selections did not provide a persistent reading list for a later visit.",
+        change: "I added save and remove controls to article pages and archive cards, plus a saved-only filter in the library.",
+        implementation: "I store article slugs in browser local storage, keep the controls synchronized, and show an explicit message when saved data or storage cannot be accessed.",
+        solution: "I can return to saved journal articles on the same browser and device without an account; clearing browser data can remove the list."
+    },
+    {
         id: "journal-table-of-contents",
         title: "Navigating journal articles by section",
         recordedAt: "2026-12-30T10:52:00-06:00",

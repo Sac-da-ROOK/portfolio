@@ -5,10 +5,12 @@ import Link from "next/link";
 import { useRef } from "react";
 import JournalArticleInteractions from "@/components/JournalArticleInteractions";
 import JournalComments from "@/components/JournalComments";
+import JournalReadingGuide from "@/components/JournalReadingGuide";
 import { formatJournalMeta, isNewJournalEntry, renderJournalMarkdown, type JournalEntry } from "@/lib/journal";
 import { createEntryHref } from "@/lib/journal-reader";
 import { toLibraryItem } from "@/lib/journal-library";
 import { HOME_SCROLL_RESTORE_KEY } from "@/lib/home-scroll";
+import { useJournalReadingList } from "@/hooks/useJournalReadingList";
 
 type JournalReaderProps = {
     entries: JournalEntry[];
@@ -17,6 +19,7 @@ type JournalReaderProps = {
 
 export default function JournalReader({ entries, entryTitle }: JournalReaderProps) {
     const bodyRef = useRef<HTMLDivElement>(null);
+    const { slugs: savedSlugs, error: savedError, available: savedAvailable, toggleSaved, guideRef } = useJournalReadingList();
     const entry = entries.find((item) => item.title === entryTitle || item.slug === entryTitle) ?? entries[0];
 
     if (!entry) {
@@ -46,6 +49,7 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
 
     return (
         <div className="mx-auto flex max-w-7xl flex-col px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pt-28">
+            <JournalReadingGuide dialogRef={guideRef} />
             <div className="sticky top-4 z-20 mb-6 flex flex-wrap items-center justify-between gap-3 rounded-full border border-slate-900/15 bg-white/85 px-4 py-3 shadow-[6px_6px_0_rgba(15,23,42,0.08)] backdrop-blur">
                 <div className="flex flex-wrap items-center gap-2">
                     <Link href="/lab-journal" className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-amber-100 px-4 py-2 text-sm font-semibold text-slate-900 hover:-translate-y-0.5">
@@ -103,6 +107,15 @@ export default function JournalReader({ entries, entryTitle }: JournalReaderProp
                         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-700">
                             {entry.description}
                         </p>
+
+                        <div className="mt-5">
+                            <button type="button" onClick={() => toggleSaved(entry.slug)} disabled={!savedAvailable} className="rounded-full border border-slate-900/15 bg-amber-100 px-4 py-2 text-sm font-semibold text-slate-900 hover:bg-amber-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 disabled:cursor-not-allowed disabled:opacity-50">
+                                {savedSlugs.includes(entry.slug) ? "Remove from reading list" : "Save to reading list"}
+                            </button>
+                            <Link href="/lab-journal/articles?saved=1" className="ml-3 inline-block text-sm font-semibold text-blue-800 underline underline-offset-4">View reading list</Link>
+                            <p className="mt-2 text-xs text-slate-600">Saved in this browser on this device.</p>
+                            {savedError ? <p role="alert" className="mt-2 text-sm font-semibold text-red-800">{savedError}</p> : null}
+                        </div>
 
                         {articleDateTime ? (
                             <div className="mt-5">

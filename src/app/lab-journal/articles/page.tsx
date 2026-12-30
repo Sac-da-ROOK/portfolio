@@ -11,11 +11,12 @@ export const metadata = {
 export default async function LabJournalArticlesPage({
     searchParams,
 }: {
-    searchParams?: Promise<{ topic?: string | string[] }>;
+    searchParams?: Promise<{ topic?: string | string[]; saved?: string | string[] }>;
 }) {
     const entries = await getPublishedJournalEntries();
     const params = await searchParams;
     const initialTopic = typeof params?.topic === "string" ? params.topic : undefined;
+    const initialSavedOnly = params?.saved === "1";
 
     return (
         <main id="main-content" className="min-h-screen">
@@ -61,9 +62,10 @@ export default async function LabJournalArticlesPage({
 
                     <div className="mt-10">
                         <LabJournalExplorer
-                            key={initialTopic ?? "all"}
+                            key={`${initialTopic ?? "all"}-${initialSavedOnly}`}
                             entries={entries}
                             initialTopic={initialTopic}
+                            initialSavedOnly={initialSavedOnly}
                         />
                     </div>
                 </div>

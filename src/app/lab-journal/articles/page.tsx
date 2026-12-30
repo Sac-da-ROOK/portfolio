@@ -42,12 +42,20 @@ export default async function LabJournalArticlesPage({
                                 </p>
                             </div>
 
-                            <Link
-                                href="/lab-journal"
-                                className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-amber-100 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-amber-200"
-                            >
-                                ← Back to Lab Journal
-                            </Link>
+                            <div className="flex flex-wrap gap-3">
+                                <Link
+                                    href="/release-notes"
+                                    className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-amber-100"
+                                >
+                                    Release Notes
+                                </Link>
+                                <Link
+                                    href="/lab-journal"
+                                    className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-amber-100 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-amber-200"
+                                >
+                                    ← Back to Lab Journal
+                                </Link>
+                            </div>
                         </div>
                     </div>
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import "./globals.css";
 import SeoStructuredData from "@/components/SeoStructuredData";
 import PerformanceMonitor from "@/components/PerformanceMonitor";
@@ -126,6 +127,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <a href="/projects" className="rounded-full px-2 py-1 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">Projects</a>
               <a href="/research" className="rounded-full px-2 py-1 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">Research</a>
               <a href="/lab-journal" className="rounded-full px-2 py-1 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">Journal</a>
+              <Link href="/release-notes" className="rounded-full px-2 py-1 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">Release Notes</Link>
               <a href="/#contact" className="rounded-full px-2 py-1 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">Contact</a>
             </nav>
           </div>

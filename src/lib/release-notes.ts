@@ -13,6 +13,18 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
     {
+        id: "release-notes-page-navigation",
+        title: "Making release-note pages easier to navigate",
+        recordedAt: "2026-12-30T11:17:42-06:00",
+        area: "Portfolio",
+        type: "Update",
+        summary: "I made release-note pagination easier to find and aligned it with the Lab Journal.",
+        problem: "My release-note page navigation was hidden while the archive was small, so readers could not see its page structure.",
+        change: "I made the current page and navigation controls visible whenever release notes match.",
+        implementation: "I used the journal's twelve-entry page size and matching Previous, page count, and Next controls while keeping unavailable buttons disabled.",
+        solution: "I can show the real page count now and let readers move between pages as the release-note archive grows."
+    },
+    {
         id: "journal-saved-articles-guide",
         title: "Showing readers how to find saved articles",
         recordedAt: "2026-12-30T11:05:27-06:00",

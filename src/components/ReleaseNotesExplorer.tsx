@@ -12,7 +12,7 @@ export default function ReleaseNotesExplorer({ notes }: { notes: ReleaseNote[] }
     const areas = useMemo(() => Array.from(new Set(notes.map((note) => note.area))).sort(), [notes]);
     const types = useMemo(() => Array.from(new Set(notes.map((note) => note.type))).sort(), [notes]);
     const filtered = useMemo(() => filterReleaseNotes(notes, { query, area, type, sort }), [notes, query, area, type, sort]);
-    const pageSize = 10;
+    const pageSize = 12;
     const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
     const currentPage = Math.min(page, pageCount);
     const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -69,11 +69,11 @@ export default function ReleaseNotesExplorer({ notes }: { notes: ReleaseNote[] }
                     ))}
                 </div>
             )}
-            {pageCount > 1 ? (
+            {filtered.length > 0 ? (
                 <nav aria-label="Release note pages" className="mt-8 flex items-center justify-center gap-4">
-                    <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="rounded-full border border-slate-900/20 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Previous</button>
+                    <button type="button" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)} className="rounded-full border border-slate-900/20 bg-white px-4 py-2 text-sm font-semibold text-slate-900 disabled:opacity-40">Previous</button>
                     <span className="text-sm font-semibold text-slate-800">Page {currentPage} of {pageCount}</span>
-                    <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-full border border-slate-900/20 bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">Next</button>
+                    <button type="button" disabled={currentPage === pageCount} onClick={() => setPage(currentPage + 1)} className="rounded-full border border-slate-900/20 bg-white px-4 py-2 text-sm font-semibold text-slate-900 disabled:opacity-40">Next</button>
                 </nav>
             ) : null}
         </div>

@@ -31,6 +31,8 @@ Journal readers can save published articles to a reading list in browser local s
 
 For each portfolio change, add an entry to `src/lib/release-notes.ts`. Use a unique stable `id`, a genuine `recordedAt` ISO timestamp with its UTC offset, an area and type, and first-person text describing the problem, what changed, how it was implemented, and the solution. The displayed time is Central Time and means when the entry was recorded, not when it was deployed. Release notes are separate from journal articles and do not trigger journal subscriber notifications.
 
+The release-note archive displays up to twelve matching entries per page and shows the current page and navigation controls whenever there are matches.
+
 ## Lab Journal subscriptions
 
 The journal signup uses Resend for verification emails and broadcasts, and Upstash Redis for short-lived verification codes, rate limits, and notification state. Both services must be configured before signup works. Use a Resend API key with permission to manage contacts and broadcasts, a verified sender domain, and a dedicated Resend segment for journal subscribers. The Resend test sender only delivers to the account owner's address.

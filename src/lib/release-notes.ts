@@ -13,6 +13,30 @@ export type ReleaseNote = {
 
 export const releaseNotes: ReleaseNote[] = [
     {
+        id: "documenting-journal-search",
+        title: "Making the Lab Journal easier to explore",
+        recordedAt: "2026-12-30T10:39:00-06:00",
+        area: "Lab Journal",
+        type: "Feature",
+        summary: "I added this retrospective example to explain the earlier searchable Lab Journal library work.",
+        problem: "My growing journal archive made specific articles and completed project test reports harder to find among general learning notes.",
+        change: "I organized the library by subject, article type, and collection, and added curated starting points and links between related articles.",
+        implementation: "I added full-text search, combined filters, date and subject sorting, and pagination; I also linked completed project test reports separately from learning notes.",
+        solution: "I can now guide readers toward relevant articles or original test reports without asking them to scroll through the entire archive. I recorded this note retrospectively; its timestamp is not the original deployment time."
+    },
+    {
+        id: "documenting-portfolio-history",
+        title: "Documenting the story behind release notes",
+        recordedAt: "2026-12-30T10:39:00-06:00",
+        area: "Lab Journal",
+        type: "Update",
+        summary: "I added a detailed journal article, a retrospective search example, and a streamlined archive header.",
+        problem: "My release notes needed a concrete example of earlier work and a fuller explanation of how they preserve my portfolio's history; the journal archive header also needed a cleaner layout.",
+        change: "I wrote an article about documenting my work, added a retrospective entry about journal search, and refined the archive header while keeping the Back to Lab Journal Home link.",
+        implementation: "I used the existing journal publishing format and release-note structure, and adjusted the header's responsive grid and button layout.",
+        solution: "I can show both a concise record of a real change and a detailed reflection on why that record matters, while keeping the archive navigation easier to read."
+    },
+    {
         id: "introducing-release-notes",
         title: "Introducing release notes",
         recordedAt: "2026-12-30T10:29:00-06:00",

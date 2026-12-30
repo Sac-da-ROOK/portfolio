@@ -31,10 +31,10 @@ export default async function LabJournalArticlesPage({
 
                 <div className="mx-auto max-w-6xl">
                     <div className="rounded-[2rem] border border-slate-900/15 bg-white/80 p-6 shadow-[12px_12px_0_rgba(15,23,42,0.08)] backdrop-blur-sm sm:p-8 lg:p-10">
-                        <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-                            <div className="max-w-3xl">
+                        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-10">
+                            <div className="min-w-0 max-w-3xl">
                                 <p className="text-[11px] uppercase tracking-[0.3em] text-slate-600">The Lab Journal</p>
-                                <h1 className="mt-4 text-[clamp(2.6rem,5vw,4.2rem)] font-semibold tracking-[-0.04em] text-slate-900">
+                                <h1 className="mt-4 text-[clamp(2.25rem,4vw,3.8rem)] leading-[1.1] font-semibold tracking-[-0.04em] text-slate-900">
                                     All Lab Journal Articles
                                 </h1>
                                 <p className="mt-4 max-w-2xl text-base leading-8 text-slate-700 sm:text-lg">
@@ -42,7 +42,7 @@ export default async function LabJournalArticlesPage({
                                 </p>
                             </div>
 
-                            <div className="flex flex-wrap gap-3">
+                            <div className="flex flex-col items-stretch gap-3 sm:flex-row lg:flex-col lg:items-stretch">
                                 <Link
                                     href="/release-notes"
                                     className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-amber-100"
@@ -53,7 +53,7 @@ export default async function LabJournalArticlesPage({
                                     href="/lab-journal"
                                     className="inline-flex items-center justify-center rounded-full border border-slate-900/15 bg-amber-100 px-5 py-3 text-sm font-semibold text-slate-900 transition hover:-translate-y-0.5 hover:bg-amber-200"
                                 >
-                                    ← Back to Lab Journal
+                                    ← Back to Lab Journal Home
                                 </Link>
                             </div>
                         </div>
